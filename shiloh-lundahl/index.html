@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>High-Earner Deal Strategy Scorecard | Shiloh Lundahl</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,12 @@
       --radius: 16px;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
 
     body {
       margin: 0;
@@ -43,23 +48,27 @@
     }
 
     .topbar-inner {
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 10px 14px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .avatar {
       width: 44px;
       height: 44px;
+      flex-shrink: 0;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--gold);
@@ -68,7 +77,7 @@
 
     .brand-name {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 22px;
+      font-size: clamp(19px, 3vw, 22px);
       font-weight: 700;
       line-height: 1;
       color: var(--ivory);
@@ -76,7 +85,7 @@
 
     .brand-sub {
       font-size: 11px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--gold-light);
       margin-top: 3px;
@@ -90,10 +99,11 @@
       background: rgba(212, 175, 55, 0.08);
       padding: 6px 13px;
       border-radius: 999px;
-      white-space: nowrap;
+      max-width: 100%;
     }
 
     .shell {
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       padding: 22px 24px 32px;
@@ -134,6 +144,8 @@
     }
 
     .panel {
+      width: 100%;
+      min-width: 0;
       background: var(--surface);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: var(--radius);
@@ -145,6 +157,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 8px;
       font-size: 12px;
       color: var(--gold-light);
@@ -171,7 +185,7 @@
 
     .q-title {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 27px;
+      font-size: clamp(23px, 4.5vw, 27px);
       line-height: 1.18;
       margin: 0 0 6px;
       color: #ffffff;
@@ -185,11 +199,13 @@
 
     .options {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 11px;
     }
 
     .opt-card {
+      width: 100%;
+      min-height: 52px;
       background: var(--surface-2);
       border: 1.5px solid rgba(255, 255, 255, 0.09);
       border-radius: 13px;
@@ -232,17 +248,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       margin-top: 18px;
       gap: 10px;
     }
 
     .btn-ghost {
+      min-height: 44px;
       background: transparent;
       color: var(--muted);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
-      padding: 9px 15px;
-      font-size: 13px;
+      padding: 10px 18px;
+      font-size: 13.5px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
@@ -251,12 +269,13 @@
     .btn-ghost:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .btn-gold {
+      min-height: 44px;
       background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 65%, var(--gold-deep) 100%);
       color: #14161c;
       border: none;
       border-radius: 10px;
       padding: 10px 20px;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -266,6 +285,8 @@
     .btn-gold:hover { filter: brightness(1.06); }
 
     .side-card {
+      width: 100%;
+      min-width: 0;
       background: linear-gradient(180deg, #1b202b 0%, #141821 100%);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -277,7 +298,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 8px 12px;
       margin-bottom: 12px;
     }
 
@@ -292,8 +314,14 @@
     .gauge-row {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 14px;
+    }
+
+    .gauge-row svg {
+      flex-shrink: 0;
+      max-width: 100%;
+      height: auto;
     }
 
     .gauge-meta h2 {
@@ -384,15 +412,17 @@
     }
 
     .gate-input {
-      flex: 1;
-      min-width: 170px;
+      flex: 1 1 180px;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
       background: #0f1218;
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 9px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       color: #ffffff;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14px;
     }
 
     .gate-input:focus {
@@ -405,12 +435,14 @@
       font-size: 12px;
       font-weight: 600;
       display: none;
+      overflow-wrap: anywhere;
     }
 
     .gate-msg.ok { display: block; color: var(--gold-light); }
     .gate-msg.err { display: block; color: #fca5a5; }
 
     .footer {
+      width: 100%;
       max-width: 1120px;
       margin: 8px auto 0;
       padding: 14px 24px 26px;
@@ -437,9 +469,18 @@
       letter-spacing: 0.06em;
     }
 
-    @media (max-width: 880px) {
-      .layout { grid-template-columns: 1fr; }
+    @media (max-width: 768px) {
+      .topbar { padding: 12px 16px; }
+      .pill { font-size: 11px; padding: 5px 11px; }
+      .shell { padding: 16px 16px 24px; }
+      .hero { margin-bottom: 14px; }
+      .layout { grid-template-columns: 1fr; gap: 14px; }
+      .panel, .side-card { padding: 16px; }
       .options { grid-template-columns: 1fr; }
+      .nav-row .btn-ghost, .nav-row .btn-gold { flex: 1 1 120px; }
+      .gate-form { flex-direction: column; }
+      .gate-form .btn-gold { width: 100%; }
+      .footer { padding: 14px 16px 24px; }
     }
   </style>
 </head>
@@ -524,7 +565,7 @@
           <p>Sent with your full scorecard breakdown and questions to bring to a coaching consultation.</p>
           <form class="gate-form" id="gateForm" novalidate>
             <input type="email" class="gate-input" id="gateEmail" placeholder="you@domain.com" aria-label="Email address" required>
-            <button type="submit" class="btn-gold" style="padding:9px 14px;">Email Brief</button>
+            <button type="submit" class="btn-gold">Email Brief</button>
           </form>
           <div class="gate-msg" id="gateMsg"></div>
         </div>

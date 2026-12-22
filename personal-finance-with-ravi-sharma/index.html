@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Equity & Borrowing Power Snapshot | Search Property</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,12 @@
       --shadow: 0 12px 30px rgba(23, 23, 26, 0.06);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
 
     body {
       margin: 0;
@@ -46,16 +51,19 @@
     }
 
     .topbar-inner {
+      width: 100%;
       max-width: 1140px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 10px 16px;
     }
 
     .brand-logo {
       height: 30px;
+      max-width: 100%;
       width: auto;
       display: block;
     }
@@ -71,10 +79,11 @@
       border: 1px solid #f7dc84;
       padding: 5px 12px;
       border-radius: 999px;
-      white-space: nowrap;
+      max-width: 100%;
     }
 
     .shell {
+      width: 100%;
       max-width: 1140px;
       margin: 0 auto;
       padding: 15px 24px 22px;
@@ -118,7 +127,7 @@
       background: var(--green-soft);
       color: var(--green);
       border: 1px solid #b8e8cd;
-      white-space: nowrap;
+      max-width: 100%;
     }
 
     .status-chip.amber {
@@ -135,6 +144,8 @@
     }
 
     .card {
+      width: 100%;
+      min-width: 0;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -163,15 +174,16 @@
     }
 
     .control {
-      margin-bottom: 14px;
+      margin-bottom: 6px;
     }
 
     .control-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 5px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      margin-bottom: 0;
     }
 
     .control-head label {
@@ -181,43 +193,61 @@
     }
 
     .val-pill {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--charcoal);
       background: #f2f4f8;
       padding: 2px 9px;
       border-radius: 7px;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: #e5e8ef;
+      height: 44px;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      background: transparent;
       outline: none;
       cursor: pointer;
+      display: block;
+      touch-action: pan-y;
+      --pct: 50%;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f8b808 0%, #17171a var(--pct), #e5e8ef var(--pct));
     }
 
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 44px;
+      height: 44px;
+      margin-top: -18px;
       border-radius: 50%;
-      background: var(--charcoal);
-      border: 3px solid var(--amber);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      border: 0;
+      background: radial-gradient(circle, var(--charcoal) 0 8px, var(--amber) 8px 11.5px, rgba(248, 184, 8, 0.22) 11.5px 14px, transparent 14.5px);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f8b808 0%, #17171a var(--pct), #e5e8ef var(--pct));
     }
 
     input[type="range"]::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: var(--charcoal);
-      border: 3px solid var(--amber);
+      border: 0;
+      background: radial-gradient(circle, var(--charcoal) 0 8px, var(--amber) 8px 11.5px, rgba(248, 184, 8, 0.22) 11.5px 14px, transparent 14.5px);
     }
 
     .scale {
@@ -225,23 +255,25 @@
       justify-content: space-between;
       font-size: 10.5px;
       color: #8b92a1;
-      margin-top: 2px;
+      margin-top: -9px;
     }
 
     .seg-label {
       font-size: 13.5px;
       font-weight: 600;
-      margin: 8px 0 8px;
+      margin: 10px 0 8px;
       color: var(--ink);
     }
 
     .seg-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
 
     .seg-btn {
+      min-height: 48px;
+      width: 100%;
       border: 1.5px solid var(--line);
       background: #fafbfc;
       border-radius: 11px;
@@ -378,17 +410,50 @@
     .bar-head {
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 10px;
       font-size: 12px;
       font-weight: 700;
       color: var(--charcoal);
       margin-bottom: 8px;
     }
 
+    .eq-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #4a5160;
+    }
+
+    .eq-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .eq-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .bar-card svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
     .flags {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
-      margin-top: 8px;
+      margin-top: 9px;
     }
 
     .flag {
@@ -435,13 +500,15 @@
     }
 
     .gate-input {
-      flex: 1;
-      min-width: 185px;
-      padding: 9px 12px;
+      flex: 1 1 200px;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 12px;
       border: 1.5px solid #d1d5df;
       border-radius: 9px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14px;
       background: #ffffff;
     }
 
@@ -451,13 +518,14 @@
     }
 
     .gate-btn {
+      min-height: 44px;
       background: var(--amber);
       color: var(--charcoal);
       border: none;
       border-radius: 9px;
-      padding: 9px 16px;
+      padding: 10px 18px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -470,12 +538,14 @@
       font-size: 12px;
       font-weight: 700;
       display: none;
+      overflow-wrap: anywhere;
     }
 
     .gate-msg.ok { display: block; color: var(--green); }
     .gate-msg.err { display: block; color: #c0392b; }
 
     .footer {
+      width: 100%;
       max-width: 1140px;
       margin: 6px auto 0;
       padding: 13px 24px 24px;
@@ -488,10 +558,20 @@
       color: #707787;
     }
 
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr; }
-      .result-banner { grid-template-columns: 1fr; }
+    @media (max-width: 768px) {
+      .topbar { padding: 12px 16px; }
+      .brand-logo { height: 26px; }
+      .au-badge { font-size: 11px; padding: 5px 10px; }
+      .shell { padding: 16px 16px 24px; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .card { padding: 16px; }
+      .result-banner { grid-template-columns: 1fr; padding: 16px; }
+      .rb-badge { text-align: left; }
+      .kpi-grid { grid-template-columns: 1fr; }
       .seg-row, .flags { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .gate-btn { width: 100%; }
+      .footer { padding: 14px 16px 24px; }
     }
   </style>
 </head>
@@ -611,7 +691,8 @@
             <span>Equity Used vs Buffer Remaining</span>
             <span id="equityPctLabel">75% used on next buy</span>
           </div>
-          <svg id="equityBarSvg" viewBox="0 0 460 66" width="100%" height="66" role="img" aria-label="Equity breakdown bar"></svg>
+          <svg id="equityBarSvg" viewBox="0 0 460 32" style="width:100%;max-width:100%;height:auto;display:block;" role="img" aria-label="Equity breakdown bar"></svg>
+          <div class="eq-legend" id="eqLegend"></div>
           <div class="flags">
             <div class="flag" id="flagLvr">LVR Healthy</div>
             <div class="flag" id="flagService">Serviceability OK</div>
@@ -661,6 +742,7 @@
         borrowCap: document.getElementById("borrowCap"),
         equityPctLabel: document.getElementById("equityPctLabel"),
         equityBarSvg: document.getElementById("equityBarSvg"),
+        eqLegend: document.getElementById("eqLegend"),
         statusChip: document.getElementById("statusChip"),
         flagLvr: document.getElementById("flagLvr"),
         flagService: document.getElementById("flagService"),
@@ -676,29 +758,26 @@
 
       function paintRange(input) {
         const pct = ((Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min))) * 100;
-        input.style.background = `linear-gradient(90deg, #f8b808 0%, #17171a ${pct}%, #e5e8ef ${pct}%)`;
+        input.style.setProperty("--pct", pct + "%");
       }
 
       function renderEquitySvg(totalHome, loan, usable) {
         const max = Math.max(totalHome, 1);
-        const w = 440;
+        const w = 460;
         const loanW = Math.min(w, (loan / max) * w);
         const usableW = Math.max(0, Math.min(w - loanW, (usable / max) * w));
         const bufferW = Math.max(0, w - loanW - usableW);
 
         els.equityBarSvg.innerHTML = `
-          <rect x="10" y="10" width="${w}" height="24" rx="8" fill="#eaedf3"/>
-          <rect x="10" y="10" width="${loanW.toFixed(1)}" height="24" rx="8" fill="#17171a"/>
-          ${usableW > 2 ? `<rect x="${(10 + loanW).toFixed(1)}" y="10" width="${usableW.toFixed(1)}" height="24" fill="#f8b808"/>` : ""}
-          ${bufferW > 2 ? `<rect x="${(10 + loanW + usableW).toFixed(1)}" y="10" width="${bufferW.toFixed(1)}" height="24" rx="0" fill="#4d65ff" opacity="0.28"/>` : ""}
-          <g font-size="10.5" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" fill="#4a5160">
-            <rect x="10" y="45" width="9" height="9" rx="2" fill="#17171a"/>
-            <text x="24" y="53">Existing Loan (${fmtAUD(loan)})</text>
-            <rect x="172" y="45" width="9" height="9" rx="2" fill="#f8b808"/>
-            <text x="186" y="53">Usable 80% (${fmtAUD(usable)})</text>
-            <rect x="330" y="45" width="9" height="9" rx="2" fill="#4d65ff" opacity="0.45"/>
-            <text x="344" y="53">20% Buffer</text>
-          </g>
+          <rect x="0" y="4" width="${w}" height="24" rx="8" fill="#eaedf3"/>
+          <rect x="0" y="4" width="${loanW.toFixed(1)}" height="24" rx="8" fill="#17171a"/>
+          ${usableW > 2 ? `<rect x="${loanW.toFixed(1)}" y="4" width="${usableW.toFixed(1)}" height="24" fill="#f8b808"/>` : ""}
+          ${bufferW > 2 ? `<rect x="${(loanW + usableW).toFixed(1)}" y="4" width="${bufferW.toFixed(1)}" height="24" rx="4" fill="#4d65ff" opacity="0.28"/>` : ""}
+        `;
+        els.eqLegend.innerHTML = `
+          <span><i class="eq-dot" style="background:#17171a"></i>Existing Loan (${fmtAUD(loan)})</span>
+          <span><i class="eq-dot" style="background:#f8b808"></i>Usable 80% (${fmtAUD(usable)})</span>
+          <span><i class="eq-dot" style="background:rgba(77,101,255,0.45)"></i>20% Buffer</span>
         `;
       }
 
