@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equity & Borrowing Power Snapshot | Search Property</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --amber: #f8b808;
+      --amber-dark: #d99400;
+      --amber-soft: #fff8df;
+      --charcoal: #17171a;
+      --ink: #1e222b;
+      --muted: #5d6473;
+      --blue: #4d65ff;
+      --green: #0f9d58;
+      --green-soft: #e9f9f0;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --line: #e4e7ee;
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(23, 23, 26, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(850px 380px at 95% -5%, rgba(248, 184, 8, 0.16), transparent 60%),
+        radial-gradient(700px 340px at 0% 0%, rgba(77, 101, 255, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .au-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--charcoal);
+      background: var(--amber-soft);
+      border: 1px solid #f7dc84;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 15px 24px 22px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0 0 5px;
+      color: var(--charcoal);
+    }
+
+    .underline {
+      background: linear-gradient(transparent 62%, rgba(248, 184, 8, 0.52) 62%);
+      padding: 0 2px;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    .status-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #b8e8cd;
+      white-space: nowrap;
+    }
+
+    .status-chip.amber {
+      background: var(--amber-soft);
+      color: #9e6b00;
+      border-color: #f4d67c;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 17px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--charcoal);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .section-tag i {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      background: var(--amber);
+      display: inline-block;
+    }
+
+    .control {
+      margin-bottom: 14px;
+    }
+
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .control-head label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .val-pill {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--charcoal);
+      background: #f2f4f8;
+      padding: 2px 9px;
+      border-radius: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #e5e8ef;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--charcoal);
+      border: 3px solid var(--amber);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--charcoal);
+      border: 3px solid var(--amber);
+    }
+
+    .scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: #8b92a1;
+      margin-top: 2px;
+    }
+
+    .seg-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin: 8px 0 8px;
+      color: var(--ink);
+    }
+
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .seg-btn {
+      border: 1.5px solid var(--line);
+      background: #fafbfc;
+      border-radius: 11px;
+      padding: 9px 8px;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .seg-btn strong {
+      display: block;
+      font-size: 12px;
+      color: var(--charcoal);
+    }
+
+    .seg-btn span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .seg-btn.active {
+      border-color: var(--amber-dark);
+      background: var(--amber-soft);
+      box-shadow: 0 0 0 3px rgba(248, 184, 8, 0.18);
+    }
+
+    .result-banner {
+      background: var(--charcoal);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 13px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .rb-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--amber);
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .rb-num {
+      font-size: clamp(30px, 3.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rb-sub {
+      font-size: 12.5px;
+      color: #c7ccd6;
+      margin-top: 3px;
+    }
+
+    .rb-badge {
+      background: rgba(248, 184, 8, 0.15);
+      border: 1px solid rgba(248, 184, 8, 0.45);
+      border-radius: 12px;
+      padding: 10px 13px;
+      text-align: center;
+      min-width: 116px;
+    }
+
+    .rb-badge span {
+      display: block;
+      font-size: 10px;
+      color: #f6d87b;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .rb-badge strong {
+      display: block;
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .kpi {
+      background: #f8f9fb;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 13px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--charcoal);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .bar-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 13px;
+      background: #fcfcfd;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .flags {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .flag {
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #bce9ce;
+    }
+
+    .flag.warn {
+      background: var(--amber-soft);
+      color: #9e6b00;
+      border-color: #f4d67c;
+    }
+
+    .gate {
+      background: linear-gradient(135deg, #fff9e6 0%, #f4f6ff 100%);
+      border: 1.5px solid #efd57d;
+      border-radius: 13px;
+      padding: 14px 16px;
+    }
+
+    .gate h3 {
+      margin: 0 0 3px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--charcoal);
+    }
+
+    .gate p {
+      margin: 0 0 9px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gate-input {
+      flex: 1;
+      min-width: 185px;
+      padding: 9px 12px;
+      border: 1.5px solid #d1d5df;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #ffffff;
+    }
+
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--charcoal);
+    }
+
+    .gate-btn {
+      background: var(--amber);
+      color: var(--charcoal);
+      border: none;
+      border-radius: 9px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .gate-btn:hover { background: var(--amber-dark); color: #ffffff; }
+
+    .gate-msg {
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .gate-msg.ok { display: block; color: var(--green); }
+    .gate-msg.err { display: block; color: #c0392b; }
+
+    .footer {
+      max-width: 1140px;
+      margin: 6px auto 0;
+      padding: 13px 24px 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #707787;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .result-banner { grid-template-columns: 1fr; }
+      .seg-row, .flags { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <img src="./logo.png" alt="Search Property" class="brand-logo">
+      <span class="au-badge">Australian Investor Snapshot</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <h1>Check Your <span class="underline">Usable Equity</span> &amp; Next Purchase Window</h1>
+        <p>Estimate how your current home equity, mortgage debt, and household income line up before booking a Free Assessment Call.</p>
+      </div>
+      <div class="status-chip" id="statusChip">Ready to Source</div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="section-tag"><i></i>Your Current Position (AUD)</div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="homeVal">Estimated home value</label>
+            <span class="val-pill" id="homeValOut">$950,000</span>
+          </div>
+          <input type="range" id="homeVal" min="400000" max="2500000" step="25000" value="950000">
+          <div class="scale"><span>$400k</span><span>$1.4M</span><span>$2.5M</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="mortgage">Remaining owner-occupied loan</label>
+            <span class="val-pill" id="mortgageOut">$520,000</span>
+          </div>
+          <input type="range" id="mortgage" min="0" max="1800000" step="20000" value="520000">
+          <div class="scale"><span>$0</span><span>$900k</span><span>$1.8M</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="income">Gross household income (per year)</label>
+            <span class="val-pill" id="incomeOut">$210,000</span>
+          </div>
+          <input type="range" id="income" min="100000" max="500000" step="10000" value="250000">
+          <div class="scale"><span>$100k</span><span>$300k</span><span>$500k</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="invDebt">Existing investment loans</label>
+            <span class="val-pill" id="invDebtOut">$0</span>
+          </div>
+          <input type="range" id="invDebt" min="0" max="1500000" step="25000" value="0">
+          <div class="scale"><span>$0</span><span>$750k</span><span>$1.5M</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="expenses">Monthly living expenses</label>
+            <span class="val-pill" id="expensesOut">$4,800/mo</span>
+          </div>
+          <input type="range" id="expenses" min="2500" max="12000" step="100" value="4800">
+          <div class="scale"><span>$2.5k</span><span>$7k</span><span>$12k</span></div>
+        </div>
+
+        <div class="seg-label">Target investment strategy</div>
+        <div class="seg-row" role="group" aria-label="Target investment strategy">
+          <button type="button" class="seg-btn" data-yield="0.038" data-label="Growth Metro">
+            <strong>Growth Metro</strong>
+            <span>~3.8% yield</span>
+          </button>
+          <button type="button" class="seg-btn active" data-yield="0.049" data-label="Balanced">
+            <strong>Balanced</strong>
+            <span>~4.9% yield</span>
+          </button>
+          <button type="button" class="seg-btn" data-yield="0.064" data-label="High Yield">
+            <strong>High Yield</strong>
+            <span>~6.4% yield</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-tag"><i></i>Indicative Next-Property Capacity</div>
+
+        <div class="result-banner">
+          <div>
+            <div class="rb-kicker">Usable Equity at 80% LVR</div>
+            <div class="rb-num" id="usableEquity">$240,000</div>
+            <div class="rb-sub" id="equitySub">80% LVR ceiling ($760k) minus current loan ($520k).</div>
+          </div>
+          <div class="rb-badge">
+            <span>Current LVR</span>
+            <strong id="currentLvr">54.7%</strong>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Indicative Next Budget</div>
+            <div class="kpi-val" id="nextBudget">$720,000</div>
+            <div class="kpi-sub" id="budgetSub">Equity-backed (25% deposit + costs)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Est. Borrowing Buffer</div>
+            <div class="kpi-val" id="borrowCap">$830,000</div>
+            <div class="kpi-sub">Assumes ~3% APRA-style buffer</div>
+          </div>
+        </div>
+
+        <div class="bar-card">
+          <div class="bar-head">
+            <span>Equity Used vs Buffer Remaining</span>
+            <span id="equityPctLabel">75% used on next buy</span>
+          </div>
+          <svg id="equityBarSvg" viewBox="0 0 460 66" width="100%" height="66" role="img" aria-label="Equity breakdown bar"></svg>
+          <div class="flags">
+            <div class="flag" id="flagLvr">LVR Healthy</div>
+            <div class="flag" id="flagService">Serviceability OK</div>
+            <div class="flag" id="flagYield">Balanced Yield</div>
+          </div>
+        </div>
+
+        <div class="gate">
+          <h3>Get this Investment Readiness Snapshot sent to you</h3>
+          <p>Includes your usable equity breakdown and 3 broker questions to confirm exact borrowing power.</p>
+          <form class="gate-form" id="gateForm" novalidate>
+            <input type="email" class="gate-input" id="gateEmail" placeholder="you@email.com.au" aria-label="Email address" required>
+            <button type="submit" class="gate-btn">Send Snapshot</button>
+          </form>
+          <div class="gate-msg" id="gateMsg"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>General indicative estimate only. Confirm exact borrowing capacity with a licensed mortgage broker.</span>
+    <span>Interactive prototype built for Personal Finance with Ravi Sharma</span>
+  </footer>
+
+  <script>
+    (function () {
+      let targetYield = 0.049;
+      let targetLabel = "Balanced";
+
+      const els = {
+        homeVal: document.getElementById("homeVal"),
+        mortgage: document.getElementById("mortgage"),
+        income: document.getElementById("income"),
+        invDebt: document.getElementById("invDebt"),
+        expenses: document.getElementById("expenses"),
+        homeValOut: document.getElementById("homeValOut"),
+        mortgageOut: document.getElementById("mortgageOut"),
+        incomeOut: document.getElementById("incomeOut"),
+        invDebtOut: document.getElementById("invDebtOut"),
+        expensesOut: document.getElementById("expensesOut"),
+        usableEquity: document.getElementById("usableEquity"),
+        equitySub: document.getElementById("equitySub"),
+        currentLvr: document.getElementById("currentLvr"),
+        nextBudget: document.getElementById("nextBudget"),
+        budgetSub: document.getElementById("budgetSub"),
+        borrowCap: document.getElementById("borrowCap"),
+        equityPctLabel: document.getElementById("equityPctLabel"),
+        equityBarSvg: document.getElementById("equityBarSvg"),
+        statusChip: document.getElementById("statusChip"),
+        flagLvr: document.getElementById("flagLvr"),
+        flagService: document.getElementById("flagService"),
+        flagYield: document.getElementById("flagYield"),
+        gateForm: document.getElementById("gateForm"),
+        gateEmail: document.getElementById("gateEmail"),
+        gateMsg: document.getElementById("gateMsg")
+      };
+
+      function fmtAUD(n) {
+        return "$" + Math.round(n).toLocaleString("en-AU");
+      }
+
+      function paintRange(input) {
+        const pct = ((Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min))) * 100;
+        input.style.background = `linear-gradient(90deg, #f8b808 0%, #17171a ${pct}%, #e5e8ef ${pct}%)`;
+      }
+
+      function renderEquitySvg(totalHome, loan, usable) {
+        const max = Math.max(totalHome, 1);
+        const w = 440;
+        const loanW = Math.min(w, (loan / max) * w);
+        const usableW = Math.max(0, Math.min(w - loanW, (usable / max) * w));
+        const bufferW = Math.max(0, w - loanW - usableW);
+
+        els.equityBarSvg.innerHTML = `
+          <rect x="10" y="10" width="${w}" height="24" rx="8" fill="#eaedf3"/>
+          <rect x="10" y="10" width="${loanW.toFixed(1)}" height="24" rx="8" fill="#17171a"/>
+          ${usableW > 2 ? `<rect x="${(10 + loanW).toFixed(1)}" y="10" width="${usableW.toFixed(1)}" height="24" fill="#f8b808"/>` : ""}
+          ${bufferW > 2 ? `<rect x="${(10 + loanW + usableW).toFixed(1)}" y="10" width="${bufferW.toFixed(1)}" height="24" rx="0" fill="#4d65ff" opacity="0.28"/>` : ""}
+          <g font-size="10.5" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" fill="#4a5160">
+            <rect x="10" y="45" width="9" height="9" rx="2" fill="#17171a"/>
+            <text x="24" y="53">Existing Loan (${fmtAUD(loan)})</text>
+            <rect x="172" y="45" width="9" height="9" rx="2" fill="#f8b808"/>
+            <text x="186" y="53">Usable 80% (${fmtAUD(usable)})</text>
+            <rect x="330" y="45" width="9" height="9" rx="2" fill="#4d65ff" opacity="0.45"/>
+            <text x="344" y="53">20% Buffer</text>
+          </g>
+        `;
+      }
+
+      function update() {
+        const home = Number(els.homeVal.value);
+        if (Number(els.mortgage.value) > home) els.mortgage.value = String(home);
+        const loan = Number(els.mortgage.value);
+        const inc = Number(els.income.value);
+        const inv = Number(els.invDebt.value);
+        const exp = Number(els.expenses.value);
+
+        [els.homeVal, els.mortgage, els.income, els.invDebt, els.expenses].forEach(paintRange);
+
+        const max80 = home * 0.8;
+        const usable = Math.max(0, max80 - loan);
+        const lvr = home > 0 ? (loan / home) * 100 : 0;
+
+        // Rough Australian serviceability proxy: ~5.1x gross income minus living expense drag + existing debts + yield uplift.
+        const expenseDrag = Math.max(0, (exp - 3500) * 58);
+        const grossCap = Math.max(0, inc * 5.2 - expenseDrag - loan * 0.9 - inv * 0.72);
+        const yieldBoost = 1 + (targetYield - 0.038) * 3.8;
+        const borrowPower = Math.max(0, grossCap * yieldBoost);
+
+        // Next property needs ~25% cash/equity (20% deposit + ~5% stamp duty/costs).
+        const equityMaxPurchase = usable / 0.25;
+        const nextBudget = Math.max(0, Math.min(equityMaxPurchase, borrowPower));
+        const equityNeededForNext = nextBudget * 0.25;
+        const usedPct = usable > 0 ? Math.min(100, Math.round((equityNeededForNext / usable) * 100)) : 0;
+
+        els.homeValOut.textContent = fmtAUD(home);
+        els.mortgageOut.textContent = fmtAUD(loan);
+        els.incomeOut.textContent = fmtAUD(inc);
+        els.invDebtOut.textContent = fmtAUD(inv);
+        els.expensesOut.textContent = fmtAUD(exp) + "/mo";
+
+        els.usableEquity.textContent = fmtAUD(usable);
+        els.equitySub.textContent = `80% LVR limit (${fmtAUD(max80)}) minus current loan (${fmtAUD(loan)}).`;
+        els.currentLvr.textContent = lvr.toFixed(1) + "%";
+        els.nextBudget.textContent = fmtAUD(nextBudget);
+        els.borrowCap.textContent = fmtAUD(borrowPower);
+        els.equityPctLabel.textContent = usable > 0 ? `${usedPct}% of usable equity allocated` : "Build equity first";
+
+        const limiting = equityMaxPurchase < borrowPower ? "Equity-bound" : "Serviceability-bound";
+        els.budgetSub.textContent = nextBudget > 0 ? `${limiting} (20% deposit + ~5% costs)` : "Needs equity or income uplift";
+
+        const ready = nextBudget >= 450000;
+        els.statusChip.textContent = ready ? "Ready to Source" : nextBudget >= 250000 ? "Broker Review First" : "Build Equity / Cash";
+        els.statusChip.className = ready ? "status-chip" : "status-chip amber";
+
+        els.flagLvr.textContent = lvr <= 70 ? "LVR Healthy" : lvr <= 80 ? "LVR Moderate" : "LVR Over 80%";
+        els.flagLvr.className = lvr <= 75 ? "flag" : "flag warn";
+        els.flagService.textContent = borrowPower >= 500000 ? "Serviceability OK" : "Tight Serviceability";
+        els.flagService.className = borrowPower >= 500000 ? "flag" : "flag warn";
+        els.flagYield.textContent = `${targetLabel} Yield`;
+
+        renderEquitySvg(home, loan, usable);
+      }
+
+      document.querySelectorAll(".seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          targetYield = Number(btn.dataset.yield);
+          targetLabel = btn.dataset.label;
+          update();
+        });
+      });
+
+      [els.homeVal, els.mortgage, els.income, els.invDebt, els.expenses].forEach((input) => {
+        input.addEventListener("input", update);
+      });
+
+      els.gateForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = els.gateEmail.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          els.gateMsg.className = "gate-msg err";
+          els.gateMsg.textContent = "Please enter a valid email address.";
+          return;
+        }
+        els.gateMsg.className = "gate-msg ok";
+        els.gateMsg.textContent = `Demo mode: Equity Snapshot ready for ${email} (no external email sent).`;
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>
