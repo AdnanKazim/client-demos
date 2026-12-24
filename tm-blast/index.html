@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Overview &amp; GEO Visibility Readiness Check | TM Blast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f3f7fa; color: #1b283d; font-family: 'Poppins', -apple-system, sans-serif; }
+  :root { --blue: #307cab; --wpblue: #007cba; --navy: #233452; --light: #c1d7e6; --green: #00b070; --border: #d5e2eb; }
+  .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { height: 48px; width: 48px; object-fit: contain; display: block; border-radius: 50%; }
+  .brand-name { font-weight: 800; color: var(--navy); font-size: 18px; line-height: 1.1; }
+  .brand-sub { font-size: 12px; color: #5b6f86; }
+  .pill { font-size: 12px; font-weight: 600; color: var(--navy); background: #e8f2f8; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--light); }
+  .hero { padding: 30px 0 20px; }
+  .hero h1 { font-family: 'PT Serif', Georgia, serif; margin: 0 0 8px; font-size: clamp(28px, 3.8vw, 40px); line-height: 1.18; color: var(--navy); }
+  .hero p { margin: 0; max-width: 680px; color: #4c6078; font-size: clamp(14px, 1.6vw, 16px); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr); gap: 22px; padding-bottom: 36px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: 0 6px 24px rgba(35,52,82,0.06); min-width: 0; }
+  .card h2 { margin: 0 0 6px; font-size: 18px; color: var(--navy); }
+  .card .hint { margin: 0 0 18px; font-size: 13px; color: #64778c; }
+  .check-group { display: grid; gap: 10px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; border: 1.5px solid var(--border); border-radius: 11px; cursor: pointer; transition: all 0.15s; min-height: 50px; background: #fff; }
+  .check-item:hover { border-color: var(--blue); background: #f6fbff; }
+  .check-item.active { border-color: var(--blue); background: #ebf5fc; }
+  .check-item input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--blue); flex-shrink: 0; cursor: pointer; }
+  .check-copy { flex: 1; min-width: 0; }
+  .check-title { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .check-meta { font-size: 12px; color: #5b6f86; margin-top: 2px; }
+  .pts { font-size: 11px; font-weight: 700; color: var(--blue); background: #dcebf5; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .result-card { background: var(--navy); color: #fff; border: none; }
+  .result-card h2 { color: #fff; }
+  .meter-wrap { margin: 14px 0 18px; }
+  .score-big { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .score-big strong { font-size: 46px; line-height: 1; font-weight: 800; color: #fff; }
+  .score-tag { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: rgba(0,208,132,0.2); color: #5ef2b6; }
+  .meter-bar { width: 100%; height: 12px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; }
+  .meter-fill { height: 100%; width: 45%; background: linear-gradient(90deg, #307cab, #00d084); border-radius: 999px; transition: width 0.3s ease; }
+  .pillars { display: grid; gap: 10px; margin: 18px 0; }
+  .pillar { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
+  .pillar strong { color: #8ad3ff; }
+  .gap-box { background: rgba(48,124,171,0.28); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #e2f2fc; line-height: 1.45; margin-bottom: 18px; }
+  .gate label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #dbe9f5; }
+  .gate-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate-row input { flex: 1 1 180px; min-width: 0; width: 100%; min-height: 44px; border-radius: 8px; border: none; padding: 0 12px; font-family: inherit; font-size: 14px; }
+  .gate-row button { min-height: 44px; padding: 0 18px; border-radius: 8px; border: none; background: #00d084; color: #0a2a1e; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .gate-ok { display: none; margin-top: 10px; font-size: 12px; color: #7ef7c5; font-weight: 600; }
+  footer { text-align: center; padding: 12px 16px 28px; font-size: 12px; color: #64778c; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate-row { flex-direction: column; }
+    .gate-row button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="TM Blast logo">
+      <div>
+        <div class="brand-name">TM Blast</div>
+        <div class="brand-sub">Fractional SEO, PPC &amp; GEO Services</div>
+      </div>
+    </div>
+    <span class="pill">AI Overview &amp; GEO Self-Check</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>AI Overview &amp; GEO Visibility Readiness Check</h1>
+    <p>Check which signals your SaaS site already has in place to show up as a linkable brand recommendation in Google AI Overviews and answer engines.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Toggle the signals live on your site today</h2>
+      <p class="hint">Score updates instantly as you check each AI SEO / GEO pillar.</p>
+      <div class="check-group" id="checklist"></div>
+    </div>
+
+    <aside class="card result-card">
+      <h2>Your AI Visibility Score</h2>
+      <div class="meter-wrap">
+        <div class="score-big">
+          <strong id="score">42%</strong>
+          <span class="score-tag" id="tier">Needs Authority Signals</span>
+        </div>
+        <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+      </div>
+
+      <div class="pillars" id="pillars"></div>
+
+      <div class="gap-box" id="gap-box"></div>
+
+      <form class="gate" id="gate-form">
+        <label for="email">Get Greg's 5-point AI Overview fix list</label>
+        <div class="gate-row">
+          <input type="email" id="email" placeholder="founder@yourcompany.com" required>
+          <button type="submit">Send Check</button>
+        </div>
+        <div class="gate-ok" id="gate-ok"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Interactive prototype built for TM Blast</footer>
+
+<script>
+const ITEMS = [
+  { id: 1, pillar: 'Entity', pts: 15, title: 'Brand Knowledge Panel populated cleanly', meta: 'Clicking your brand name shows accurate services, founder, and links.', checked: true },
+  { id: 2, pillar: 'Tracking', pts: 15, title: 'Weekly tracking in Otterly.AI or AI Overview incognito checks', meta: 'You monitor unbranded queries like "Top SaaS SEO Consultant" weekly.', checked: true },
+  { id: 3, pillar: 'Content', pts: 12, title: 'Dedicated service pages matching high-intent GEO queries', meta: 'Clear pages for each core offer instead of one vague homepage.', checked: true },
+  { id: 4, pillar: 'Authority', pts: 16, title: 'Third-party brand mentions & listicle citations', meta: 'Independent sites corroborate your name alongside your target category.', checked: false },
+  { id: 5, pillar: 'Proof', pts: 14, title: 'Case studies structured with named metrics & outcomes', meta: 'Clear before/after stories LLMs can summarize accurately.', checked: false },
+  { id: 6, pillar: 'Schema', pts: 14, title: 'Organization, Person & FAQ schema validated', meta: 'Helps crawlers tie your founder name directly to your agency services.', checked: false },
+  { id: 7, pillar: 'Bing/Maps', pts: 14, title: 'Bing indexing & Apple Maps / GBP profiles aligned', meta: 'Consistent NAP and service descriptions feeding multi-engine AI answers.', checked: false }
+];
+
+const list = document.getElementById('checklist');
+
+function render() {
+  list.innerHTML = ITEMS.map(item => `
+    <label class="check-item ${item.checked ? 'active' : ''}" data-id="${item.id}">
+      <input type="checkbox" ${item.checked ? 'checked' : ''}>
+      <div class="check-copy">
+        <div class="check-title">${item.title}</div>
+        <div class="check-meta">${item.meta}</div>
+      </div>
+      <span class="pts">+${item.pts} pts</span>
+    </label>
+  `).join('');
+
+  list.querySelectorAll('.check-item input').forEach(cb => {
+    cb.addEventListener('change', (e) => {
+      const id = Number(e.target.closest('.check-item').dataset.id);
+      const found = ITEMS.find(x => x.id === id);
+      found.checked = e.target.checked;
+      render();
+      update();
+    });
+  });
+}
+
+function update() {
+  const total = ITEMS.reduce((s, i) => s + (i.checked ? i.pts : 0), 0);
+  document.getElementById('score').textContent = `${total}%`;
+  document.getElementById('meter-fill').style.width = `${total}%`;
+
+  const tier = document.getElementById('tier');
+  if (total >= 80) {
+    tier.textContent = 'AI Overview Ready';
+    tier.style.background = 'rgba(0,208,132,0.22)';
+    tier.style.color = '#6cf5be';
+  } else if (total >= 50) {
+    tier.textContent = 'Building Momentum';
+    tier.style.background = 'rgba(255,209,102,0.22)';
+    tier.style.color = '#ffd97d';
+  } else {
+    tier.textContent = 'Needs Authority Signals';
+    tier.style.background = 'rgba(255,107,107,0.22)';
+    tier.style.color = '#ff9c9c';
+  }
+
+  const missing = ITEMS.filter(i => !i.checked);
+  const next = missing.slice(0, 2);
+  document.getElementById('gap-box').innerHTML = next.length
+    ? `<strong>Top priority next:</strong> ${next.map(n => n.title).join(' &bull; ')}`
+    : `<strong>All 7 GEO signals active!</strong> Focus on scaling branded mentions and query variations.`;
+
+  const doneCount = ITEMS.filter(i => i.checked).length;
+  const citationOdds = Math.min(94, Math.round(total * 0.85 + 8));
+  document.getElementById('pillars').innerHTML = `
+    <div class="pillar"><span>Signals Enabled</span><strong>${doneCount} / ${ITEMS.length}</strong></div>
+    <div class="pillar"><span>Estimated AI Citation Readiness</span><strong>${citationOdds}%</strong></div>
+  `;
+}
+
+document.getElementById('gate-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const ok = document.getElementById('gate-ok');
+  ok.style.display = 'block';
+  ok.textContent = `Demo mode: Checklist ready for ${email} (no external email sent).`;
+});
+
+render();
+update();
+</script>
+</body>
+</html>

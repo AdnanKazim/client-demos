@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>90-Day LTVmaxxing Paid Acquisition Calculator | SaaS Camp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #0b0f0d; color: #f6f7f6; font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif; }
+  :root { --yellow: #ffd84d; --amber: #e9ad00; --card: #131816; --border: #252d29; --muted: #98a29d; }
+  .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 1px solid var(--border); padding: 14px 0; background: #0b0f0d; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand img { height: 38px; width: 38px; border-radius: 10px; border: 1px solid rgba(255,216,77,0.35); }
+  .brand strong { font-size: 18px; display: block; color: #fff; line-height: 1.1; }
+  .brand span { font-size: 12px; color: var(--yellow); }
+  .pill { font-size: 12px; font-weight: 700; color: #0b0f0d; background: var(--yellow); padding: 6px 13px; border-radius: 999px; }
+  .hero { padding: 30px 0 20px; }
+  h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; }
+  h1 span { color: var(--yellow); }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.7vw, 16px); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; padding-bottom: 38px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; min-width: 0; }
+  .ctrl { margin-bottom: 17px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 14px; }
+  .ctrl-top span { color: #d3dad6; }
+  .ctrl-top strong { color: var(--yellow); font-weight: 800; }
+  input[type="range"] { width: 100%; height: 28px; accent-color: var(--yellow); cursor: pointer; }
+  .hero-kpi { background: linear-gradient(135deg, #2a2208, #19160a); border: 1px solid rgba(255,216,77,0.35); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+  .hero-kpi span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--yellow); font-weight: 700; }
+  .hero-kpi strong { display: block; font-size: clamp(32px, 4vw, 42px); font-weight: 800; color: #fff; margin: 2px 0; }
+  .hero-kpi small { font-size: 13px; color: #ddd2aa; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .stat { background: #0e1210; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .stat span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .stat strong { font-size: 18px; color: #fff; font-weight: 800; }
+  .curve-box { background: #0e1210; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 16px; }
+  .curve-box svg { width: 100%; height: auto; display: block; }
+  .gate-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .gate-row input { flex: 1 1 180px; width: 100%; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: #0b0f0d; color: #fff; font-family: inherit; font-size: 14px; }
+  .gate-row button { min-height: 44px; padding: 0 18px; border-radius: 10px; border: none; background: var(--yellow); color: #0b0f0d; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 9px; font-size: 12px; color: var(--yellow); font-weight: 600; }
+  footer { text-align: center; padding: 10px 16px 28px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate-row { flex-direction: column; }
+    .gate-row button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="SaaS Camp logo">
+      <div>
+        <strong>SaaS Camp</strong>
+        <span>90-Day LTVmaxxing Sprint</span>
+      </div>
+    </div>
+    <span class="pill">Paid Acquisition Calculator</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Stop Burning Ad Spend. Model Your <span>LTVmaxxing</span> Sprint.</h1>
+    <p>Plug in your current SaaS economics to estimate CAC payback, wasted spend leakage, and projected 10-month ARR upside from an in-house paid acquisition system.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Monthly paid ad budget</span><strong id="spend-v">$25,000</strong></div>
+        <input type="range" id="spend" min="5000" max="150000" step="2500" value="25000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Average Monthly Plan (ARPA)</span><strong id="arpa-v">$450/mo</strong></div>
+        <input type="range" id="arpa" min="50" max="4000" step="50" value="450">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Gross margin</span><strong id="gm-v">82%</strong></div>
+        <input type="range" id="gm" min="50" max="95" value="82">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Monthly logo churn</span><strong id="churn-v">4.0%</strong></div>
+        <input type="range" id="churn" min="1" max="12" step="0.5" value="4">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Current cost per paid customer (CAC)</span><strong id="cac-v">$2,400</strong></div>
+        <input type="range" id="cac" min="300" max="15000" step="100" value="2400">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="hero-kpi">
+        <span>Projected 10-Month ARR Added</span>
+        <strong id="arr-v">$0</strong>
+        <small id="status-txt">Healthy unit economics</small>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span>LTV : CAC Ratio</span><strong id="ltvcac-v">0.0x</strong></div>
+        <div class="stat"><span>CAC Payback</span><strong id="payback-v">0 mo</strong></div>
+        <div class="stat"><span>Est. Wasted Spend / Qtr</span><strong id="waste-v">$0</strong></div>
+      </div>
+
+      <div class="curve-box">
+        <div style="font-size:12px;color:#d3dad6;font-weight:700;margin-bottom:6px;">Cumulative Net Revenue vs. Ad Spend (12 Months)</div>
+        <svg viewBox="0 0 420 140" id="chart-svg"></svg>
+      </div>
+
+      <form id="gate-form">
+        <div style="font-size:13px;font-weight:700;">See if you qualify for the 90-day sprint</div>
+        <div class="gate-row">
+          <input type="email" id="email" placeholder="founder@your-saas.com" required>
+          <button type="submit">Unlock Audit</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>Interactive prototype built for Denis Shatalin</footer>
+
+<script>
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+function calc() {
+  const spend = +document.getElementById('spend').value;
+  const arpa = +document.getElementById('arpa').value;
+  const gm = +document.getElementById('gm').value / 100;
+  const churn = +document.getElementById('churn').value / 100;
+  const cac = +document.getElementById('cac').value;
+
+  document.getElementById('spend-v').textContent = fmt(spend);
+  document.getElementById('arpa-v').textContent = fmt(arpa) + '/mo';
+  document.getElementById('gm-v').textContent = `${Math.round(gm * 100)}%`;
+  document.getElementById('churn-v').textContent = `${(churn * 100).toFixed(1)}%`;
+  document.getElementById('cac-v').textContent = fmt(cac);
+
+  const ltv = (arpa * gm) / churn;
+  const ratio = ltv / cac;
+  const payback = cac / (arpa * gm);
+  const custPerMo = spend / cac;
+  const optCustPerMo = spend / (cac * 0.72);
+  const arr10 = optCustPerMo * arpa * 12 * 10 * Math.pow(1 - churn, 4);
+  const wasteQtr = spend * 3 * (ratio < 3 ? 0.38 : 0.22);
+
+  document.getElementById('arr-v').textContent = fmt(arr10);
+  document.getElementById('ltvcac-v').textContent = `${ratio.toFixed(1)}x`;
+  document.getElementById('payback-v').textContent = `${payback.toFixed(1)} mo`;
+  document.getElementById('waste-v').textContent = fmt(wasteQtr);
+  document.getElementById('status-txt').textContent = ratio >= 3.5
+    ? 'Ready to scale aggressively inside a 90-day LTVmaxxing Sprint'
+    : ratio >= 2
+    ? 'Borderline payback. Tighten funnel conversion before increasing spend'
+    : 'Warning: Ad spend is leaking cash. Fix offer & call funnel before scaling';
+
+  // Build SVG comparison line chart (current vs optimized cumulative MRR value)
+  const ptsBase = [], ptsOpt = [];
+  let maxVal = 1;
+  for (let m = 0; m <= 12; m++) {
+    const b = custPerMo * arpa * gm * (m * (m + 1) / 2) * (1 - churn * m * 0.25);
+    const o = optCustPerMo * arpa * gm * (m * (m + 1) / 2) * (1 - churn * m * 0.20);
+    ptsBase.push(Math.max(0, b));
+    ptsOpt.push(Math.max(0, o));
+    if (o > maxVal) maxVal = o;
+  }
+  const toPath = arr => arr.map((v, i) => {
+    const x = 16 + (i / 12) * 388;
+    const y = 122 - (v / maxVal) * 98;
+    return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+
+  document.getElementById('chart-svg').innerHTML = `
+    <line x1="16" y1="122" x2="404" y2="122" stroke="#252d29" stroke-width="1"/>
+    <line x1="16" y1="73" x2="404" y2="73" stroke="#1e2522" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="16" y1="24" x2="404" y2="24" stroke="#1e2522" stroke-width="1" stroke-dasharray="4 4"/>
+    <path d="${toPath(ptsBase)}" fill="none" stroke="#6d7b74" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <path d="${toPath(ptsOpt)}" fill="none" stroke="#ffd84d" stroke-width="3"/>
+    <text x="20" y="16" fill="#ffd84d" font-size="11" font-weight="700">LTVmaxxing Funnel (-28% CAC)</text>
+    <text x="240" y="16" fill="#8fa097" font-size="11">Current Funnel</text>
+    <text x="16" y="136" fill="#7c8a83" font-size="10">Mo 0</text>
+    <text x="195" y="136" fill="#7c8a83" font-size="10">Mo 6</text>
+    <text x="378" y="136" fill="#7c8a83" font-size="10">Mo 12</text>
+  `;
+}
+['spend','arpa','gm','churn','cac'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+document.getElementById('gate-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('gate-msg');
+  msg.style.display = 'block';
+  msg.textContent = `Demo mode: Sprint readiness readout unlocked for ${email} (no email sent).`;
+});
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Search &amp; GEO Content Retainer Estimator | Jitendra Vaswani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f5f7ff; color: #070b1f; font-family: 'Inter', -apple-system, sans-serif; }
+  :root { --primary: #0d45ff; --purple: #8b3dff; --teal: #11dbb9; --ink: #070b1f; --border: #dde3f5; --muted: #515a7a; }
+  .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+  header { background: #070b1f; padding: 12px 0; border-bottom: 1px solid #1a2146; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .head img { height: 42px; width: auto; max-width: 210px; display: block; }
+  .pill { font-size: 12px; font-weight: 700; color: #070b1f; background: var(--teal); padding: 6px 13px; border-radius: 999px; }
+  .hero { padding: 30px 0 20px; }
+  h1 { font-family: 'Commissioner', sans-serif; margin: 0 0 8px; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; }
+  h1 em { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: var(--primary); font-size: 1.12em; padding-right: 0.16em; }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 16px); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr); gap: 22px; padding-bottom: 38px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgba(13,69,255,0.06); min-width: 0; }
+  .lbl { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 9px; display: block; }
+  .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 18px; }
+  .t-btn { min-height: 62px; padding: 10px; border-radius: 11px; border: 1.5px solid var(--border); background: #f8f9ff; color: var(--ink); font-family: inherit; cursor: pointer; text-align: left; transition: all 0.14s; }
+  .t-btn strong { display: block; font-size: 14px; }
+  .t-btn small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .t-btn.on { border-color: var(--primary); background: #edf1ff; color: var(--primary); }
+  .addons { display: grid; gap: 9px; margin-bottom: 18px; }
+  .addon { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 11px; cursor: pointer; min-height: 48px; }
+  .addon.on { border-color: var(--primary); background: #f2f5ff; }
+  .addon-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .addon input { width: 18px; height: 18px; accent-color: var(--primary); flex-shrink: 0; }
+  .addon strong { font-size: 14px; color: var(--ink); display: block; }
+  .addon small { font-size: 12px; color: var(--muted); }
+  .price-tag { font-size: 13px; font-weight: 700; color: var(--primary); white-space: nowrap; }
+  .ctrl-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+  input[type="range"] { width: 100%; height: 28px; accent-color: var(--primary); cursor: pointer; }
+  .summary { background: linear-gradient(150deg, #070b1f 0%, #10194b 100%); color: #fff; border: none; }
+  .sum-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); font-weight: 700; }
+  .sum-range { font-family: 'Commissioner', sans-serif; font-size: clamp(28px, 3.6vw, 38px); font-weight: 800; margin: 4px 0 6px; }
+  .sum-sub { font-size: 13px; color: #c7d1f0; margin-bottom: 16px; }
+  .lines { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14); margin-bottom: 16px; font-size: 13px; }
+  .line { display: flex; justify-content: space-between; gap: 8px; color: #dce3fa; }
+  .line strong { color: #fff; }
+  .deliv { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .deliv span { font-size: 11px; font-weight: 600; background: rgba(17,219,185,0.14); color: var(--teal); border: 1px solid rgba(17,219,185,0.3); padding: 4px 9px; border-radius: 999px; }
+  .gate-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .gate-row input { flex: 1 1 180px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.95); color: var(--ink); font-family: inherit; font-size: 14px; }
+  .gate-row button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: var(--teal); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 9px; font-size: 12px; color: var(--teal); font-weight: 600; }
+  footer { text-align: center; padding: 10px 16px 28px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .tiers { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate-row { flex-direction: column; }
+    .gate-row button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <img src="./logo.png" alt="Jitendra Vaswani logo">
+    <span class="pill">Companion to Your AI Cost Calculator</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>AI Search &amp; <em>GEO Retainer</em> Scope Estimator</h1>
+    <p>Build a tailored LLM, AEO, and Google AI Overviews consulting scope across ChatGPT, Perplexity, Gemini, and classic organic search before booking your strategy call.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <span class="lbl">1. Base Engagement Tier</span>
+      <div class="tiers" id="tiers">
+        <button type="button" class="t-btn" data-base="1800" data-name="Audit Sprint"><strong>Audit Sprint</strong><small>One-time roadmap</small></button>
+        <button type="button" class="t-btn on" data-base="3500" data-name="Growth GEO"><strong>Growth GEO</strong><small>Monthly retainer</small></button>
+        <button type="button" class="t-btn" data-base="6500" data-name="Authority Scale"><strong>Authority Scale</strong><small>Full-stack LLM + SEO</small></button>
+      </div>
+
+      <span class="lbl">2. Optional Add-Ons</span>
+      <div class="addons" id="addons"></div>
+
+      <div class="ctrl-top">
+        <span>Target AI-optimized pages / month</span>
+        <strong id="pages-v" style="color:var(--primary);">8 pages</strong>
+      </div>
+      <input type="range" id="pages" min="4" max="30" step="2" value="8">
+    </div>
+
+    <aside class="card summary">
+      <div class="sum-lbl">Estimated Monthly Scope</div>
+      <div class="sum-range" id="est-range">$4,200 – $4,900</div>
+      <div class="sum-sub" id="est-sub">Covers ChatGPT, Gemini, Perplexity &amp; Google AI Overviews optimization.</div>
+
+      <div class="lines" id="lines"></div>
+
+      <div class="deliv">
+        <span>Entity Schema</span>
+        <span>LLM Citation Tracking</span>
+        <span>Comparison Hubs</span>
+        <span>Monthly Call</span>
+      </div>
+
+      <form id="gate-form">
+        <div style="font-size:13px;font-weight:700;">Receive this proposal draft by email</div>
+        <div class="gate-row">
+          <input type="email" id="email" placeholder="team@yourbrand.com" required>
+          <button type="submit">Send Scope</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Interactive prototype built for Jitendra Vaswani</footer>
+
+<script>
+let base = 3500;
+let tierName = 'Growth GEO';
+const ADDONS = [
+  { id: 'pr', name: 'Digital PR & Authority Citations', desc: 'Third-party mentions LLMs pull into buyer shortlists', cost: 1200, on: true },
+  { id: 'comp', name: 'Semrush AI Visibility Tracking', desc: 'Monthly prompt-share reporting across 4 AI engines', cost: 450, on: false },
+  { id: 'ws', name: 'Team AI SEO Workshop', desc: 'Live training session for your in-house writers & SEOs', cost: 950, on: false }
+];
+
+function renderAddons() {
+  const wrap = document.getElementById('addons');
+  wrap.innerHTML = ADDONS.map((a, i) => `
+    <label class="addon ${a.on ? 'on' : ''}">
+      <div class="addon-left">
+        <input type="checkbox" ${a.on ? 'checked' : ''} data-i="${i}">
+        <div><strong>${a.name}</strong><small>${a.desc}</small></div>
+      </div>
+      <span class="price-tag">+$${a.cost.toLocaleString('en-US')}</span>
+    </label>
+  `).join('');
+  wrap.querySelectorAll('input').forEach(cb => {
+    cb.addEventListener('change', (e) => {
+      ADDONS[+e.target.dataset.i].on = e.target.checked;
+      renderAddons();
+      calc();
+    });
+  });
+}
+
+function calc() {
+  const pages = +document.getElementById('pages').value;
+  document.getElementById('pages-v').textContent = `${pages} pages`;
+  const extraPages = Math.max(0, pages - 8) * 180;
+  const addonSum = ADDONS.reduce((s, a) => s + (a.on ? a.cost : 0), 0);
+  const total = base + addonSum + extraPages;
+  const low = Math.round(total * 0.92 / 100) * 100;
+  const high = Math.round(total * 1.10 / 100) * 100;
+
+  document.getElementById('est-range').textContent = `$${low.toLocaleString('en-US')} – $${high.toLocaleString('en-US')}`;
+  const isSprint = tierName === 'Audit Sprint';
+  document.getElementById('est-sub').textContent = isSprint
+    ? 'Estimated one-time investment for a complete AI search roadmap.'
+    : 'Estimated monthly retainer across ChatGPT, Perplexity, Gemini & Google.';
+
+  const lines = [
+    [`${tierName} Base`, `$${base.toLocaleString('en-US')}`],
+    [`Content Volume (${pages} pages)`, extraPages ? `+$${extraPages.toLocaleString('en-US')}` : 'Included']
+  ];
+  ADDONS.filter(a => a.on).forEach(a => lines.push([a.name, `+$${a.cost.toLocaleString('en-US')}`]));
+  document.getElementById('lines').innerHTML = lines.map(l => `<div class="line"><span>${l[0]}</span><strong>${l[1]}</strong></div>`).join('');
+}
+
+document.querySelectorAll('.t-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    base = +btn.dataset.base;
+    tierName = btn.dataset.name;
+    calc();
+  });
+});
+document.getElementById('pages').addEventListener('input', calc);
+document.getElementById('gate-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('gate-msg');
+  msg.style.display = 'block';
+  msg.textContent = `Demo mode: Estimated scope ready for ${email} (no external email sent).`;
+});
+
+renderAddons();
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-ZIRP B2B SaaS GTM Playbook Builder | The Transaction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #0b1120; color: #f1f5f9; font-family: 'Inter', -apple-system, sans-serif; }
+  :root { --cyan: #5ce1e6; --blue: #3b82f6; --deep: #020070; --card: #111827; --border: #243047; --muted: #94a3b8; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 1px solid var(--border); background: rgba(11,17,32,0.92); padding: 14px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { height: 42px; width: 42px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(92,225,230,0.4); }
+  .brand strong { font-family: 'Space Grotesk', sans-serif; font-size: 18px; display: block; line-height: 1.1; }
+  .brand span { font-size: 12px; color: var(--cyan); }
+  .chip { font-size: 12px; font-weight: 600; color: var(--cyan); border: 1px solid rgba(92,225,230,0.35); background: rgba(92,225,230,0.08); padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 32px 0 22px; }
+  h1 { font-family: 'Space Grotesk', sans-serif; margin: 0 0 10px; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -0.02em; }
+  h1 span { color: var(--cyan); }
+  .hero p { margin: 0; color: var(--muted); max-width: 680px; font-size: clamp(14px, 1.7vw, 16px); line-height: 1.5; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px; padding-bottom: 38px; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; min-width: 0; }
+  .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); margin: 0 0 12px; }
+  .group { margin-bottom: 18px; }
+  .group-label { font-size: 14px; font-weight: 600; margin-bottom: 8px; display: block; color: #e2e8f0; }
+  .pill-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .opt-btn { min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #0d1424; color: #cbd5e1; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; text-align: left; transition: all 0.15s; }
+  .opt-btn:hover { border-color: var(--cyan); color: #fff; }
+  .opt-btn.active { border-color: var(--cyan); background: rgba(92,225,230,0.14); color: #fff; font-weight: 700; }
+  .plan-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .plan-badge { background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #051225; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
+  .motion-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin: 0 0 4px; color: #fff; }
+  .motion-sub { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  .tracks { display: grid; gap: 12px; }
+  .track { background: #0d1424; border: 1px solid var(--border); border-left: 3px solid var(--cyan); border-radius: 10px; padding: 13px 14px; }
+  .track-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: var(--cyan); margin-bottom: 4px; }
+  .track h3 { margin: 0 0 4px; font-size: 15px; color: #fff; }
+  .track p { margin: 0; font-size: 13px; color: #b6c2d2; line-height: 1.45; }
+  .alloc { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .bar-stack { display: flex; width: 100%; height: 14px; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .bar-seg { height: 100%; transition: width 0.3s ease; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #cbd5e1; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .gate { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .gate-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .gate-row input { flex: 1 1 180px; width: 100%; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: #0d1424; color: #fff; font-family: inherit; font-size: 14px; }
+  .gate-row button { min-height: 44px; padding: 0 18px; border-radius: 8px; border: none; background: var(--cyan); color: #061426; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 9px; font-size: 12px; color: var(--cyan); font-weight: 600; }
+  footer { text-align: center; padding: 10px 16px 28px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .layout { grid-template-columns: 1fr; }
+    .pill-row { grid-template-columns: 1fr; }
+    .panel { padding: 18px; }
+    .gate-row { flex-direction: column; }
+    .gate-row button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="The Transaction logo">
+      <div>
+        <strong>The Transaction</strong>
+        <span>Post-ZIRP GTM Playbook</span>
+      </div>
+    </div>
+    <span class="chip">Interactive Episode Companion</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Build Your <span>Post-ZIRP GTM</span> Playbook</h1>
+    <p>Turn the frameworks from Craig Rosenberg, Matt Amundson, and guests on The Transaction into a prioritized 90-day revenue plan matched to your SaaS stage and bottleneck.</p>
+  </section>
+
+  <section class="layout">
+    <div class="panel">
+      <div class="section-title">1. Dial In Your SaaS Profile</div>
+      <div class="group">
+        <span class="group-label">Current Growth Stage</span>
+        <div class="pill-row" id="stage-btns">
+          <button type="button" class="opt-btn active" data-val="founder">Founder-Led ($0-2M)</button>
+          <button type="button" class="opt-btn" data-val="early">Early GTM ($2-10M)</button>
+          <button type="button" class="opt-btn" data-val="scale">Scale-Up ($10-30M)</button>
+          <button type="button" class="opt-btn" data-val="ent">Enterprise ($30M+)</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="group-label">Primary Pipeline Bottleneck</span>
+        <div class="pill-row" id="pain-btns">
+          <button type="button" class="opt-btn active" data-val="ai">AI Search Visibility</button>
+          <button type="button" class="opt-btn" data-val="outbound">Outbound &amp; Discovery</button>
+          <button type="button" class="opt-btn" data-val="positioning">Positioning &amp; Dark Funnel</button>
+          <button type="button" class="opt-btn" data-val="winrate">Stalled Deals / Close Rate</button>
+        </div>
+      </div>
+
+      <div class="group" style="margin-bottom:0;">
+        <span class="group-label">Motion Priority</span>
+        <div class="pill-row" id="motion-btns">
+          <button type="button" class="opt-btn active" data-val="abm">Targeted ABM</button>
+          <button type="button" class="opt-btn" data-val="plg">PLG + Sales Assist</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="plan-head">
+        <div class="section-title" style="margin:0;">2. Your 90-Day Action Plan</div>
+        <span class="plan-badge" id="plan-badge">MEDDPICC + AEO Focus</span>
+      </div>
+      <h2 class="motion-title" id="motion-title">Founder-Led AI Visibility Sprint</h2>
+      <p class="motion-sub" id="motion-sub">Prioritize buyer-language positioning and third-party pages LLMs actually cite.</p>
+
+      <div class="tracks" id="tracks"></div>
+
+      <div class="alloc">
+        <div class="section-title" style="margin-bottom:4px;">Recommended Effort Split</div>
+        <div class="bar-stack" id="bar-stack"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <form class="gate" id="gate-form">
+        <div style="font-size:13px;font-weight:600;">Get this playbook + matching episode links</div>
+        <div class="gate-row">
+          <input type="email" id="email" placeholder="name@saascompany.com" required>
+          <button type="submit">Send Playbook</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>Interactive prototype built for The Transaction</footer>
+
+<script>
+const state = { stage: 'founder', pain: 'ai', motion: 'abm' };
+
+const PLANS = {
+  ai: {
+    badge: 'AEO + Positioning',
+    title: 'Fix the Prompt & Positioning Problem',
+    sub: 'Show up on LLM B2B SaaS shortlists by pairing expert-led content with third-party citations.',
+    split: [45, 30, 25],
+    labels: ['Expert Content & Citations', 'Comparison & Listicle Pages', 'Sales Enablement'],
+    tracks: [
+      { wk: 'WEEKS 1-4', tag: 'Ep 89', h: 'Audit third-party shortlist pages', p: 'Map which review sites, directories, and community threads ChatGPT and Claude cite for your category.' },
+      { wk: 'WEEKS 5-8', tag: 'Ep 87', h: 'Separate LLM strategies by model', p: 'Publish direct, structured product comparisons tuned to how real prospects actually prompt answer engines.' },
+      { wk: 'WEEKS 9-12', tag: 'Dark Funnel', h: 'Ship founder & operator point-of-view', p: 'Replace generic SEO fluff with expert-led insights that buyers share internally and AI tools reference.' }
+    ]
+  },
+  outbound: {
+    badge: 'Discovery Reset',
+    title: 'Smarter Outbound & Rep Creativity',
+    sub: 'Break through inbox noise by fixing discovery calls and pairing automation with human judgment.',
+    split: [40, 35, 25],
+    labels: ['Targeted Account Research', 'Discovery Call Coaching', 'AI Sequencing'],
+    tracks: [
+      { wk: 'WEEKS 1-4', tag: 'Ep 88', h: 'Strip robotic templates from Tier-1 accounts', p: 'Build account-specific hooks tied to buying triggers instead of scaling low-signal blasts.' },
+      { wk: 'WEEKS 5-8', tag: 'MEDDPICC', h: 'Rebuild discovery around buyer pain', p: 'Coach reps to earn next steps with creative problem reframing rather than interrogation checklists.' },
+      { wk: 'WEEKS 9-12', tag: 'Ops', h: 'Automate prep, not relationships', p: 'Use AI for research summaries and follow-up drafts while keeping human voices on critical deals.' }
+    ]
+  },
+  positioning: {
+    badge: 'Dark Funnel',
+    title: 'Sharp Category Positioning Reset',
+    sub: 'Make it obvious who you beat, who you serve, and why now across every buyer touchpoint.',
+    split: [50, 25, 25],
+    labels: ['Positioning & Narrative', 'Peer Proof & Case Studies', 'Demand Capture'],
+    tracks: [
+      { wk: 'WEEKS 1-4', tag: 'Narrative', h: 'Interview 10 recent closed-won buyers', p: 'Extract exact phrases buyers used when pitching your tool internally to finance and exec sponsors.' },
+      { wk: 'WEEKS 5-8', tag: 'Content', h: 'Rebuild homepage & pitch deck spine', p: 'Replace vague platform language with concrete post-ZIRP ROI outcomes and sharp differentiation.' },
+      { wk: 'WEEKS 9-12', tag: 'Ep 86', h: 'Create unforgettable buyer experiences', p: 'Deliver one high-signal touchpoint competitors cannot copy with AI templates.' }
+    ]
+  },
+  winrate: {
+    badge: 'Closed/Lost Rescue',
+    title: 'Deal Rescue & Expansion Playbook',
+    sub: 'Stop bleeding pipeline in late stage by tightening champions, executive alignment, and urgency.',
+    split: [45, 30, 25],
+    labels: ['Champion Enablement', 'Closed/Lost Reviews', 'Exec Sponsorship'],
+    tracks: [
+      { wk: 'WEEKS 1-4', tag: 'Pipeline', h: 'Run honest Closed/Lost autopsy', p: 'Audit your last 15 stalled deals to separate true no-decision risks from weak discovery.' },
+      { wk: 'WEEKS 5-8', tag: 'Champions', h: 'Arm buyers with a 1-page business case', p: 'Give internal champions clear payback math so deals survive CFO review without discounting.' },
+      { wk: 'WEEKS 9-12', tag: 'Ep 88', h: 'Re-open dark opportunities creatively', p: 'Share relevant benchmarks or product wins tied to their original trigger rather than "checking in."' }
+    ]
+  }
+};
+
+const COLORS = ['#5ce1e6', '#3b82f6', '#8b5cf6'];
+
+function bindGroup(id, key) {
+  document.getElementById(id).querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById(id).querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state[key] = btn.dataset.val;
+      render();
+    });
+  });
+}
+
+function render() {
+  const p = PLANS[state.pain];
+  const stageTag = { founder: 'Founder-Led', early: 'Early GTM', scale: 'Scale-Up', ent: 'Enterprise' }[state.stage];
+  const motionTag = state.motion === 'abm' ? 'ABM' : 'PLG';
+
+  document.getElementById('plan-badge').textContent = `${stageTag} · ${motionTag} · ${p.badge}`;
+  document.getElementById('motion-title').textContent = p.title;
+  document.getElementById('motion-sub').textContent = p.sub;
+
+  document.getElementById('tracks').innerHTML = p.tracks.map(t => `
+    <div class="track">
+      <div class="track-top"><span>${t.wk}</span><span>${t.tag}</span></div>
+      <h3>${t.h}</h3>
+      <p>${t.p}</p>
+    </div>
+  `).join('');
+
+  document.getElementById('bar-stack').innerHTML = p.split.map((val, i) =>
+    `<div class="bar-seg" style="width:${val}%;background:${COLORS[i]};"></div>`
+  ).join('');
+  document.getElementById('legend').innerHTML = p.labels.map((lbl, i) =>
+    `<span><i class="sw" style="background:${COLORS[i]};"></i>${lbl} (${p.split[i]}%)</span>`
+  ).join('');
+}
+
+bindGroup('stage-btns', 'stage');
+bindGroup('pain-btns', 'pain');
+bindGroup('motion-btns', 'motion');
+
+document.getElementById('gate-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('gate-msg');
+  msg.style.display = 'block';
+  msg.textContent = `Demo mode: Playbook queued for ${email} (no email sent). Wire this straight to Substack.`;
+});
+
+render();
+</script>
+</body>
+</html>

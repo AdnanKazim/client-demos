@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product-Company Fit &amp; Coordination Tax Scorecard | Product People</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f4f5fc; color: #131633; font-family: 'Red Hat Display', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; }
+  :root { --primary: #323fd0; --dark: #1b258e; --accent: #4d65ff; --tint: #e3e5f8; --lime: #88b808; --surface: #ffffff; --muted: #5a6080; --border: #dce0f0; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 0; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand img { height: 34px; width: auto; max-width: 160px; display: block; }
+  .badge { font-size: 12px; font-weight: 700; color: var(--primary); background: var(--tint); padding: 6px 12px; border-radius: 999px; letter-spacing: 0.02em; }
+  .hero { padding: 34px 0 24px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); margin-bottom: 10px; }
+  h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; font-weight: 800; color: #11153a; letter-spacing: -0.02em; }
+  .subtitle { margin: 0; max-width: 700px; font-size: clamp(15px, 1.8vw, 17px); line-height: 1.5; color: var(--muted); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 22px; align-items: start; padding-bottom: 40px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: 0 10px 30px rgba(27,37,142,0.06); min-width: 0; }
+  .stepper { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .step-label { font-size: 13px; font-weight: 700; color: var(--primary); }
+  .step-dots { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 6px; border-radius: 999px; background: #e2e6f5; transition: background 0.2s; }
+  .dot.done { background: var(--primary); }
+  .dot.active { background: var(--accent); width: 40px; }
+  .q-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: #f2f4fb; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
+  .q-title { margin: 0 0 18px; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.3; font-weight: 700; color: #11153a; }
+  .options { display: grid; gap: 10px; }
+  .opt { width: 100%; min-height: 52px; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; color: #1c2148; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.16s ease; }
+  .opt:hover { border-color: var(--accent); background: #f7f8ff; }
+  .opt.selected { border-color: var(--primary); background: var(--tint); color: var(--dark); font-weight: 700; }
+  .opt-score { flex-shrink: 0; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #f1f3fa; color: var(--muted); }
+  .opt.selected .opt-score { background: var(--primary); color: #fff; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+  .btn { min-height: 46px; padding: 0 20px; border-radius: 10px; border: none; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 0.12s, background 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--dark); }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: #f2f4fb; color: #11153a; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .score-panel { background: linear-gradient(155deg, #1b258e 0%, #323fd0 100%); color: #fff; border: none; }
+  .gauge-wrap { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; flex-wrap: wrap; }
+  .gauge-box { width: 112px; height: 112px; flex-shrink: 0; }
+  .score-meta h2 { margin: 0 0 4px; font-size: 22px; font-weight: 800; }
+  .score-meta p { margin: 0; font-size: 14px; color: #d8ddff; line-height: 1.45; }
+  .tax-box { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 14px; margin-bottom: 18px; }
+  .tax-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+  .tax-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #c7ceff; font-weight: 700; }
+  .tax-val { font-size: 24px; font-weight: 800; color: #e2ff70; }
+  .tax-sub { font-size: 12px; color: #dce2ff; }
+  .bars { display: grid; gap: 10px; }
+  .bar-item { display: grid; gap: 5px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 13px; color: #e7eaff; }
+  .bar-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.18); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: #9ee014; transition: width 0.35s ease; }
+  .gate { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.2); }
+  .gate h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+  .gate p { margin: 0 0 12px; font-size: 13px; color: #d8ddff; }
+  .gate-form { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate-form input { flex: 1 1 180px; width: 100%; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.95); color: #11153a; font-family: inherit; font-size: 14px; }
+  .gate-form button { min-height: 44px; padding: 0 18px; border-radius: 10px; border: none; background: #9ee014; color: #152100; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .gate-msg { margin-top: 10px; font-size: 13px; font-weight: 600; color: #e2ff70; display: none; }
+  .rec-list { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .rec-list li { background: #f4f6ff; border-left: 3px solid var(--primary); padding: 10px 12px; border-radius: 8px; font-size: 14px; color: #1f2448; line-height: 1.4; }
+  .team-ctrl { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .slider-row { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #1f2448; margin-bottom: 6px; }
+  input[type="range"] { width: 100%; height: 28px; accent-color: var(--primary); cursor: pointer; }
+  footer { text-align: center; padding: 18px 16px 32px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .layout { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .hero { padding: 24px 0 18px; }
+    .gate-form { flex-direction: column; }
+    .gate-form button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <div class="brand">
+      <img src="./logo.svg" alt="Product People logo">
+    </div>
+    <span class="badge">Self-Serve Diagnostic · 60 Seconds</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Post-PMF &amp; Interim PM Readiness</div>
+    <h1>Product-Company Fit &amp; Coordination Tax Scorecard</h1>
+    <p class="subtitle">59% of companies with product-market fit still stall while scaling. Answer 5 quick prompts to quantify how much time your product, design, and engineering teams lose chasing updates.</p>
+  </section>
+
+  <section class="layout">
+    <div class="card" id="quiz-card">
+      <div class="stepper">
+        <span class="step-label" id="step-label">Question 1 of 5</span>
+        <div class="step-dots" id="step-dots"></div>
+      </div>
+      <div id="question-area"></div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" id="prev-btn" type="button">Back</button>
+        <button class="btn btn-primary" id="next-btn" type="button">Next Question</button>
+      </div>
+      <div class="team-ctrl">
+        <div class="slider-row">
+          <span>Product, Design &amp; Eng team size</span>
+          <span id="team-size-val">18 people</span>
+        </div>
+        <input type="range" id="team-size" min="5" max="120" value="18" step="1">
+      </div>
+    </div>
+
+    <aside class="card score-panel">
+      <div class="gauge-wrap">
+        <div class="gauge-box">
+          <svg viewBox="0 0 120 120" width="112" height="112" style="width:100%;height:auto;">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="11"/>
+            <circle id="gauge-arc" cx="60" cy="60" r="50" fill="none" stroke="#9ee014" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="125" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 0.35s ease, stroke 0.3s ease;"/>
+            <text x="60" y="57" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" id="score-num">60</text>
+            <text x="60" y="75" text-anchor="middle" fill="#d8ddff" font-size="11" font-weight="600">/ 100 FIT</text>
+          </svg>
+        </div>
+        <div class="score-meta">
+          <h2 id="tier-title">Moderate Drag</h2>
+          <p id="tier-desc">Your team has momentum, yet recurring alignment friction is quietly eating roadmap capacity.</p>
+        </div>
+      </div>
+
+      <div class="tax-box">
+        <div class="tax-row">
+          <span class="tax-label">Estimated Monthly Coordination Tax</span>
+          <span class="tax-val" id="tax-val">288 hrs</span>
+        </div>
+        <div class="tax-sub" id="tax-sub">Roughly 1.8 FTEs spent chasing updates, status checks, and rework each month.</div>
+      </div>
+
+      <div class="bars" id="dim-bars"></div>
+
+      <div class="gate">
+        <h3>Get the tailored interim PM action plan</h3>
+        <p>See which Product-Company Fit gap to close first before your next hiring cycle.</p>
+        <form class="gate-form" id="gate-form">
+          <input type="email" id="gate-email" placeholder="you@company.com" required>
+          <button type="submit">Unlock Plan</button>
+        </form>
+        <div class="gate-msg" id="gate-msg"></div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer>Interactive prototype built for Product People</footer>
+
+<script>
+const QUESTIONS = [
+  {
+    dim: 'Discovery Alignment',
+    q: 'How do Product, Design, and Engineering align on a new feature before sprint kickoff?',
+    opts: [
+      { label: 'Endless docs and status meetings until everyone signs off', score: 25 },
+      { label: 'PM writes a spec, then Design and Eng review asynchronously', score: 55 },
+      { label: 'Shared clickable prototype validated early with all three leads', score: 95 }
+    ]
+  },
+  {
+    dim: 'Update Chasing',
+    q: 'How much of a typical week do PMs and leads spend hunting for status updates?',
+    opts: [
+      { label: 'Over 40% of the week chasing Slack threads and decks', score: 20 },
+      { label: 'Roughly 20% to 40% across weekly syncs and boards', score: 60 },
+      { label: 'Under 20% thanks to outcome-based tracking and clear owners', score: 95 }
+    ]
+  },
+  {
+    dim: 'Post-PMF Structure',
+    q: 'Have your team rituals and ownership scaled cleanly past initial product-market fit?',
+    opts: [
+      { label: 'Still running founder-led ad hoc priorities that shift weekly', score: 25 },
+      { label: 'Quarterly goals exist, but teams still step on each other', score: 58 },
+      { label: 'Clear product-company fit: dedicated pods, metrics, and handoffs', score: 95 }
+    ]
+  },
+  {
+    dim: 'Interim Capacity',
+    q: 'What happens when a PM leaves, goes on leave, or you launch a high-stakes bet?',
+    opts: [
+      { label: 'Roadmap stalls for 3 to 6 months while recruiting an FTE', score: 20 },
+      { label: 'Founders or Eng managers absorb PM work nights and weekends', score: 50 },
+      { label: 'Playbooks let an interim PM onboard fast and keep delivery moving', score: 95 }
+    ]
+  },
+  {
+    dim: 'AI Harness Readiness',
+    q: 'If you ship AI workflows, how structured are guardrails and failure recovery?',
+    opts: [
+      { label: 'Prompt-only experiments with no evals or rollback harness', score: 30 },
+      { label: 'Basic monitoring, still reviewing outputs mostly by hand', score: 62 },
+      { label: 'Defined visibility, permissions, and fallback harness in production', score: 96 }
+    ]
+  }
+];
+
+const answers = [55, 60, 58, 50, 62];
+let current = 0;
+
+function renderDots() {
+  const wrap = document.getElementById('step-dots');
+  wrap.innerHTML = QUESTIONS.map((_, i) =>
+    `<span class="dot ${i === current ? 'active' : i < current ? 'done' : ''}"></span>`
+  ).join('');
+  document.getElementById('step-label').textContent = `Question ${current + 1} of ${QUESTIONS.length}`;
+}
+
+function renderQuestion() {
+  const item = QUESTIONS[current];
+  const area = document.getElementById('question-area');
+  const recs = getRecs();
+  area.innerHTML = `
+    <span class="q-tag">${item.dim}</span>
+    <h2 class="q-title">${item.q}</h2>
+    <div class="options">
+      ${item.opts.map(o => `
+        <button type="button" class="opt ${answers[current] === o.score ? 'selected' : ''}" data-score="${o.score}">
+          <span>${o.label}</span>
+          <span class="opt-score">${o.score} pts</span>
+        </button>
+      `).join('')}
+    </div>
+    ${current === QUESTIONS.length - 1 ? `<ul class="rec-list">${recs.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}
+  `;
+  area.querySelectorAll('.opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      answers[current] = Number(btn.dataset.score);
+      renderQuestion();
+      updateScore();
+    });
+  });
+  document.getElementById('prev-btn').disabled = current === 0;
+  document.getElementById('next-btn').textContent = current === QUESTIONS.length - 1 ? 'Review Score' : 'Next Question';
+  renderDots();
+}
+
+function getRecs() {
+  const ranked = QUESTIONS.map((q, i) => ({ dim: q.dim, score: answers[i] })).sort((a, b) => a.score - b.score);
+  const tips = {
+    'Discovery Alignment': 'Replace static specs with shared working prototypes before kickoff to trim rework cycles.',
+    'Update Chasing': 'Consolidate status updates into one weekly outcome memo so teams cut Slack hunting.',
+    'Post-PMF Structure': 'Define clear pod ownership and decision rights to bridge the Product-Company Fit gap.',
+    'Interim Capacity': 'Bridge open PM seats with a hands-on interim PM instead of letting discovery stall for months.',
+    'AI Harness Readiness': 'Codify what your AI agents can see, do, and how they recover before swapping models.'
+  };
+  return ranked.slice(0, 2).map(r => `<strong>${r.dim}:</strong> ${tips[r.dim]}`);
+}
+
+function updateScore() {
+  const avg = Math.round(answers.reduce((s, v) => s + v, 0) / answers.length);
+  const team = Number(document.getElementById('team-size').value);
+  document.getElementById('team-size-val').textContent = `${team} people`;
+
+  const taxPct = Math.max(0.08, Math.min(0.60, (100 - avg) * 0.0068 + 0.06));
+  const hrs = Math.round(team * 160 * taxPct);
+  const ftes = (hrs / 160).toFixed(1);
+
+  document.getElementById('score-num').textContent = avg;
+  const arc = document.getElementById('gauge-arc');
+  const circ = 314.16;
+  arc.style.strokeDashoffset = circ * (1 - avg / 100);
+  arc.style.stroke = avg >= 75 ? '#9ee014' : avg >= 50 ? '#ffd166' : '#ff6b6b';
+
+  const tierTitle = document.getElementById('tier-title');
+  const tierDesc = document.getElementById('tier-desc');
+  if (avg >= 78) {
+    tierTitle.textContent = 'Scale-Ready Fit';
+    tierDesc.textContent = 'Strong alignment habits. Protect speed with focused interim support during transitions.';
+  } else if (avg >= 50) {
+    tierTitle.textContent = 'Moderate Drag';
+    tierDesc.textContent = 'Your team has momentum, yet recurring alignment friction is eating roadmap capacity.';
+  } else {
+    tierTitle.textContent = 'High Coordination Tax';
+    tierDesc.textContent = 'Delivery is bogged down by handoffs and update chasing. High leverage for interim PM reset.';
+  }
+
+  document.getElementById('tax-val').textContent = `${hrs.toLocaleString('en-US')} hrs`;
+  document.getElementById('tax-sub').textContent = `Roughly ${ftes} FTEs/mo spent chasing updates, status checks, and rework.`;
+
+  document.getElementById('dim-bars').innerHTML = QUESTIONS.map((q, i) => `
+    <div class="bar-item">
+      <div class="bar-head"><span>${q.dim}</span><strong>${answers[i]}%</strong></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${answers[i]}%;background:${answers[i] >= 75 ? '#9ee014' : answers[i] >= 50 ? '#ffd166' : '#ff7b7b'};"></div></div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('prev-btn').addEventListener('click', () => {
+  if (current > 0) { current--; renderQuestion(); }
+});
+document.getElementById('next-btn').addEventListener('click', () => {
+  if (current < QUESTIONS.length - 1) { current++; renderQuestion(); }
+  else { document.getElementById('gate-email').focus(); }
+});
+document.getElementById('team-size').addEventListener('input', updateScore);
+document.getElementById('gate-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('gate-email').value.trim();
+  const msg = document.getElementById('gate-msg');
+  if (!email.includes('@')) return;
+  msg.style.display = 'block';
+  msg.textContent = `Demo mode: Report unlocked for ${email} (no email sent). Connect your CRM to capture leads automatically.`;
+});
+
+renderQuestion();
+updateScore();
+</script>
+</body>
+</html>
