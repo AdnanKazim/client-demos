@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 SME Business Funding Readiness Scorecard | Mosebo Holdings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #111930;
+      --navy-2: #19223b;
+      --cyan: #03c4dd;
+      --cyan-dark: #009fb5;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #162033;
+      --muted: #526077;
+      --border: #dce4f0;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Roboto", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px;
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { width: 36px; height: 36px; border-radius: 8px; background: #fff; padding: 3px; object-fit: contain; }
+    .brand-name { font-weight: 700; font-size: 16px; }
+    .brand-sub { font-size: 11px; color: #96a2b3; }
+    .badge {
+      background: rgba(3,196,221,0.16);
+      border: 1px solid rgba(3,196,221,0.45);
+      color: #7eeeff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 22px 16px 40px; }
+    .hero { margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(24px, 3.4vw, 36px); line-height: 1.15; margin: 0 0 6px; color: var(--navy); font-weight: 900; }
+    .hero p { margin: 0; color: var(--muted); font-size: 15px; max-width: 68ch; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      min-width: 0;
+      box-shadow: 0 6px 24px rgba(17,25,48,0.05);
+    }
+    .q-block { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .q-block:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .q-label { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 10px; display: block; }
+    .q-num { color: var(--cyan-dark); margin-right: 6px; }
+    .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .opt-btn {
+      min-height: 46px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafd;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn.selected {
+      border-color: var(--cyan-dark);
+      background: rgba(3,196,221,0.1);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .score-card {
+      background: var(--navy-2);
+      color: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      min-width: 0;
+    }
+    .score-ring-wrap { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+    .score-ring { width: 104px; height: 104px; flex: 0 0 auto; }
+    .fit-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(3,196,221,0.3);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .fit-tag { font-size: 11px; color: var(--cyan); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .fit-title { font-size: 18px; font-weight: 900; margin: 2px 0; }
+    .bar-row { margin-bottom: 11px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 12px; color: #dbe4f2; margin-bottom: 4px; }
+    .bar-track { height: 9px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--cyan); border-radius: 999px; transition: width 0.25s ease; }
+    .checklist { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,0.05); font-size: 12px; color: #cbd5e1; }
+    .checklist strong { color: #fff; }
+    .gate {
+      margin-top: 18px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .gate h3 { margin: 0 0 4px; font-size: 16px; color: var(--navy); }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input {
+      flex: 1 1 220px;
+      min-width: 0;
+      min-height: 46px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .btn {
+      min-height: 46px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--cyan);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #1cd6ef; }
+    .msg { font-size: 12px; margin-top: 8px; display: none; }
+    .msg.ok { display: block; color: #047857; font-weight: 500; }
+    .msg.err { display: block; color: #b91c1c; }
+    footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 24px; }
+    @media (max-width: 767px) {
+      .layout { grid-template-columns: 1fr; }
+      .opts { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .btn { width: 100%; }
+      .card, .score-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./logo.png" alt="Mosebo Holdings">
+        <div>
+          <div class="brand-name">Mosebo Holdings</div>
+          <div class="brand-sub">Featured on Entrepreneurs Chat Podcast</div>
+        </div>
+      </div>
+      <span class="badge">2027 Funding Diagnostic</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <h1>2027 SME Business Funding Readiness Scorecard</h1>
+      <p>Answer 5 quick questions to see whether Purchase Order Funding, Invoice Discounting, or Bank Loans best match your business before sending an inquiry.</p>
+    </section>
+
+    <main class="layout">
+      <section class="card" id="questions"></section>
+
+      <aside class="score-card">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"/>
+            <circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="#03c4dd" stroke-width="10" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="70" transform="rotate(-90 50 50)"/>
+            <text id="scoreNum" x="50" y="54" text-anchor="middle" fill="#fff" font-size="24" font-weight="900" font-family="Roboto, sans-serif">74</text>
+            <text x="50" y="69" text-anchor="middle" fill="#96a2b3" font-size="9" font-family="Roboto, sans-serif">/ 100</text>
+          </svg>
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:11px;color:#96a2b3;text-transform:uppercase;letter-spacing:0.06em;">Readiness Verdict</div>
+            <div id="verdictTitle" style="font-size:20px;font-weight:900;">Strong Funding Candidate</div>
+            <div id="verdictSub" style="font-size:12px;color:#cbd5e1;">Estimated approval window: 5–10 business days with clean docs.</div>
+          </div>
+        </div>
+
+        <div class="fit-box">
+          <div class="fit-tag">Best-Fit Facility</div>
+          <div class="fit-title" id="bestProduct">Purchase Order Funding</div>
+          <div id="bestProductWhy" style="font-size:12px;color:#d6e0f0;">Matches active contracts where upfront supplier capital unlocks delivery margins.</div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-head"><span>PO Funding Fit</span><span id="poPct">85%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="poBar" style="width:85%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Invoice Discounting Fit</span><span id="invPct">68%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="invBar" style="width:68%;background:#38bdf8;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Traditional Bank Loan Fit</span><span id="bankPct">54%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="bankBar" style="width:54%;background:#a78bfa;"></div></div>
+        </div>
+
+        <div class="checklist" id="docTip">
+          <strong>Key Docs Ready:</strong> Signed PO/contract, supplier quote, 6 months bank statements, and CIPC registration.
+        </div>
+      </aside>
+    </main>
+
+    <section class="gate">
+      <h3>Unlock Your Custom Funding Readiness Checklist</h3>
+      <p>Enter your email to receive your tailored score, facility comparison, and exact document pack for Mosebo Holdings review.</p>
+      <form class="gate-form" id="leadForm" novalidate>
+        <input type="email" id="leadEmail" placeholder="founder@yourcompany.co.za" required>
+        <button type="submit" class="btn">Get My Checklist</button>
+      </form>
+      <div class="msg" id="gateMsg"></div>
+    </section>
+
+    <footer>Interactive prototype built for Entrepreneurs Chat Podcast</footer>
+  </div>
+
+  <script>
+    const qs = [
+      { id: "rev", label: "Annual Business Revenue", opts: [
+        { t: "Under R1M", po: 10, inv: 5, bank: 5, s: 10 },
+        { t: "R1M – R5M", po: 18, inv: 14, bank: 12, s: 16 },
+        { t: "R5M+ Trading", po: 20, inv: 22, bank: 22, s: 20 },
+      ], val: 1 },
+      { id: "docs", label: "What Do You Have In Hand?", opts: [
+        { t: "Signed PO / Tender", po: 26, inv: 8, bank: 8, s: 18 },
+        { t: "Unpaid B2B Invoices", po: 8, inv: 28, bank: 10, s: 18 },
+        { t: "24m Audited Financials", po: 10, inv: 12, bank: 28, s: 20 },
+      ], val: 0 },
+      { id: "age", label: "Time Operating", opts: [
+        { t: "Under 12 Months", po: 12, inv: 8, bank: 4, s: 10 },
+        { t: "1 – 2 Years", po: 18, inv: 16, bank: 14, s: 16 },
+        { t: "2+ Years", po: 20, inv: 22, bank: 24, s: 20 },
+      ], val: 1 },
+      { id: "use", label: "Primary Use of Capital", opts: [
+        { t: "Pay Suppliers Upfront", po: 26, inv: 10, bank: 8, s: 18 },
+        { t: "Bridge 30–90 Day Wait", po: 10, inv: 26, bank: 12, s: 18 },
+        { t: "Equipment / Expansion", po: 6, inv: 6, bank: 26, s: 20 },
+      ], val: 0 },
+      { id: "bank", label: "Bank Statements & Tax Status", opts: [
+        { t: "Catching Up on Compliance", po: 6, inv: 6, bank: 4, s: 8 },
+        { t: "Tax Pin Pending", po: 14, inv: 14, bank: 10, s: 14 },
+        { t: "Clean & Tax Compliant", po: 20, inv: 20, bank: 22, s: 20 },
+      ], val: 2 },
+    ];
+
+    const qWrap = document.getElementById("questions");
+    function renderQs() {
+      qWrap.innerHTML = qs.map((q, qi) => `
+        <div class="q-block">
+          <span class="q-label"><span class="q-num">0${qi + 1}.</span>${q.label}</span>
+          <div class="opts">
+            ${q.opts.map((o, oi) => `
+              <button type="button" class="opt-btn ${q.val === oi ? "selected" : ""}" data-q="${qi}" data-o="${oi}">${o.t}</button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+      qWrap.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          qs[+btn.dataset.q].val = +btn.dataset.o;
+          renderQs();
+          calc();
+        });
+      });
+    }
+
+    function calc() {
+      let score = 0, po = 0, inv = 0, bank = 0;
+      qs.forEach(q => {
+        const o = q.opts[q.val];
+        score += o.s; po += o.po; inv += o.inv; bank += o.bank;
+      });
+      po = Math.min(98, Math.round(po * 0.92));
+      inv = Math.min(98, Math.round(inv * 0.92));
+      bank = Math.min(98, Math.round(bank * 0.92));
+      score = Math.min(100, Math.round(score));
+
+      document.getElementById("scoreNum").textContent = score;
+      const circ = 263.9;
+      document.getElementById("ringArc").setAttribute("stroke-dashoffset", (circ * (1 - score / 100)).toFixed(1));
+      document.getElementById("poPct").textContent = po + "%";
+      document.getElementById("invPct").textContent = inv + "%";
+      document.getElementById("bankPct").textContent = bank + "%";
+      document.getElementById("poBar").style.width = po + "%";
+      document.getElementById("invBar").style.width = inv + "%";
+      document.getElementById("bankBar").style.width = bank + "%";
+
+      const ranked = [
+        { k: "Purchase Order Funding", v: po, why: "Best for paying suppliers directly against a verified PO or tender award.", docs: "Signed PO/contract, supplier pro-forma quote, gross margin sheet, 6m bank statements, CIPC & tax pin." },
+        { k: "Invoice Discounting", v: inv, why: "Best for turning 30–90 day unpaid B2B invoices into same-week working capital.", docs: "Aged debtors book, sample customer invoices, proof of delivery, 6m bank statements & tax clearance." },
+        { k: "Traditional Bank Term Loan", v: bank, why: "Lowest cost of capital when you have 24+ months of audited financials and strong cashflow.", docs: "2 years AFS, management accounts, cashflow forecast, tax clearance, and asset schedule." },
+      ].sort((a, b) => b.v - a.v);
+
+      document.getElementById("bestProduct").textContent = ranked[0].k;
+      document.getElementById("bestProductWhy").textContent = ranked[0].why;
+      document.getElementById("docTip").innerHTML = `<strong>Priority Pack:</strong> ${ranked[0].docs}`;
+
+      const vt = document.getElementById("verdictTitle");
+      const vs = document.getElementById("verdictSub");
+      if (score >= 76) {
+        vt.textContent = "Priority Funding Ready";
+        vs.textContent = "Strong profile for fast-track review and competitive terms.";
+      } else if (score >= 58) {
+        vt.textContent = "Workable With Prep";
+        vs.textContent = "Tighten tax/document gaps to qualify for higher limits.";
+      } else {
+        vt.textContent = "Early-Stage Build";
+        vs.textContent = "Start with smaller PO deals or collateral-light bridging once docs are clean.";
+      }
+    }
+
+    renderQs();
+    calc();
+
+    document.getElementById("leadForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("leadEmail").value.trim();
+      const msg = document.getElementById("gateMsg");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = "msg err";
+        msg.textContent = "Enter a valid email address to continue.";
+        return;
+      }
+      msg.className = "msg ok";
+      msg.textContent = `Demo mode: Readiness score (${document.getElementById("scoreNum").textContent}/100) and ${document.getElementById("bestProduct").textContent} checklist prepared for ${email}.`;
+    });
+  </script>
+</body>
+</html>

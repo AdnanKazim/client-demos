@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delhi-NCR Property Buyer Strategy Planner | Estate India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #184888;
+      --blue-dk: #0f2f5c;
+      --amber: #d97706;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #10203a;
+      --muted: #5b6b84;
+      --border: #dfe6f2;
+      --green: #059669;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--blue); }
+    .brand-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 16px; color: var(--blue-dk); }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .tag { background: #e8f0fb; color: var(--blue); font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .hero h1 { font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.16; margin: 0 0 6px; color: var(--blue-dk); }
+    .hero p { margin: 0 0 18px; color: var(--muted); font-size: 15px; max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 18px; align-items: start; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; min-width: 0; box-shadow: 0 8px 24px rgba(15,47,92,0.05); }
+    .sec-lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); margin: 0 0 12px; }
+    .field { margin-bottom: 16px; }
+    .field-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; font-weight: 600; }
+    .field-head span { color: var(--blue); }
+    input[type="range"] { width: 100%; accent-color: var(--blue); height: 28px; cursor: pointer; }
+    .choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .choice {
+      min-height: 46px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafd;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 6px;
+      cursor: pointer;
+    }
+    .choice.active { border-color: var(--blue); background: #e8f0fb; color: var(--blue-dk); }
+    .verdict {
+      background: linear-gradient(135deg, var(--blue-dk), var(--blue));
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .v-pill { display: inline-block; background: var(--amber); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; margin-bottom: 6px; }
+    .v-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 22px; font-weight: 800; margin: 0 0 4px; }
+    .v-sub { margin: 0; font-size: 13px; color: #dbeafe; }
+    .kpi-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi { border: 1px solid var(--border); background: #f8fafd; border-radius: 12px; padding: 12px; }
+    .kpi-l { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .kpi-v { font-size: 20px; font-weight: 800; color: var(--blue-dk); margin-top: 2px; }
+    .zone-list { display: flex; flex-direction: column; gap: 8px; }
+    .zone {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      background: #fff;
+    }
+    .zone-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+    .zone-badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; }
+    .buy { background: #d1fae5; color: #065f46; }
+    .watch { background: #fef3c7; color: #92400e; }
+    .bar { height: 7px; border-radius: 999px; background: #e5ecf6; margin-top: 7px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--blue); border-radius: 999px; }
+    .gate {
+      margin-top: 18px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .gate h3 { margin: 0 0 4px; font-family: "Plus Jakarta Sans", sans-serif; color: var(--blue-dk); font-size: 16px; }
+    .gate p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 220px; min-width: 0; min-height: 46px; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 14px; font-family: inherit; }
+    .btn { min-height: 46px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; padding: 10px 20px; cursor: pointer; }
+    .btn:hover { background: var(--blue-dk); }
+    .msg { font-size: 12px; margin-top: 8px; display: none; }
+    .msg.ok { display: block; color: var(--green); font-weight: 600; }
+    .msg.err { display: block; color: #b91c1c; }
+    footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 24px; }
+    @media (max-width: 767px) {
+      .grid, .kpi-row, .choice-grid { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .btn { width: 100%; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="./logo.png" alt="Estate India">
+        <div>
+          <div class="brand-title">Estate India</div>
+          <div class="brand-sub">Fact-Based NCR Real Estate Guidance</div>
+        </div>
+      </div>
+      <span class="tag">BUY OR AVOID Planner</span>
+    </header>
+
+    <section class="hero">
+      <h1>Delhi-NCR Property Buyer Strategy Planner</h1>
+      <p>Cut through launch hype across Gurgaon, Noida Sector 150, and senior living communities. Match your budget and holding horizon to realistic EMI load and micro-market verdicts.</p>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h2 class="sec-lbl">Your Buyer Profile</h2>
+
+        <div class="field">
+          <div class="field-head"><label>Primary Goal</label></div>
+          <div class="choice-grid" id="goalGrp">
+            <button type="button" class="choice active" data-v="growth">Appreciation</button>
+            <button type="button" class="choice" data-v="self">Salaried End-Use</button>
+            <button type="button" class="choice" data-v="senior">Senior Living</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><label for="budget">Total Property Budget</label><span id="budgetV">₹1.80 Cr</span></div>
+          <input id="budget" type="range" min="0.8" max="6.0" step="0.1" value="1.8">
+        </div>
+
+        <div class="field">
+          <div class="field-head"><label for="down">Down Payment Ready</label><span id="downV">25% (₹45 L)</span></div>
+          <input id="down" type="range" min="15" max="60" step="5" value="25">
+        </div>
+
+        <div class="field">
+          <div class="field-head"><label for="income">Monthly Household Net Income</label><span id="incomeV">₹3.0 L/mo</span></div>
+          <input id="income" type="range" min="1.0" max="10.0" step="0.25" value="3.0">
+        </div>
+
+        <div class="field">
+          <div class="field-head"><label>Holding Horizon</label></div>
+          <div class="choice-grid" id="horGrp">
+            <button type="button" class="choice" data-v="3">2–3 Years</button>
+            <button type="button" class="choice active" data-v="5">5+ Years</button>
+            <button type="button" class="choice" data-v="10">8–10 Years</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="verdict">
+          <div class="v-pill" id="vPill">BUY WITH FILTER</div>
+          <h2 class="v-title" id="vTitle">Focus: Dwarka Expressway / New Gurgaon</h2>
+          <p class="v-sub" id="vSub">Your EMI ratio stays manageable while keeping exposure to completed/near-possession inventory.</p>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-l">Est. Home Loan EMI</div>
+            <div class="kpi-v" id="emiV">₹1.18 L/mo</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">EMI-to-Income Ratio</div>
+            <div class="kpi-v" id="ratioV">39%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">Projected 5Y Value</div>
+            <div class="kpi-v" id="projV">₹2.64 Cr</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">Stamp + Reg. Buffer</div>
+            <div class="kpi-v" id="stampV">₹12.6 L</div>
+          </div>
+        </div>
+
+        <h3 class="sec-lbl" style="margin-bottom:8px;">Micro-Market Fit Ranking</h3>
+        <div class="zone-list" id="zoneList"></div>
+      </section>
+    </main>
+
+    <section class="gate">
+      <h3>Get Your Fact-Based Project Shortlist (Gurgaon &amp; Noida)</h3>
+      <p>Enter your email for a demo breakdown matching your budget band, ready-to-move picks, and red flags to avoid before booking.</p>
+      <form class="gate-form" id="leadForm" novalidate>
+        <input type="email" id="leadEmail" placeholder="name@email.com" required>
+        <button type="submit" class="btn">Send My NCR Brief</button>
+      </form>
+      <div class="msg" id="gateMsg"></div>
+    </section>
+
+    <footer>Interactive prototype built for Estate India</footer>
+  </div>
+
+  <script>
+    const state = { goal: "growth", horizon: 5 };
+    const els = {
+      budget: document.getElementById("budget"),
+      down: document.getElementById("down"),
+      income: document.getElementById("income"),
+    };
+
+    function calc() {
+      const bCr = +els.budget.value;
+      const dPct = +els.down.value;
+      const incL = +els.income.value;
+      const downL = bCr * 100 * (dPct / 100);
+      const loanL = bCr * 100 - downL;
+      const r = 8.65 / 100 / 12;
+      const n = 240;
+      const emiL = loanL * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const ratio = (emiL / incL) * 100;
+      const cagr = state.goal === "senior" ? 0.068 : (state.horizon >= 5 ? 0.088 : 0.065);
+      const projCr = bCr * Math.pow(1 + cagr, Math.min(state.horizon, 5));
+      const stampL = bCr * 100 * 0.07;
+
+      document.getElementById("budgetV").textContent = `₹${bCr.toFixed(2)} Cr`;
+      document.getElementById("downV").textContent = `${dPct}% (₹${Math.round(downL)} L)`;
+      document.getElementById("incomeV").textContent = `₹${incL.toFixed(2)} L/mo`;
+      document.getElementById("emiV").textContent = `₹${emiL.toFixed(2)} L/mo`;
+      document.getElementById("ratioV").textContent = `${Math.round(ratio)}%`;
+      document.getElementById("projV").textContent = `₹${projCr.toFixed(2)} Cr`;
+      document.getElementById("stampV").textContent = `₹${stampL.toFixed(1)} L`;
+
+      const zones = [
+        { name: "Gurgaon (New / SPR / Dwarka Exp.)", score: Math.min(96, (state.goal === "growth" ? 84 : 70) + (bCr >= 2 ? 12 : -6) + (state.horizon >= 5 ? 6 : -10)) },
+        { name: "Noida Sector 150 (Low-Density)", score: Math.min(95, (state.goal === "self" ? 82 : 76) + (bCr <= 2.4 ? 10 : -4) + (state.horizon >= 5 ? 8 : -12)) },
+        { name: "Gurgaon Organised Senior Living", score: Math.min(97, (state.goal === "senior" ? 93 : 42) + (bCr >= 1.5 && bCr <= 3.5 ? 4 : -6)) },
+      ].sort((a, b) => b.score - a.score);
+
+      document.getElementById("vTitle").textContent = `Top Fit: ${zones[0].name}`;
+      if (ratio > 48) {
+        document.getElementById("vPill").textContent = "STRETCH ALERT";
+        document.getElementById("vSub").textContent = "EMI exceeds 48% of net income. Increase down payment or consider lower-ticket ready inventory.";
+      } else if (state.horizon <= 3) {
+        document.getElementById("vPill").textContent = "WAIT / READY ONLY";
+        document.getElementById("vSub").textContent = "Short horizons face stamp duty and liquidity drag. Favor completed homes over under-construction launches.";
+      } else {
+        document.getElementById("vPill").textContent = "BUY WITH FILTER";
+        document.getElementById("vSub").textContent = "Healthy affordability band. Verify builder delivery record, RERA timeline, and rental demand before booking.";
+      }
+
+      document.getElementById("zoneList").innerHTML = zones.map(z => {
+        const cls = z.score >= 76 ? "buy" : "watch";
+        const lbl = z.score >= 76 ? "BUY / SHORTLIST" : "SELECTIVE";
+        return `<div class="zone">
+          <div class="zone-top"><span>${z.name}</span><span class="zone-badge ${cls}">${lbl} · ${z.score}</span></div>
+          <div class="bar"><i style="width:${Math.max(15, z.score)}%"></i></div>
+        </div>`;
+      }).join("");
+    }
+
+    document.querySelectorAll("#goalGrp .choice").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#goalGrp .choice").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); state.goal = b.dataset.v; calc();
+    }));
+    document.querySelectorAll("#horGrp .choice").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#horGrp .choice").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); state.horizon = +b.dataset.v; calc();
+    }));
+    [els.budget, els.down, els.income].forEach(el => el.addEventListener("input", calc));
+    calc();
+
+    document.getElementById("leadForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("leadEmail").value.trim();
+      const msg = document.getElementById("gateMsg");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = "msg err"; msg.textContent = "Please enter a valid email address."; return;
+      }
+      msg.className = "msg ok";
+      msg.textContent = `Demo mode: Your NCR brief (${document.getElementById("vTitle").textContent}) and project red-flag checklist are ready for ${email}.`;
+    });
+  </script>
+</body>
+</html>

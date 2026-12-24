@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canadian Alternative Lending Deal Eligibility Check | Neighbourhood Holdings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #213b40;
+      --teal-dk: #15282c;
+      --steel: #a3bdc9;
+      --red: #d80808;
+      --bg: #f3f6f7;
+      --card: #ffffff;
+      --muted: #526870;
+      --border: #d5e0e4;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: var(--bg); color: var(--teal-dk); font-family: "Inter", system-ui, sans-serif; line-height: 1.5; }
+    .topbar { background: var(--teal); color: #fff; padding: 12px 16px; border-bottom: 3px solid var(--red); }
+    .topbar-inner { width: 100%; max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--steel); }
+    .brand-n { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 16px; }
+    .brand-s { font-size: 11px; color: var(--steel); }
+    .pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(163,189,201,0.5); color: #e2eef2; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 20px 16px 40px; }
+    .hero h1 { font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(23px, 3.3vw, 35px); line-height: 1.16; margin: 0 0 6px; color: var(--teal-dk); }
+    .hero p { margin: 0 0 18px; color: var(--muted); font-size: 15px; max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.84fr); gap: 18px; align-items: start; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; min-width: 0; box-shadow: 0 6px 22px rgba(21,40,44,0.05); }
+    .q-block { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .q-block:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .q-lbl { font-size: 13px; font-weight: 700; color: var(--teal); margin-bottom: 8px; display: block; }
+    .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .opt { min-height: 44px; padding: 8px; border-radius: 9px; border: 1.5px solid var(--border); background: #f7fafb; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--teal-dk); cursor: pointer; }
+    .opt.sel { border-color: var(--teal); background: #e3ecef; color: var(--teal-dk); }
+    .res-card { background: var(--teal); color: #fff; border-radius: 14px; padding: 20px; min-width: 0; }
+    .tier-badge { display: inline-block; background: #10b981; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .tier-badge.warn { background: #f59e0b; }
+    .tier-badge.no { background: var(--red); }
+    .res-score { font-family: "Plus Jakarta Sans", sans-serif; font-size: 40px; font-weight: 800; line-height: 1; }
+    .res-title { font-size: 18px; font-weight: 700; margin: 6px 0 4px; }
+    .res-sub { font-size: 13px; color: #d1e0e6; margin: 0 0 14px; }
+    .meter { height: 10px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .meter i { display: block; height: 100%; background: var(--steel); border-radius: 999px; transition: width 0.2s; }
+    .meta-box { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 12px; font-size: 12px; color: #e2eef2; margin-bottom: 10px; }
+    .meta-box strong { color: #fff; display: block; margin-bottom: 2px; }
+    .gate { margin-top: 18px; background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .gate h3 { font-family: "Plus Jakarta Sans", sans-serif; margin: 0 0 4px; font-size: 16px; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 220px; min-width: 0; min-height: 46px; border: 1.5px solid var(--border); border-radius: 9px; padding: 10px 14px; font-size: 14px; font-family: inherit; }
+    .btn { min-height: 46px; border: 0; border-radius: 9px; background: var(--teal); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; padding: 10px 20px; cursor: pointer; }
+    .msg { font-size: 12px; margin-top: 8px; display: none; }
+    .msg.ok { display: block; color: #047857; font-weight: 600; }
+    .msg.err { display: block; color: #b91c1c; }
+    footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 24px; }
+    @media (max-width: 767px) {
+      .grid, .opts { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .btn { width: 100%; }
+      .card, .res-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./logo.png" alt="Angry Mortgage Podcast / Neighbourhood Holdings">
+        <div>
+          <div class="brand-n">Neighbourhood Holdings</div>
+          <div class="brand-s">Alternative Lending · Broker Pre-Screen</div>
+        </div>
+      </div>
+      <span class="pill">24-Hr Approval Check</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <h1>Canadian Alternative Lending Deal Eligibility Check</h1>
+      <p>Sanity-check LTV, property type, exit strategy, and province in 30 seconds before packaging a broker submission.</p>
+    </section>
+
+    <main class="grid">
+      <section class="card" id="qs"></section>
+
+      <aside class="res-card">
+        <span class="tier-badge" id="tierBadge">Strong Fit</span>
+        <div class="res-score" id="scoreOut">86%</div>
+        <div class="res-title" id="resTitle">24-Hour Fast-Track Eligible</div>
+        <p class="res-sub" id="resSub">Clean equity-based deal profile suited for standard alternative lending review.</p>
+        <div class="meter"><i id="bar" style="width:86%;"></i></div>
+
+        <div class="meta-box">
+          <strong>Indicative Turnaround</strong>
+          <span id="turnOut">~24 hours for conditional commitment</span>
+        </div>
+        <div class="meta-box">
+          <strong>Recommended Submission Notes</strong>
+          <span id="tipOut">Include current mortgage statement, recent appraisal or comp grid, and clear 12-month exit plan.</span>
+        </div>
+      </aside>
+    </main>
+
+    <section class="gate">
+      <h3>Email Me This Deal Pre-Screen Summary</h3>
+      <p>Save a clean PDF-ready checklist with borrower docs and appraisal requirements for your underwriting file.</p>
+      <form class="gate-form" id="leadForm" novalidate>
+        <input type="email" id="leadEmail" placeholder="broker@mortgagefirm.ca" required>
+        <button type="submit" class="btn">Send Deal Summary</button>
+      </form>
+      <div class="msg" id="gateMsg"></div>
+    </section>
+
+    <footer>Interactive prototype built for Angry Mortgage Podcast / Neighbourhood Holdings</footer>
+  </div>
+
+  <script>
+    const qs = [
+      { l: "1. Requested Combined LTV", o: [
+        { t: "≤ 65% LTV", p: 24 },
+        { t: "66% – 75% LTV", p: 18 },
+        { t: "76% – 80% LTV", p: 10 },
+      ], v: 1 },
+      { l: "2. Property Type", o: [
+        { t: "Urban Residential", p: 22 },
+        { t: "Suburban Condo / Semi", p: 18 },
+        { t: "Rural / Land / Raw", p: 6 },
+      ], v: 0 },
+      { l: "3. Market & Province", o: [
+        { t: "Major GTA / Metro Van", p: 20 },
+        { t: "Secondary ON / BC / AB", p: 16 },
+        { t: "Remote / Out-of-Area", p: 5 },
+      ], v: 0 },
+      { l: "4. Clear Exit Strategy", o: [
+        { t: "Refi / Sale in 12 Mo", p: 20 },
+        { t: "Income Stabilizing", p: 14 },
+        { t: "No Clear Exit Yet", p: 4 },
+      ], v: 0 },
+      { l: "5. Position & Lien Status", o: [
+        { t: "1st Mortgage", p: 14 },
+        { t: "2nd Behind A-Lender", p: 11 },
+        { t: "Arrears / Tax Lien", p: 4 },
+      ], v: 0 },
+    ];
+
+    const wrap = document.getElementById("qs");
+    function render() {
+      wrap.innerHTML = qs.map((q, qi) => `
+        <div class="q-block">
+          <span class="q-lbl">${q.l}</span>
+          <div class="opts">
+            ${q.o.map((o, oi) => `<button type="button" class="opt ${q.v === oi ? "sel" : ""}" data-q="${qi}" data-o="${oi}">${o.t}</button>`).join("")}
+          </div>
+        </div>
+      `).join("");
+      wrap.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+        qs[+b.dataset.q].v = +b.dataset.o; render(); calc();
+      }));
+    }
+
+    function calc() {
+      const score = Math.min(99, qs.reduce((acc, q) => acc + q.o[q.v].p, 0));
+      document.getElementById("scoreOut").textContent = score + "%";
+      document.getElementById("bar").style.width = score + "%";
+      const badge = document.getElementById("tierBadge");
+      const title = document.getElementById("resTitle");
+      const sub = document.getElementById("resSub");
+      const turn = document.getElementById("turnOut");
+      const tip = document.getElementById("tipOut");
+
+      badge.className = "tier-badge";
+      if (score >= 78) {
+        badge.textContent = "Strong Fit";
+        title.textContent = "24-Hour Fast-Track Eligible";
+        sub.textContent = "Strong urban/equity profile well-aligned with alternative lending guidelines.";
+        turn.textContent = "~24 hours for conditional commitment";
+        tip.textContent = "Submit mortgage statement, appraisal or comps, photo set, and signed exit summary.";
+      } else if (score >= 54) {
+        badge.classList.add("warn");
+        badge.textContent = "Exception Review";
+        title.textContent = "Needs Story & Appraisal Check";
+        sub.textContent = "Potentially workable with lower LTV, co-borrower, or stronger marketability comps.";
+        turn.textContent = "24–48 hours with BDM review";
+        tip.textContent = "Flag any rural/lien items upfront and propose a clear 6–12 month refinance path.";
+      } else {
+        badge.classList.add("no");
+        badge.textContent = "High Risk";
+        title.textContent = "Outside Core Lending Box";
+        sub.textContent = "Consider private MIC specialist options or lowering requested LTV before submitting.";
+        turn.textContent = "Escalate to BDM prior to packaging";
+        tip.textContent = "Confirm property marketability and resolve property tax or arrears notices first.";
+      }
+    }
+
+    render();
+    calc();
+
+    document.getElementById("leadForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("leadEmail").value.trim();
+      const msg = document.getElementById("gateMsg");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = "msg err"; msg.textContent = "Please enter a valid broker email address."; return;
+      }
+      msg.className = "msg ok";
+      msg.textContent = `Demo mode: Pre-screen (${document.getElementById("scoreOut").textContent}) and underwriting checklist ready for ${email}.`;
+    });
+  </script>
+</body>
+</html>

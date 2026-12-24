@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Australian Buyer Readiness & LVR Risk Modeler | Bothsides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c1015;
+      --surface: #141a22;
+      --surface-2: #1b232e;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f3f6fa;
+      --muted: #98a6b8;
+      --blue: #537fc0;
+      --blue-lt: #7ba3e0;
+      --green: #1f5c46;
+      --green-lt: #34d399;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: radial-gradient(circle at 12% 0%, rgba(83,127,192,0.18), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: "Poppins", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 20px 16px 40px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand img { height: 28px; width: auto; max-width: 160px; display: block; object-fit: contain; }
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue-lt);
+      background: rgba(83,127,192,0.16);
+      border: 1px solid rgba(123,163,224,0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hero { margin-bottom: 20px; }
+    .hero h1 {
+      font-family: "Anton", "Poppins", sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08;
+      margin: 0 0 8px;
+      text-transform: uppercase;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: clamp(14px, 1.5vw, 15px); max-width: 68ch; }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      min-width: 0;
+    }
+    .card-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-lt);
+      margin: 0 0 14px;
+    }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .field-head label { color: #dbe4ef; font-weight: 500; }
+    .field-val { color: var(--blue-lt); font-weight: 700; font-size: 14px; white-space: nowrap; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #273241;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue-lt);
+      border: 3px solid var(--bg);
+      box-shadow: 0 2px 10px rgba(83,127,192,0.5);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue-lt);
+      border: 3px solid var(--bg);
+    }
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .seg-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 8px 6px;
+      transition: all 0.16s ease;
+    }
+    .seg-btn.active {
+      background: rgba(83,127,192,0.22);
+      border-color: var(--blue-lt);
+      color: #fff;
+    }
+    .status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      background: rgba(31,92,70,0.22);
+    }
+    .status-banner.warn { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.4); }
+    .status-banner.danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.45); }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #d1fae5;
+    }
+    .status-banner.warn .status-badge { background: rgba(245,158,11,0.25); color: #fde68a; }
+    .status-banner.danger .status-badge { background: rgba(239,68,68,0.25); color: #fecaca; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      min-width: 0;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-value { font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; color: #fff; margin-top: 2px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .meter-wrap { margin-bottom: 14px; }
+    .meter-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+    .meter-track {
+      height: 12px;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1f5c46 0%, #537fc0 55%, #f59e0b 80%, #ef4444 100%);
+      position: relative;
+    }
+    .meter-pin {
+      position: absolute;
+      top: -4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--bg);
+      transform: translateX(-50%);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+      transition: left 0.2s ease;
+    }
+    .chart-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .chart-box svg { width: 100%; max-width: 100%; height: auto; display: block; }
+    .chart-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .gate {
+      background: linear-gradient(135deg, rgba(83,127,192,0.16), rgba(31,92,70,0.16));
+      border: 1px solid rgba(123,163,224,0.3);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+    .gate h3 { margin: 0 0 4px; font-size: 15px; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input[type="email"] {
+      flex: 1 1 220px;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0d1218;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .btn-primary {
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--blue);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--blue-lt); color: #0c1015; }
+    .gate-msg { font-size: 12px; margin-top: 10px; display: none; }
+    .gate-msg.ok { display: block; color: var(--green-lt); }
+    .gate-msg.err { display: block; color: #fca5a5; }
+    footer {
+      text-align: center;
+      color: #748398;
+      font-size: 12px;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 767px) {
+      .grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .seg-group { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .btn-primary { width: 100%; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="./logo.png" alt="Bothsides">
+      </div>
+      <span class="pill">No BS Property Stress Test</span>
+    </header>
+
+    <section class="hero">
+      <h1>Don't Buy Blind: Stress-Test Your LVR &amp; Equity Buffer</h1>
+      <p>Model how a 5%, 10%, or 20% deposit holds up if property prices dip or interest rates jump before you commit.</p>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h2 class="card-title">Your Deal Assumptions</h2>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="price">Purchase Price (AUD)</label>
+            <span class="field-val" id="priceVal">$820,000</span>
+          </div>
+          <input id="price" type="range" min="400000" max="2000000" step="10000" value="820000">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="deposit">Deposit Size</label>
+            <span class="field-val" id="depositVal">10% ($82,000)</span>
+          </div>
+          <input id="deposit" type="range" min="5" max="30" step="1" value="10">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="rate">Interest Rate (Current)</label>
+            <span class="field-val" id="rateVal">6.25%</span>
+          </div>
+          <input id="rate" type="range" min="4.5" max="8.5" step="0.05" value="6.25">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="dip">Short-Term Price Pullback Scenario</label>
+            <span class="field-val" id="dipVal">-7%</span>
+          </div>
+          <input id="dip" type="range" min="-20" max="10" step="1" value="-7">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="rent">Gross Rental Yield (if Investment)</label>
+            <span class="field-val" id="rentVal">4.4%</span>
+          </div>
+          <input id="rent" type="range" min="2.5" max="7.5" step="0.1" value="4.4">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label>Buyer Profile</label>
+          </div>
+          <div class="seg-group" id="profileGroup">
+            <button type="button" class="seg-btn active" data-profile="investor">Investor</button>
+            <button type="button" class="seg-btn" data-profile="owner">Owner-Occupier</button>
+            <button type="button" class="seg-btn" data-profile="firsthome">First Home (5%)</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Live Stress-Test Readout</h2>
+
+        <div class="status-banner" id="statusBanner">
+          <div>
+            <div style="font-weight:700;font-size:15px;" id="statusHeadline">Moderate Cushion</div>
+            <div style="font-size:12px;color:#cbd5e1;" id="statusCopy">Stressed LVR stays under 100%, though LMI applies at settlement.</div>
+          </div>
+          <span class="status-badge" id="statusBadge">Caution</span>
+        </div>
+
+        <div class="meter-wrap">
+          <div class="meter-labels">
+            <span>60% Safe</span>
+            <span>80% LMI Line</span>
+            <span>95% Tight</span>
+            <span>100%+ Negative</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-pin" id="lvrPin" style="left: 55%;"></div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Entry LVR vs. Stressed</div>
+            <div class="kpi-value" id="lvrOut">90% → 97%</div>
+            <div class="kpi-sub" id="equitySub">Est. equity buffer: $24,600</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Monthly Repayments</div>
+            <div class="kpi-value" id="repayOut">$4,544</div>
+            <div class="kpi-sub" id="shockSub">+1.5% rate shock: $5,263/mo</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Est. LMI + Stamp Duty</div>
+            <div class="kpi-value" id="upfrontOut">$51,100</div>
+            <div class="kpi-sub">Total cash needed beyond price</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">5-Year Hold Equity (5% p.a.)</div>
+            <div class="kpi-value" id="fiveYrOut">$367,400</div>
+            <div class="kpi-sub" id="cfSub">Est. net holding gap: -$1,540/mo</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <svg id="equityChart" viewBox="0 0 420 140" aria-label="Equity vs Loan balance over 5 years"></svg>
+          <div class="chart-caption">
+            <span>■ <span style="color:#7ba3e0;">Property Value</span></span>
+            <span>■ <span style="color:#34d399;">Est. Loan Balance</span></span>
+            <span id="chartNote">Dip in Yr 1, recovery at 5%/yr</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="gate">
+      <h3>Get Your Suburb-Level Buyer Readiness Report</h3>
+      <p>Enter your email to unlock a printable breakdown of your LVR buffer, cash reserves, and next 30-day buying checklist.</p>
+      <form class="gate-form" id="leadForm" novalidate>
+        <input type="email" id="leadEmail" placeholder="you@domain.com.au" required>
+        <button type="submit" class="btn-primary">Send My Breakdown</button>
+      </form>
+      <div class="gate-msg" id="gateMsg"></div>
+    </section>
+
+    <footer>Interactive prototype built for Bothsides by Daniel Beardall</footer>
+  </div>
+
+  <script>
+    const fmt = n => (n < 0 ? "-$" : "$") + Math.round(Math.abs(n)).toLocaleString("en-AU");
+    const state = { profile: "investor" };
+
+    const els = {
+      price: document.getElementById("price"),
+      deposit: document.getElementById("deposit"),
+      rate: document.getElementById("rate"),
+      dip: document.getElementById("dip"),
+      rent: document.getElementById("rent"),
+      priceVal: document.getElementById("priceVal"),
+      depositVal: document.getElementById("depositVal"),
+      rateVal: document.getElementById("rateVal"),
+      dipVal: document.getElementById("dipVal"),
+      rentVal: document.getElementById("rentVal"),
+      statusBanner: document.getElementById("statusBanner"),
+      statusHeadline: document.getElementById("statusHeadline"),
+      statusCopy: document.getElementById("statusCopy"),
+      statusBadge: document.getElementById("statusBadge"),
+      lvrPin: document.getElementById("lvrPin"),
+      lvrOut: document.getElementById("lvrOut"),
+      equitySub: document.getElementById("equitySub"),
+      repayOut: document.getElementById("repayOut"),
+      shockSub: document.getElementById("shockSub"),
+      upfrontOut: document.getElementById("upfrontOut"),
+      fiveYrOut: document.getElementById("fiveYrOut"),
+      cfSub: document.getElementById("cfSub"),
+      chart: document.getElementById("equityChart"),
+    };
+
+    function pmt(principal, annualRate, years) {
+      const r = annualRate / 100 / 12;
+      const n = years * 12;
+      if (r === 0) return principal / n;
+      return principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    }
+
+    function update() {
+      const price = +els.price.value;
+      let depPct = +els.deposit.value;
+      const rate = +els.rate.value;
+      const dip = +els.dip.value;
+      const yld = +els.rent.value;
+
+      const depAmt = price * depPct / 100;
+      const loan = price - depAmt;
+      const entryLvr = (loan / price) * 100;
+      const stressedVal = price * (1 + dip / 100);
+      const stressedLvr = (loan / stressedVal) * 100;
+      const eqBuffer = stressedVal - loan;
+
+      const stampRate = state.profile === "firsthome" && price <= 750000 ? 0.012 : 0.042;
+      const stampDuty = price * stampRate;
+      let lmi = 0;
+      if (entryLvr > 80 && state.profile !== "firsthome") {
+        const excess = entryLvr - 80;
+        lmi = loan * (0.008 + excess * 0.0018);
+      }
+
+      const monthly = pmt(loan, rate, 30);
+      const shockMonthly = pmt(loan, rate + 1.5, 30);
+      const grossRentMo = (price * yld / 100) / 12;
+      const holdCosts = price * 0.011 / 12;
+      const netGapMo = state.profile === "investor" ? (grossRentMo - holdCosts - monthly) : -(monthly + holdCosts);
+
+      // 5-year projection
+      const vals = [price];
+      const loans = [loan];
+      let bal = loan;
+      for (let yr = 1; yr <= 5; yr++) {
+        const v = yr === 1 ? stressedVal : vals[yr - 1] * 1.052;
+        vals.push(v);
+        for (let m = 0; m < 12; m++) {
+          const interest = bal * (rate / 100 / 12);
+          bal = Math.max(0, bal - (monthly - interest));
+        }
+        loans.push(bal);
+      }
+      const fiveYrEquity = vals[5] - loans[5];
+
+      els.priceVal.textContent = fmt(price);
+      els.depositVal.textContent = `${depPct}% (${fmt(depAmt)})`;
+      els.rateVal.textContent = `${rate.toFixed(2)}%`;
+      els.dipVal.textContent = `${dip > 0 ? "+" : ""}${dip}%`;
+      els.rentVal.textContent = `${yld.toFixed(1)}%`;
+
+      els.lvrOut.textContent = `${entryLvr.toFixed(0)}% → ${stressedLvr.toFixed(0)}%`;
+      els.equitySub.textContent = eqBuffer >= 0 ? `Stressed equity left: ${fmt(eqBuffer)}` : `Negative equity risk: ${fmt(eqBuffer)}`;
+      els.repayOut.textContent = `${fmt(monthly)}/mo`;
+      els.shockSub.textContent = `+1.5% rate shock: ${fmt(shockMonthly)}/mo`;
+      els.upfrontOut.textContent = fmt(stampDuty + lmi);
+      els.fiveYrOut.textContent = fmt(fiveYrEquity);
+      els.cfSub.textContent = state.profile === "investor"
+        ? `Est. monthly cashflow: ${fmt(netGapMo)}/mo`
+        : `Est. total monthly hold: ${fmt(Math.abs(netGapMo))}/mo`;
+
+      const pinPct = Math.max(4, Math.min(96, ((stressedLvr - 60) / 48) * 100));
+      els.lvrPin.style.left = `${pinPct}%`;
+
+      els.statusBanner.classList.remove("warn", "danger");
+      if (stressedLvr >= 100) {
+        els.statusBanner.classList.add("danger");
+        els.statusHeadline.textContent = "Negative Equity Zone";
+        els.statusCopy.textContent = "A dip this size pushes your loan above property value. Build cash reserves before offering.";
+        els.statusBadge.textContent = "High Risk";
+      } else if (stressedLvr >= 88) {
+        els.statusBanner.classList.add("warn");
+        els.statusHeadline.textContent = "Thin Equity Buffer";
+        els.statusCopy.textContent = "You stay solvent under the dip, but rate rises and holding costs leave little margin.";
+        els.statusBadge.textContent = "Caution";
+      } else {
+        els.statusHeadline.textContent = "Resilient Buying Position";
+        els.statusCopy.textContent = "Your deposit absorbs short-term swings while keeping refinancing flexibility intact.";
+        els.statusBadge.textContent = "Strong";
+      }
+
+      // Draw SVG comparison bars
+      const maxV = Math.max(...vals, ...loans) * 1.08;
+      let svg = `<line x1="20" y1="118" x2="405" y2="118" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
+      for (let i = 0; i <= 5; i++) {
+        const x = 34 + i * 64;
+        const vh = (vals[i] / maxV) * 96;
+        const lh = (loans[i] / maxV) * 96;
+        svg += `<rect x="${x}" y="${118 - vh}" width="20" height="${vh}" rx="4" fill="#7ba3e0"/>`;
+        svg += `<rect x="${x + 23}" y="${118 - lh}" width="20" height="${lh}" rx="4" fill="#34d399" opacity="0.88"/>`;
+        svg += `<text x="${x + 21}" y="133" text-anchor="middle" fill="#98a6b8" font-size="10" font-family="Poppins, sans-serif">${i === 0 ? "Now" : "Yr " + i}</text>`;
+      }
+      els.chart.innerHTML = svg;
+    }
+
+    document.querySelectorAll("#profileGroup .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#profileGroup .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.profile = btn.dataset.profile;
+        if (state.profile === "firsthome") els.deposit.value = 5;
+        update();
+      });
+    });
+
+    [els.price, els.deposit, els.rate, els.dip, els.rent].forEach(el => el.addEventListener("input", update));
+    update();
+
+    document.getElementById("leadForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("leadEmail").value.trim();
+      const msg = document.getElementById("gateMsg");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = "gate-msg err";
+        msg.textContent = "Please enter a valid email address to unlock your report.";
+        return;
+      }
+      msg.className = "gate-msg ok";
+      msg.textContent = `Demo mode: Report preview unlocked for ${email}. Your live LVR buffer (${els.lvrOut.textContent}) and 30-day buying checklist would be emailed here.`;
+    });
+  </script>
+</body>
+</html>

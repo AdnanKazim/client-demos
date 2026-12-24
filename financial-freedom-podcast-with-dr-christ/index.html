@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physician Multifamily Freedom Runway Calculator | Dr. Christopher Loo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #142270;
+      --blue: #116dff;
+      --coral: #ea492e;
+      --sky: #e4ebfc;
+      --bg: #f6f8fe;
+      --card: #ffffff;
+      --text: #15213d;
+      --muted: #5a6782;
+      --border: #dae2f5;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Roboto", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--navy);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar img { height: 42px; width: auto; max-width: 240px; display: block; object-fit: contain; border-radius: 6px; }
+    .pill {
+      background: rgba(234,73,46,0.2);
+      border: 1px solid rgba(234,73,46,0.6);
+      color: #ffd7d0;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+    .hero h1 { font-family: "Montserrat", sans-serif; font-size: clamp(23px, 3.2vw, 35px); line-height: 1.18; color: var(--navy); margin: 0 0 6px; }
+    .hero p { margin: 0 0 18px; color: var(--muted); font-size: 15px; max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr); gap: 18px; align-items: start; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; min-width: 0; box-shadow: 0 8px 28px rgba(20,34,112,0.06); }
+    .sec { font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--blue); margin: 0 0 14px; }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .fhead { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; font-weight: 500; }
+    .fhead span { color: var(--navy); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--blue); height: 28px; cursor: pointer; }
+    .hero-kpi {
+      background: linear-gradient(135deg, var(--navy), #1e37a6);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .hero-kpi .big { font-family: "Montserrat", sans-serif; font-size: clamp(30px, 4vw, 42px); font-weight: 800; line-height: 1; }
+    .hero-kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #bfd4ff; }
+    .freedom-chip { background: var(--coral); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 14px; border-radius: 999px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi { background: var(--sky); border-radius: 12px; padding: 12px; }
+    .kpi-l { font-size: 11px; color: #3d4f7b; font-weight: 600; }
+    .kpi-v { font-family: "Montserrat", sans-serif; font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .chart-box { background: #f8faff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .chart-box svg { width: 100%; max-width: 100%; height: auto; display: block; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    .gate {
+      margin-top: 18px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .gate h3 { font-family: "Montserrat", sans-serif; margin: 0 0 4px; color: var(--navy); font-size: 16px; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 220px; min-width: 0; min-height: 46px; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 14px; font-family: inherit; }
+    .btn { min-height: 46px; border: 0; border-radius: 10px; background: var(--coral); color: #fff; font-family: "Montserrat", sans-serif; font-size: 13px; font-weight: 700; padding: 10px 20px; cursor: pointer; }
+    .btn:hover { background: #d43c22; }
+    .msg { font-size: 12px; margin-top: 8px; display: none; }
+    .msg.ok { display: block; color: #047857; font-weight: 600; }
+    .msg.err { display: block; color: #b91c1c; }
+    footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 24px; }
+    @media (max-width: 767px) {
+      .grid, .kpi-grid { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .btn { width: 100%; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <img src="./logo.png" alt="Financial Freedom Podcast with Dr. Christopher Loo">
+      <span class="pill">Physician Freedom Modeler</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <h1>Physician Multifamily Freedom Runway Calculator</h1>
+      <p>Model how tax-advantaged multifamily cash flow replaces clinical W-2 income over time so you can cut back on call or practice on your terms.</p>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h2 class="sec">Your Current Numbers</h2>
+
+        <div class="field">
+          <div class="fhead"><label for="exp">Target Monthly Expenses</label><span id="expV">$14,000/mo</span></div>
+          <input id="exp" type="range" min="6000" max="35000" step="500" value="14000">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="cap">Current Investable Portfolio</label><span id="capV">$350,000</span></div>
+          <input id="cap" type="range" min="50000" max="2000000" step="25000" value="350000">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="contrib">Annual Real Estate Contribution</label><span id="contribV">$100,000/yr</span></div>
+          <input id="contrib" type="range" min="25000" max="350000" step="5000" value="100000">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="coc">Target Cash-on-Cash Yield</label><span id="cocV">7.5%</span></div>
+          <input id="coc" type="range" min="4.5" max="12" step="0.5" value="7.5">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="appr">Annual Equity Growth (Reinvested)</label><span id="apprV">5.0%</span></div>
+          <input id="appr" type="range" min="2" max="10" step="0.5" value="5.0">
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="hero-kpi">
+          <div>
+            <div class="lbl">Estimated Freedom Runway</div>
+            <div class="big" id="yearsOut">11.4 Years</div>
+          </div>
+          <div class="freedom-chip" id="coverChip">16% Covered Today</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-l">Portfolio Needed</div>
+            <div class="kpi-v" id="needV">$2.24M</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">Yr 10 Passive Cash</div>
+            <div class="kpi-v" id="yr10V">$12,480/mo</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">Est. Tax Shield / Yr</div>
+            <div class="kpi-v" id="taxV">$18,400</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <svg id="chart" viewBox="0 0 460 190" aria-label="Passive income crossover chart"></svg>
+          <div class="legend">
+            <span><i class="dot" style="background:#116dff;"></i>Monthly Passive Cash Flow</span>
+            <span><i class="dot" style="background:#ea492e;"></i>Monthly Freedom Target</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="gate">
+      <h3>Email Me This Freedom Runway &amp; Deal Checklist</h3>
+      <p>Get a physician-friendly summary showing your target LP allocation, tax-efficiency levers, and crossover year.</p>
+      <form class="gate-form" id="leadForm" novalidate>
+        <input type="email" id="leadEmail" placeholder="dr.name@clinic.com" required>
+        <button type="submit" class="btn">Send My Runway</button>
+      </form>
+      <div class="msg" id="gateMsg"></div>
+    </section>
+
+    <footer>Interactive prototype built for Financial Freedom Podcast with Dr. Christopher Loo</footer>
+  </div>
+
+  <script>
+    const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+    const ids = ["exp", "cap", "contrib", "coc", "appr"];
+    const els = Object.fromEntries(ids.map(k => [k, document.getElementById(k)]));
+
+    function calc() {
+      const exp = +els.exp.value;
+      const cap = +els.cap.value;
+      const contrib = +els.contrib.value;
+      const coc = +els.coc.value / 100;
+      const appr = +els.appr.value / 100;
+
+      const annualTarget = exp * 12;
+      const portfolioNeeded = annualTarget / coc;
+      const startPassiveMo = (cap * coc) / 12;
+
+      const pts = [];
+      let bal = cap;
+      let crossYr = null;
+      for (let y = 0; y <= 15; y++) {
+        const pm = (bal * coc) / 12;
+        pts.push(pm);
+        if (crossYr === null && pm >= exp) crossYr = y;
+        bal = bal * (1 + appr) + contrib;
+      }
+
+      document.getElementById("expV").textContent = `${fmt(exp)}/mo`;
+      document.getElementById("capV").textContent = fmt(cap);
+      document.getElementById("contribV").textContent = `${fmt(contrib)}/yr`;
+      document.getElementById("cocV").textContent = `${(coc * 100).toFixed(1)}%`;
+      document.getElementById("apprV").textContent = `${(appr * 100).toFixed(1)}%`;
+
+      document.getElementById("yearsOut").textContent = crossYr === null ? "15+ Years" : `${crossYr === 0 ? "0" : crossYr} Years`;
+      document.getElementById("coverChip").textContent = `${Math.min(100, Math.round((startPassiveMo / exp) * 100))}% Covered Today`;
+      document.getElementById("needV").textContent = `$${(portfolioNeeded / 1e6).toFixed(2)}M`;
+      document.getElementById("yr10V").textContent = `${fmt(pts[10])}/mo`;
+      document.getElementById("taxV").textContent = fmt(contrib * 0.22);
+
+      const maxY = Math.max(exp * 1.25, ...pts) * 1.05;
+      const xAt = i => 42 + (i / 15) * 400;
+      const yAt = v => 160 - (v / maxY) * 135;
+
+      const linePath = pts.map((v, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L${xAt(15).toFixed(1)},160 L42,160 Z`;
+      const targetY = yAt(exp);
+
+      document.getElementById("chart").innerHTML = `
+        <line x1="42" y1="160" x2="442" y2="160" stroke="#cbd5e1"/>
+        <line x1="42" y1="${targetY.toFixed(1)}" x2="442" y2="${targetY.toFixed(1)}" stroke="#ea492e" stroke-width="2" stroke-dasharray="6,4"/>
+        <path d="${areaPath}" fill="rgba(17,109,255,0.12)"/>
+        <path d="${linePath}" fill="none" stroke="#116dff" stroke-width="3" stroke-linecap="round"/>
+        ${[0, 5, 10, 15].map(i => `<text x="${xAt(i)}" y="178" text-anchor="middle" fill="#64748b" font-size="11" font-family="Roboto, sans-serif">Yr ${i}</text>`).join("")}
+        <text x="48" y="${Math.max(16, targetY - 6)}" fill="#ea492e" font-size="11" font-weight="700" font-family="Roboto, sans-serif">Target ${fmt(exp)}/mo</text>
+      `;
+    }
+
+    ids.forEach(k => els[k].addEventListener("input", calc));
+    calc();
+
+    document.getElementById("leadForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("leadEmail").value.trim();
+      const msg = document.getElementById("gateMsg");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = "msg err"; msg.textContent = "Please enter a valid email address."; return;
+      }
+      msg.className = "msg ok";
+      msg.textContent = `Demo mode: Runway summary (${document.getElementById("yearsOut").textContent}) prepared for ${email}.`;
+    });
+  </script>
+</body>
+</html>

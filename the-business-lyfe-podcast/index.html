@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L.Y.F.E. Wealth Strategy & Solo 401(k) Estimator | The Business Lyfe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #120e1c;
+      --surface: #1b1529;
+      --surface-2: #241c36;
+      --violet: #5636d1;
+      --pink: #e2498a;
+      --gold: #d8a868;
+      --gold-lt: #f8e8a8;
+      --text: #f8f5ff;
+      --muted: #b8aed0;
+      --line: rgba(216,168,104,0.22);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: radial-gradient(circle at 85% 5%, rgba(86,54,209,0.28), transparent 40%), var(--bg);
+      color: var(--text);
+      font-family: "Poppins", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 16px 40px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .brand img { height: 58px; width: auto; max-width: 160px; display: block; object-fit: contain; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      border: 1px solid var(--line);
+      background: rgba(216,168,104,0.12);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .hero h1 { font-family: "Roboto Slab", serif; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.15; margin: 0 0 6px; color: #fff; }
+    .hero h1 em { color: var(--gold-lt); font-style: normal; }
+    .hero p { margin: 0 0 18px; color: var(--muted); font-size: 15px; max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 18px; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; min-width: 0; }
+    .sec { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+    .field { margin-bottom: 16px; }
+    .fhead { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .fhead span { color: var(--gold-lt); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--gold); height: 28px; cursor: pointer; }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .tier-btn {
+      min-height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .tier-btn.active { background: linear-gradient(135deg, var(--violet), var(--pink)); border-color: transparent; color: #fff; }
+    .total-box {
+      background: linear-gradient(135deg, rgba(86,54,209,0.34), rgba(216,168,104,0.16));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .total-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gold-lt); }
+    .total-val { font-family: "Roboto Slab", serif; font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1.1; margin: 2px 0 4px; }
+    .total-sub { font-size: 12px; color: #e2d9f7; }
+    .stack-bar { display: flex; height: 18px; width: 100%; border-radius: 999px; overflow: hidden; margin-bottom: 12px; background: #2c2240; }
+    .seg-a { background: var(--violet); transition: width 0.2s; }
+    .seg-b { background: var(--gold); transition: width 0.2s; }
+    .seg-c { background: var(--pink); transition: width 0.2s; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi { background: var(--surface-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 11px; }
+    .kpi-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+    .kpi-l { font-size: 11px; color: var(--muted); }
+    .kpi-v { font-size: 17px; font-weight: 700; color: #fff; margin-top: 2px; }
+    .summary-row { background: rgba(255,255,255,0.04); border-radius: 10px; padding: 11px 12px; font-size: 12px; color: #ddd6f3; }
+    .gate {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .gate h3 { margin: 0 0 4px; font-family: "Roboto Slab", serif; font-size: 17px; color: var(--gold-lt); }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 220px; min-width: 0; min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: #100c18; color: #fff; padding: 10px 14px; font-family: inherit; font-size: 14px; }
+    .btn { min-height: 46px; border: 0; border-radius: 10px; background: linear-gradient(135deg, var(--gold), #f8d898); color: #1b1529; font-family: inherit; font-size: 14px; font-weight: 700; padding: 10px 22px; cursor: pointer; }
+    .msg { font-size: 12px; margin-top: 8px; display: none; }
+    .msg.ok { display: block; color: #6ee7b7; }
+    .msg.err { display: block; color: #fda4af; }
+    footer { text-align: center; color: #8c80a6; font-size: 12px; margin-top: 24px; }
+    @media (max-width: 767px) {
+      .grid, .kpi-grid, .tier-grid { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .btn { width: 100%; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><img src="./logo.png" alt="The Business Lyfe Podcast"></div>
+      <span class="pill">L.Y.F.E. Wealth Allocator</span>
+    </header>
+
+    <section class="hero">
+      <h1>Build <em>Real Wealth</em>, Not Just Revenue</h1>
+      <p>Preview how your Solo 401(k) strategy, cash-value life insurance, and private lending allocation can compound together over 10 years before your strategy call.</p>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h2 class="sec">Annual Wealth Inputs</h2>
+
+        <div class="field">
+          <div class="fhead"><label for="annual">Annual Capital Allocated</label><span id="annualV">$48,000/yr</span></div>
+          <input id="annual" type="range" min="12000" max="150000" step="2000" value="48000">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="s401">Solo 401(k) / IRA Share</label><span id="s401V">45%</span></div>
+          <input id="s401" type="range" min="10" max="80" step="5" value="45">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="life">Cash-Value Life Insurance Share</label><span id="lifeV">25%</span></div>
+          <input id="life" type="range" min="5" max="50" step="5" value="25">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="yrs">Compounding Horizon</label><span id="yrsV">10 Years</span></div>
+          <input id="yrs" type="range" min="5" max="20" step="1" value="10">
+        </div>
+        <div class="field">
+          <div class="fhead"><label>Recommended Blueprint Track</label></div>
+          <div class="tier-grid" id="tierGrp">
+            <button type="button" class="tier-btn" data-t="foundation">Foundation</button>
+            <button type="button" class="tier-btn active" data-t="growth">Wealth Builder</button>
+            <button type="button" class="tier-btn" data-t="legacy">Legacy &amp; Trust</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="total-box">
+          <div class="total-lbl">Projected Multi-Pillar Wealth</div>
+          <div class="total-val" id="totalOut">$746,200</div>
+          <div class="total-sub" id="taxSub">Estimated annual tax deferral: $5,184 · Private Lending share: 30%</div>
+        </div>
+
+        <div class="stack-bar">
+          <div class="seg-a" id="segA" style="width:45%;"></div>
+          <div class="seg-b" id="segB" style="width:25%;"></div>
+          <div class="seg-c" id="segC" style="width:30%;"></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-l"><i class="kpi-dot" style="background:#5636d1;"></i>Solo 401(k)</div>
+            <div class="kpi-v" id="kA">$340K</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l"><i class="kpi-dot" style="background:#d8a868;"></i>Cash-Value Life</div>
+            <div class="kpi-v" id="kB">$159K</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l"><i class="kpi-dot" style="background:#e2498a;"></i>Private Lending</div>
+            <div class="kpi-v" id="kC">$247K</div>
+          </div>
+        </div>
+
+        <div class="summary-row" id="tierNote">
+          <strong>Wealth Builder Blueprint:</strong> Combines tax-sheltered Solo 401(k) compounding with liquid cash-value policy reserves and 9%–10% note-based private lending yield.
+        </div>
+      </section>
+    </main>
+
+    <section class="gate">
+      <h3>Send Me This L.Y.F.E. Blueprint Estimate</h3>
+      <p>Enter your email to save your pillar split, tax-deferral projection, and recommended prep list for Brendon's team.</p>
+      <form class="gate-form" id="leadForm" novalidate>
+        <input type="email" id="leadEmail" placeholder="you@business.com" required>
+        <button type="submit" class="btn">Email My Estimate</button>
+      </form>
+      <div class="msg" id="gateMsg"></div>
+    </section>
+
+    <footer>Interactive prototype built for The Business Lyfe Podcast</footer>
+  </div>
+
+  <script>
+    const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+    const fv = (pmt, r, y) => pmt * ((Math.pow(1 + r, y) - 1) / r);
+    const notes = {
+      foundation: "<strong>Foundation Blueprint:</strong> Focuses on credit strength, protection basics, and opening your first tax-advantaged retirement vehicle.",
+      growth: "<strong>Wealth Builder Blueprint:</strong> Combines tax-sheltered Solo 401(k) compounding with liquid cash-value policy reserves and 9%–10% note-based private lending yield.",
+      legacy: "<strong>Legacy &amp; Trust Blueprint:</strong> Layers living trusts, estate protection, and higher-yield private lending allocations around business cashflow.",
+    };
+    let tier = "growth";
+
+    function calc() {
+      const annual = +document.getElementById("annual").value;
+      const pA = +document.getElementById("s401").value;
+      const rawB = +document.getElementById("life").value;
+      const pB = Math.min(rawB, 90 - pA);
+      const pC = 100 - pA - pB;
+      const yrs = +document.getElementById("yrs").value;
+
+      const vA = fv(annual * pA / 100, 0.08, yrs);
+      const vB = fv(annual * pB / 100, 0.052, yrs);
+      const vC = fv(annual * pC / 100, 0.095, yrs);
+      const tot = vA + vB + vC;
+
+      document.getElementById("annualV").textContent = `${fmt(annual)}/yr`;
+      document.getElementById("s401V").textContent = `${pA}%`;
+      document.getElementById("lifeV").textContent = `${pB}%`;
+      document.getElementById("yrsV").textContent = `${yrs} Years`;
+      document.getElementById("totalOut").textContent = fmt(tot);
+      document.getElementById("taxSub").textContent = `Est. annual tax deferral: ${fmt(annual * (pA / 100) * 0.24)} · Private Lending share: ${pC}%`;
+
+      document.getElementById("segA").style.width = `${pA}%`;
+      document.getElementById("segB").style.width = `${pB}%`;
+      document.getElementById("segC").style.width = `${pC}%`;
+
+      document.getElementById("kA").textContent = `$${Math.round(vA / 1000)}K`;
+      document.getElementById("kB").textContent = `$${Math.round(vB / 1000)}K`;
+      document.getElementById("kC").textContent = `$${Math.round(vC / 1000)}K`;
+      document.getElementById("tierNote").innerHTML = notes[tier];
+    }
+
+    document.querySelectorAll("#tierGrp .tier-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#tierGrp .tier-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); tier = b.dataset.t; calc();
+    }));
+    ["annual", "s401", "life", "yrs"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+    calc();
+
+    document.getElementById("leadForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("leadEmail").value.trim();
+      const msg = document.getElementById("gateMsg");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = "msg err"; msg.textContent = "Enter a valid email address."; return;
+      }
+      msg.className = "msg ok";
+      msg.textContent = `Demo mode: Wealth estimate (${document.getElementById("totalOut").textContent}) saved for ${email}.`;
+    });
+  </script>
+</body>
+</html>

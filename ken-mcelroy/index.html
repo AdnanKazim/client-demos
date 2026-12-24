@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multifamily vs. Stock Market Freedom Number Modeler | The Founders Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #004a61;
+      --teal-dk: #002e3d;
+      --gold: #ffb625;
+      --berry: #cc3366;
+      --bg: #071d26;
+      --surface: #0d2b38;
+      --surface-2: #123747;
+      --text: #f3f8fa;
+      --muted: #9eb9c4;
+      --line: rgba(255,255,255,0.1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: linear-gradient(160deg, var(--teal-dk), var(--bg)); color: var(--text); font-family: "Poppins", system-ui, sans-serif; line-height: 1.5; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 16px 40px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+    header img { height: 42px; width: auto; max-width: 220px; display: block; object-fit: contain; }
+    .pill { background: rgba(255,182,37,0.16); border: 1px solid rgba(255,182,37,0.45); color: var(--gold); font-family: "Oswald", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; padding: 6px 12px; border-radius: 6px; }
+    .hero h1 { font-family: "Oswald", sans-serif; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.08; text-transform: uppercase; margin: 0 0 6px; letter-spacing: 0.02em; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { margin: 0 0 18px; color: var(--muted); font-size: 15px; max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.08fr); gap: 18px; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+    .sec { font-family: "Oswald", sans-serif; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+    .field { margin-bottom: 16px; }
+    .fhead { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .fhead span { color: var(--gold); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--gold); height: 28px; cursor: pointer; }
+    .shock-grp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .sbtn { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .sbtn.active { border-color: var(--gold); background: rgba(255,182,37,0.18); color: #fff; }
+    .num-banner { background: var(--teal); border: 1px solid rgba(255,182,37,0.35); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .num-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: #cce3ea; }
+    .num-big { font-family: "Oswald", sans-serif; font-size: clamp(30px, 4vw, 40px); color: var(--gold); line-height: 1; }
+    .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .box.win { border-color: var(--gold); }
+    .box-t { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .box-v { font-family: "Oswald", sans-serif; font-size: 26px; color: #fff; margin: 2px 0; }
+    .box-s { font-size: 12px; color: #bdd4dd; }
+    .bars { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .bar-row { margin-bottom: 10px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-h { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .track { height: 11px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; transition: width 0.2s; }
+    .gate { margin-top: 18px; background: var(--surface); border: 1px solid rgba(255,182,37,0.35); border-radius: 14px; padding: 18px 20px; }
+    .gate h3 { font-family: "Oswald", sans-serif; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 4px; font-size: 19px; color: var(--gold); }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 220px; min-width: 0; min-height: 46px; border: 1px solid var(--line); border-radius: 8px; background: #071921; color: #fff; padding: 10px 14px; font-size: 14px; font-family: inherit; }
+    .btn { min-height: 46px; border: 0; border-radius: 8px; background: var(--gold); color: var(--teal-dk); font-family: "Oswald", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; font-weight: 700; padding: 10px 22px; cursor: pointer; }
+    .msg { font-size: 12px; margin-top: 8px; display: none; }
+    .msg.ok { display: block; color: #6ee7b7; }
+    .msg.err { display: block; color: #fda4af; }
+    footer { text-align: center; color: #7fa0ad; font-size: 12px; margin-top: 24px; }
+    @media (max-width: 767px) {
+      .grid, .compare, .shock-grp { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .btn { width: 100%; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="./logo.png" alt="The Founders Group">
+      <span class="pill">Accredited Investor Modeler</span>
+    </header>
+
+    <section class="hero">
+      <h1>Your <span>One Number</span>: Multifamily vs. Stock Market</h1>
+      <p>Compare how much capital you need to replace monthly expenses with passive multifamily cash flow versus selling down a 4%-rule stock portfolio through market cycles.</p>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h2 class="sec">Portfolio Inputs</h2>
+        <div class="field">
+          <div class="fhead"><label for="exp">Monthly Freedom Number</label><span id="expV">$12,000/mo</span></div>
+          <input id="exp" type="range" min="5000" max="40000" step="1000" value="12000">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="cap">Capital Available to Deploy</label><span id="capV">$750,000</span></div>
+          <input id="cap" type="range" min="100000" max="3000000" step="50000" value="750000">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="dist">Target Multifamily Cash Distribution</label><span id="distV">7.5%</span></div>
+          <input id="dist" type="range" min="5.0" max="10.0" step="0.5" value="7.5">
+        </div>
+        <div class="field">
+          <div class="fhead"><label>Market Cycle Scenario</label></div>
+          <div class="shock-grp" id="shockGrp">
+            <button type="button" class="sbtn active" data-s="norm">Normal Market</button>
+            <button type="button" class="sbtn" data-s="dip">-25% Equity Dip</button>
+            <button type="button" class="sbtn" data-s="stag">Inflation Spike</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="num-banner">
+          <div>
+            <div class="num-lbl">Annual Freedom Number Needed</div>
+            <div class="num-big" id="annNeed">$144,000/yr</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="num-lbl">Capital Efficiency Edge</div>
+            <div style="font-family:'Oswald',sans-serif;font-size:22px;color:#fff;" id="capSaved">Needs $1.68M less</div>
+          </div>
+        </div>
+
+        <div class="compare">
+          <div class="box win">
+            <div class="box-t">Multifamily LP Cashflow</div>
+            <div class="box-v" id="mfCash">$4,688/mo</div>
+            <div class="box-s" id="mfSub">Capital required: $1.92M · Tax-sheltered</div>
+          </div>
+          <div class="box">
+            <div class="box-t">Stock Market (4% Rule)</div>
+            <div class="box-v" id="eqCash">$2,500/mo</div>
+            <div class="box-s" id="eqSub">Capital required: $3.60M · Sell principal</div>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-h"><span>Multifamily Progress to Freedom</span><span id="mfPct">39%</span></div>
+            <div class="track"><div class="fill" id="mfBar" style="width:39%;background:#ffb625;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-h"><span>Stock Market Progress to Freedom</span><span id="eqPct">21%</span></div>
+            <div class="track"><div class="fill" id="eqBar" style="width:21%;background:#cc3366;"></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="gate">
+      <h3>Request Your Accredited Investor Comparison Brief</h3>
+      <p>Enter your email to receive this Freedom Number worksheet alongside a summary of current TFG multifamily communities.</p>
+      <form class="gate-form" id="leadForm" novalidate>
+        <input type="email" id="leadEmail" placeholder="investor@familyoffice.com" required>
+        <button type="submit" class="btn">Send My Brief</button>
+      </form>
+      <div class="msg" id="gateMsg"></div>
+    </section>
+
+    <footer>Interactive prototype built for Ken McElroy / The Founders Group</footer>
+  </div>
+
+  <script>
+    const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+    let scen = "norm";
+
+    function calc() {
+      const expMo = +document.getElementById("exp").value;
+      const cap = +document.getElementById("cap").value;
+      const baseDist = +document.getElementById("dist").value / 100;
+
+      const expYr = expMo * 12;
+      const mfYield = scen === "dip" ? baseDist * 0.9 : (scen === "stag" ? baseDist * 1.08 : baseDist);
+      const eqRate = scen === "dip" ? 0.03 : 0.04;
+      const eqCap = scen === "dip" ? cap * 0.75 : cap;
+
+      const mfMo = (cap * mfYield) / 12;
+      const eqMo = (eqCap * eqRate) / 12;
+
+      const mfNeed = expYr / mfYield;
+      const eqNeed = expYr / 0.04;
+      const mfPct = Math.min(100, Math.round((mfMo / expMo) * 100));
+      const eqPct = Math.min(100, Math.round((eqMo / expMo) * 100));
+
+      document.getElementById("expV").textContent = `${fmt(expMo)}/mo`;
+      document.getElementById("capV").textContent = fmt(cap);
+      document.getElementById("distV").textContent = `${(baseDist * 100).toFixed(1)}%`;
+
+      document.getElementById("annNeed").textContent = `${fmt(expYr)}/yr`;
+      document.getElementById("capSaved").textContent = `Needs $${((eqNeed - mfNeed) / 1e6).toFixed(2)}M less`;
+      document.getElementById("mfCash").textContent = `${fmt(mfMo)}/mo`;
+      document.getElementById("mfSub").textContent = `Capital needed: $${(mfNeed / 1e6).toFixed(2)}M · No share selling`;
+      document.getElementById("eqCash").textContent = `${fmt(eqMo)}/mo`;
+      document.getElementById("eqSub").textContent = `Capital needed: $${(eqNeed / 1e6).toFixed(2)}M · Drawdown sensitive`;
+      document.getElementById("mfPct").textContent = mfPct + "%";
+      document.getElementById("eqPct").textContent = eqPct + "%";
+      document.getElementById("mfBar").style.width = mfPct + "%";
+      document.getElementById("eqBar").style.width = eqPct + "%";
+    }
+
+    document.querySelectorAll("#shockGrp .sbtn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#shockGrp .sbtn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); scen = b.dataset.s; calc();
+    }));
+    ["exp", "cap", "dist"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+    calc();
+
+    document.getElementById("leadForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("leadEmail").value.trim();
+      const msg = document.getElementById("gateMsg");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = "msg err"; msg.textContent = "Please enter a valid email address."; return;
+      }
+      msg.className = "msg ok";
+      msg.textContent = `Demo mode: Freedom Number brief (${document.getElementById("annNeed").textContent}) prepared for ${email}.`;
+    });
+  </script>
+</body>
+</html>

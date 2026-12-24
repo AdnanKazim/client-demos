@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIP Reality Check & Step-Up Wealth Simulator | Rochit Singh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #2e384d;
+      --coral: #f47354;
+      --mint: #00b779;
+      --bg: #f6f7fa;
+      --card: #ffffff;
+      --muted: #647087;
+      --border: #dfe4ee;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: var(--bg); color: var(--navy); font-family: "Poppins", system-ui, sans-serif; line-height: 1.5; }
+    .topbar { background: var(--navy); color: #fff; padding: 12px 16px; }
+    .topbar-inner { width: 100%; max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--coral); }
+    .brand-n { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 16px; }
+    .brand-s { font-size: 11px; color: #cbd5e1; }
+    .pill { background: rgba(244,115,84,0.2); border: 1px solid rgba(244,115,84,0.6); color: #ffd4c9; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 20px 16px 40px; }
+    .hero h1 { font-family: "Montserrat", sans-serif; font-size: clamp(24px, 3.4vw, 35px); line-height: 1.18; margin: 0 0 6px; }
+    .hero p { margin: 0 0 18px; color: var(--muted); font-size: 15px; max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr); gap: 18px; align-items: start; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; min-width: 0; box-shadow: 0 8px 24px rgba(46,56,77,0.05); }
+    .sec { font-family: "Montserrat", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--coral); margin: 0 0 14px; }
+    .field { margin-bottom: 15px; }
+    .fhead { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; font-weight: 600; }
+    .fhead span { color: var(--navy); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--coral); height: 28px; cursor: pointer; }
+    .toggle-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tbtn { min-height: 44px; border: 1.5px solid var(--border); border-radius: 10px; background: #f8f9fc; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--navy); cursor: pointer; }
+    .tbtn.active { border-color: var(--mint); background: rgba(0,183,121,0.1); color: #065f46; }
+    .kpi-top { background: var(--navy); color: #fff; border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    .kpi-l { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #cbd5e1; }
+    .kpi-big { font-family: "Montserrat", sans-serif; font-size: clamp(28px, 4vw, 38px); font-weight: 800; margin: 2px 0; color: #fff; }
+    .kpi-sub { font-size: 12px; color: #6ee7b7; font-weight: 600; }
+    .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .mini { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fafbfe; }
+    .mini-l { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .mini-v { font-family: "Montserrat", sans-serif; font-size: 18px; font-weight: 800; margin-top: 2px; }
+    .chart-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fafbfe; }
+    .chart-box svg { width: 100%; max-width: 100%; height: auto; display: block; }
+    .disc { font-size: 11px; color: var(--muted); margin-top: 8px; }
+    .gate { margin-top: 18px; background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+    .gate h3 { font-family: "Montserrat", sans-serif; margin: 0 0 4px; font-size: 16px; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 220px; min-width: 0; min-height: 46px; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 14px; font-family: inherit; }
+    .btn { min-height: 46px; border: 0; border-radius: 10px; background: var(--coral); color: #fff; font-family: "Montserrat", sans-serif; font-size: 13px; font-weight: 700; padding: 10px 20px; cursor: pointer; }
+    .msg { font-size: 12px; margin-top: 8px; display: none; }
+    .msg.ok { display: block; color: #047857; font-weight: 600; }
+    .msg.err { display: block; color: #b91c1c; }
+    footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 24px; }
+    @media (max-width: 767px) {
+      .grid, .two, .toggle-row { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .btn { width: 100%; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./logo.png" alt="Rochit Singh">
+        <div>
+          <div class="brand-n">Rochit Singh</div>
+          <div class="brand-s">SEBI Registered Research Analyst · INH000023834</div>
+        </div>
+      </div>
+      <span class="pill">SIP Reality Simulator</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <h1>Before You Stop Your SIP, Check the Real Math</h1>
+      <p>Test how a steady step-up SIP compares against pausing for 12 months when Nifty sits near all-time highs or pulls back.</p>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h2 class="sec">Your SIP Inputs (₹)</h2>
+        <div class="field">
+          <div class="fhead"><label for="sip">Monthly SIP Amount</label><span id="sipV">₹25,000/mo</span></div>
+          <input id="sip" type="range" min="5000" max="150000" step="2500" value="25000">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="step">Annual Step-Up %</label><span id="stepV">10%/yr</span></div>
+          <input id="step" type="range" min="0" max="20" step="1" value="10">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="cagr">Illustrative Long-Term Return</label><span id="cagrV">12.0% p.a.</span></div>
+          <input id="cagr" type="range" min="8" max="16" step="0.5" value="12">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="yrs">Investment Horizon</label><span id="yrsV">15 Years</span></div>
+          <input id="yrs" type="range" min="5" max="25" step="1" value="15">
+        </div>
+        <div class="field">
+          <div class="fhead"><label>Behaviour Near Market Peaks</label></div>
+          <div class="toggle-row" id="behGrp">
+            <button type="button" class="tbtn active" data-p="0">Stay Invested</button>
+            <button type="button" class="tbtn" data-p="12">Pause 12 Months</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="kpi-top">
+          <div class="kpi-l">Projected Step-Up Corpus</div>
+          <div class="kpi-big" id="corpOut">₹2.18 Cr</div>
+          <div class="kpi-sub" id="diffOut">Staying consistent adds ₹31.4 L vs. pausing 12 months</div>
+        </div>
+
+        <div class="two">
+          <div class="mini">
+            <div class="mini-l">Total Invested</div>
+            <div class="mini-v" id="invOut">₹95.3 L</div>
+          </div>
+          <div class="mini">
+            <div class="mini-l">Wealth Gained</div>
+            <div class="mini-v" id="gainOut" style="color:#00b779;">₹1.23 Cr</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <svg id="chart" viewBox="0 0 430 140" aria-label="Invested vs Wealth Created"></svg>
+          <div class="disc">Educational simulation only. Mutual funds &amp; equity investments are subject to market risk; illustrative returns are not guaranteed.</div>
+        </div>
+      </section>
+    </main>
+
+    <section class="gate">
+      <h3>Email Me This SIP Step-Up Discipline Sheet</h3>
+      <p>Save your corpus projection and a concise valuation checklist for reviewing Nifty highs calmly.</p>
+      <form class="gate-form" id="leadForm" novalidate>
+        <input type="email" id="leadEmail" placeholder="investor@email.com" required>
+        <button type="submit" class="btn">Send My Sheet</button>
+      </form>
+      <div class="msg" id="gateMsg"></div>
+    </section>
+
+    <footer>Interactive prototype built for Rochit</footer>
+  </div>
+
+  <script>
+    const fmtINR = n => n >= 1e7 ? `₹${(n / 1e7).toFixed(2)} Cr` : `₹${(n / 1e5).toFixed(1)} L`;
+    let pauseMo = 0;
+
+    function sim(sip, stepPct, cagrPct, yrs, skipMonths) {
+      const r = cagrPct / 100 / 12;
+      let val = 0, invested = 0, cur = sip;
+      for (let m = 1; m <= yrs * 12; m++) {
+        if (m > 1 && (m - 1) % 12 === 0) cur *= (1 + stepPct / 100);
+        const add = (m > 12 && m <= 12 + skipMonths) ? 0 : cur;
+        val = (val + add) * (1 + r);
+        invested += add;
+      }
+      return { val, invested };
+    }
+
+    function calc() {
+      const sip = +document.getElementById("sip").value;
+      const step = +document.getElementById("step").value;
+      const cagr = +document.getElementById("cagr").value;
+      const yrs = +document.getElementById("yrs").value;
+
+      const stay = sim(sip, step, cagr, yrs, 0);
+      const paused = sim(sip, step, cagr, yrs, 12);
+      const active = pauseMo ? paused : stay;
+      const cost = stay.val - paused.val;
+
+      document.getElementById("sipV").textContent = `₹${sip.toLocaleString("en-IN")}/mo`;
+      document.getElementById("stepV").textContent = `${step}%/yr`;
+      document.getElementById("cagrV").textContent = `${cagr.toFixed(1)}% p.a.`;
+      document.getElementById("yrsV").textContent = `${yrs} Years`;
+
+      document.getElementById("corpOut").textContent = fmtINR(active.val);
+      document.getElementById("invOut").textContent = fmtINR(active.invested);
+      document.getElementById("gainOut").textContent = fmtINR(active.val - active.invested);
+      document.getElementById("diffOut").textContent = pauseMo
+        ? `Pausing 12 months costs ${fmtINR(cost)} in final corpus`
+        : `Staying consistent adds ${fmtINR(cost)} vs. pausing 12 months`;
+
+      const maxV = Math.max(stay.val, 1);
+      const wStay = (stay.val / maxV) * 280;
+      const wInv = (stay.invested / maxV) * 280;
+      const wPause = (paused.val / maxV) * 280;
+
+      document.getElementById("chart").innerHTML = `
+        <text x="10" y="28" font-size="11" font-weight="600" fill="#2e384d" font-family="Poppins, sans-serif">Stay Invested</text>
+        <rect x="115" y="14" width="${wStay.toFixed(1)}" height="22" rx="6" fill="#00b779"/>
+        <text x="122" y="29" font-size="10" font-weight="700" fill="#fff" font-family="Montserrat, sans-serif">${fmtINR(stay.val)}</text>
+
+        <text x="10" y="68" font-size="11" font-weight="600" fill="#2e384d" font-family="Poppins, sans-serif">Pause 12 Mo</text>
+        <rect x="115" y="54" width="${wPause.toFixed(1)}" height="22" rx="6" fill="#f47354"/>
+        <text x="122" y="69" font-size="10" font-weight="700" fill="#fff" font-family="Montserrat, sans-serif">${fmtINR(paused.val)}</text>
+
+        <text x="10" y="108" font-size="11" font-weight="600" fill="#647087" font-family="Poppins, sans-serif">Amt Invested</text>
+        <rect x="115" y="94" width="${wInv.toFixed(1)}" height="22" rx="6" fill="#2e384d" opacity="0.82"/>
+        <text x="122" y="109" font-size="10" font-weight="700" fill="#fff" font-family="Montserrat, sans-serif">${fmtINR(stay.invested)}</text>
+      `;
+    }
+
+    document.querySelectorAll("#behGrp .tbtn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#behGrp .tbtn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); pauseMo = +b.dataset.p; calc();
+    }));
+    ["sip", "step", "cagr", "yrs"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+    calc();
+
+    document.getElementById("leadForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("leadEmail").value.trim();
+      const msg = document.getElementById("gateMsg");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = "msg err"; msg.textContent = "Please enter a valid email address."; return;
+      }
+      msg.className = "msg ok";
+      msg.textContent = `Demo mode: SIP sheet (${document.getElementById("corpOut").textContent}) unlocked for ${email}.`;
+    });
+  </script>
+</body>
+</html>

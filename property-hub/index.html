@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UK Ltd Company vs. Personal Name BTL Calculator | Property Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark: #1e2428;
+      --purple: #680099;
+      --purple-dk: #560080;
+      --purple-lt: #f3ecf7;
+      --coral: #ff5151;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --muted: #5a6068;
+      --border: #e5e7eb;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--dark);
+      font-family: "Roboto", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    .topbar { background: var(--dark); color: #fff; padding: 12px 16px; }
+    .topbar-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; }
+    .brand-name { font-weight: 900; font-size: 17px; letter-spacing: -0.01em; }
+    .pill { background: var(--purple); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+    .hero h1 { font-size: clamp(24px, 3.4vw, 36px); line-height: 1.15; margin: 0 0 6px; font-weight: 900; }
+    .hero p { margin: 0 0 18px; color: var(--muted); font-size: 15px; max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr); gap: 18px; align-items: start; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; min-width: 0; box-shadow: 0 6px 20px rgba(30,36,40,0.04); }
+    .sec { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple); margin: 0 0 14px; }
+    .field { margin-bottom: 15px; }
+    .fhead { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; font-weight: 500; }
+    .fhead span { color: var(--purple); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--purple); height: 28px; cursor: pointer; }
+    .band-grp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .band-btn {
+      min-height: 44px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .band-btn.active { border-color: var(--purple); background: var(--purple-lt); color: var(--purple-dk); }
+    .winner {
+      background: var(--purple);
+      color: #fff;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .winner-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: #e9d5ff; }
+    .winner-val { font-size: 22px; font-weight: 900; }
+    .winner-chip { background: var(--coral); color: #fff; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+    .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .col-box { border: 1px solid var(--border); border-radius: 12px; padding: 13px; background: #fff; }
+    .col-box.best { border: 2px solid var(--purple); background: var(--purple-lt); }
+    .col-t { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .col-v { font-size: 22px; font-weight: 900; margin: 3px 0; color: var(--dark); }
+    .col-s { font-size: 12px; color: var(--muted); }
+    .chart-box { background: #f8f9fb; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .chart-box svg { width: 100%; max-width: 100%; height: auto; display: block; }
+    .note { font-size: 11px; color: var(--muted); margin-top: 8px; }
+    .gate { margin-top: 18px; background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .gate h3 { margin: 0 0 4px; font-size: 16px; font-weight: 900; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 220px; min-width: 0; min-height: 46px; border: 1.5px solid var(--border); border-radius: 9px; padding: 10px 14px; font-size: 14px; font-family: inherit; }
+    .btn { min-height: 46px; border: 0; border-radius: 9px; background: var(--purple); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; padding: 10px 20px; cursor: pointer; }
+    .btn:hover { background: var(--purple-dk); }
+    .msg { font-size: 12px; margin-top: 8px; display: none; }
+    .msg.ok { display: block; color: #047857; font-weight: 600; }
+    .msg.err { display: block; color: #b91c1c; }
+    footer { text-align: center; color: #6b7280; font-size: 12px; margin-top: 24px; }
+    @media (max-width: 767px) {
+      .grid, .compare, .band-grp { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .btn { width: 100%; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./logo.png" alt="Property Hub">
+        <span class="brand-name">Property Hub</span>
+      </div>
+      <span class="pill">UK Tax Maths Tool</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <h1>Limited Company (SPV) vs. Personal Name Calculator</h1>
+      <p>Compare Section 24 mortgage interest tax drag against UK Corporation Tax so you can see which BTL ownership structure keeps more net profit over 10 years.</p>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h2 class="sec">UK Buy-To-Let Assumptions</h2>
+
+        <div class="field">
+          <div class="fhead"><label for="price">Property Price (£)</label><span id="priceV">£260,000</span></div>
+          <input id="price" type="range" min="120000" max="750000" step="10000" value="260000">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="rent">Monthly Rent (£)</label><span id="rentV">£1,450/mo</span></div>
+          <input id="rent" type="range" min="650" max="4000" step="50" value="1450">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="rate">Interest-Only Mortgage Rate</label><span id="rateV">4.9%</span></div>
+          <input id="rate" type="range" min="3.5" max="7.0" step="0.1" value="4.9">
+        </div>
+        <div class="field">
+          <div class="fhead"><label for="ltv">Loan-to-Value (LTV)</label><span id="ltvV">75%</span></div>
+          <input id="ltv" type="range" min="50" max="80" step="5" value="75">
+        </div>
+        <div class="field">
+          <div class="fhead"><label>Personal Income Tax Band</label></div>
+          <div class="band-grp" id="bandGrp">
+            <button type="button" class="band-btn" data-t="0.20">20% Basic</button>
+            <button type="button" class="band-btn active" data-t="0.40">40% Higher</button>
+            <button type="button" class="band-btn" data-t="0.45">45% Add.</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="winner">
+          <div>
+            <div class="winner-lbl">Estimated Structure Advantage</div>
+            <div class="winner-val" id="winTitle">Limited Company (SPV)</div>
+          </div>
+          <span class="winner-chip" id="winChip">+£23,400 over 10 yrs</span>
+        </div>
+
+        <div class="compare">
+          <div class="col-box best" id="ltdBox">
+            <div class="col-t">Limited Company (19% Corp)</div>
+            <div class="col-v" id="ltdNet">£3,890/yr</div>
+            <div class="col-s" id="ltdTax">Tax bill: £910/yr · Full interest relief</div>
+          </div>
+          <div class="col-box" id="perBox">
+            <div class="col-t">Personal Name (Sec 24)</div>
+            <div class="col-v" id="perNet">£1,550/yr</div>
+            <div class="col-s" id="perTax">Tax bill: £3,250/yr · 20% credit only</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <svg id="chart" viewBox="0 0 420 135" aria-label="10-year cumulative after-tax cashflow comparison"></svg>
+          <div class="note">Illustrative only: excludes personal dividend extraction tax, accountancy fees (~£1,200/yr), and future rate changes. Always verify with a qualified UK property accountant.</div>
+        </div>
+      </section>
+    </main>
+
+    <section class="gate">
+      <h3>Email Me the Full SPV vs. Personal Maths Sheet</h3>
+      <p>Save these numbers alongside a quick checklist covering SDLT, remortgage costs, and lender rate spreads.</p>
+      <form class="gate-form" id="leadForm" novalidate>
+        <input type="email" id="leadEmail" placeholder="investor@domain.co.uk" required>
+        <button type="submit" class="btn">Send My Comparison</button>
+      </form>
+      <div class="msg" id="gateMsg"></div>
+    </section>
+
+    <footer>Interactive prototype built for Property Hub</footer>
+  </div>
+
+  <script>
+    const fmt = n => (n < 0 ? "-£" : "£") + Math.round(Math.abs(n)).toLocaleString("en-GB");
+    let taxBand = 0.40;
+
+    function calc() {
+      const price = +document.getElementById("price").value;
+      const rentMo = +document.getElementById("rent").value;
+      const rate = +document.getElementById("rate").value / 100;
+      const ltv = +document.getElementById("ltv").value / 100;
+
+      const grossYr = rentMo * 12;
+      const opEx = grossYr * 0.16;
+      const loan = price * ltv;
+      const interestLtd = loan * rate;
+      const interestPer = loan * Math.max(0.03, rate - 0.005); // Slight typical personal rate discount
+
+      // Limited company: full interest deductible, 19% small profits corp tax (illustrative)
+      const preTaxLtd = grossYr - opEx - interestLtd;
+      const taxLtd = preTaxLtd > 0 ? preTaxLtd * 0.19 : 0;
+      const netLtd = preTaxLtd - taxLtd;
+
+      // Personal name under Section 24: tax on rental profit before finance cost, minus 20% credit
+      const preTaxPer = grossYr - opEx - interestPer;
+      const taxablePer = Math.max(0, grossYr - opEx);
+      const taxPer = Math.max(0, taxablePer * taxBand - interestPer * 0.20);
+      const netPer = preTaxPer - taxPer;
+
+      const diff10 = (netLtd - netPer) * 10;
+
+      document.getElementById("priceV").textContent = fmt(price);
+      document.getElementById("rentV").textContent = `${fmt(rentMo)}/mo`;
+      document.getElementById("rateV").textContent = `${(rate * 100).toFixed(1)}%`;
+      document.getElementById("ltvV").textContent = `${Math.round(ltv * 100)}%`;
+
+      document.getElementById("ltdNet").textContent = `${fmt(netLtd)}/yr`;
+      document.getElementById("ltdTax").textContent = `Tax: ${fmt(taxLtd)}/yr · Full interest relief`;
+      document.getElementById("perNet").textContent = `${fmt(netPer)}/yr`;
+      document.getElementById("perTax").textContent = `Tax: ${fmt(taxPer)}/yr · 20% Sec 24 credit`;
+
+      const ltdWins = diff10 >= 0;
+      document.getElementById("winTitle").textContent = ltdWins ? "Limited Company (SPV)" : "Personal Name";
+      document.getElementById("winChip").textContent = `${fmt(Math.abs(diff10))} ahead over 10 yrs`;
+      document.getElementById("ltdBox").classList.toggle("best", ltdWins);
+      document.getElementById("perBox").classList.toggle("best", !ltdWins);
+
+      // SVG 10-year cumulative bar chart
+      const vals = [netLtd * 1, netPer * 1, netLtd * 5, netPer * 5, netLtd * 10, netPer * 10];
+      const maxV = Math.max(1000, ...vals.map(v => Math.abs(v))) * 1.15;
+      const zeroY = vals.some(v => v < 0) ? 95 : 112;
+      const scale = (vals.some(v => v < 0) ? 68 : 88) / maxV;
+      const pairs = [
+        { lbl: "Year 1", a: netLtd, b: netPer },
+        { lbl: "Year 5", a: netLtd * 5, b: netPer * 5 },
+        { lbl: "Year 10", a: netLtd * 10, b: netPer * 10 },
+      ];
+      let svg = `<line x1="20" y1="${zeroY}" x2="400" y2="${zeroY}" stroke="#cbd5e1" stroke-width="1"/>`;
+      pairs.forEach((p, i) => {
+        const cx = 78 + i * 130;
+        const ha = Math.abs(p.a) * scale;
+        const hb = Math.abs(p.b) * scale;
+        const ya = p.a >= 0 ? zeroY - ha : zeroY;
+        const yb = p.b >= 0 ? zeroY - hb : zeroY;
+        svg += `<rect x="${cx - 30}" y="${ya}" width="26" height="${Math.max(2, ha)}" rx="4" fill="#680099"/>`;
+        svg += `<rect x="${cx + 4}" y="${yb}" width="26" height="${Math.max(2, hb)}" rx="4" fill="#ff5151"/>`;
+        svg += `<text x="${cx}" y="128" text-anchor="middle" fill="#5a6068" font-size="11" font-weight="700" font-family="Roboto, sans-serif">${p.lbl}</text>`;
+      });
+      svg += `<rect x="20" y="6" width="10" height="10" rx="2" fill="#680099"/><text x="34" y="15" font-size="10" fill="#1e2428" font-family="Roboto, sans-serif">Ltd Co (SPV)</text>`;
+      svg += `<rect x="115" y="6" width="10" height="10" rx="2" fill="#ff5151"/><text x="129" y="15" font-size="10" fill="#1e2428" font-family="Roboto, sans-serif">Personal Name</text>`;
+      document.getElementById("chart").innerHTML = svg;
+    }
+
+    document.querySelectorAll("#bandGrp .band-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#bandGrp .band-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); taxBand = +b.dataset.t; calc();
+    }));
+    ["price", "rent", "rate", "ltv"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+    calc();
+
+    document.getElementById("leadForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("leadEmail").value.trim();
+      const msg = document.getElementById("gateMsg");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = "msg err"; msg.textContent = "Please enter a valid email address."; return;
+      }
+      msg.className = "msg ok";
+      msg.textContent = `Demo mode: Tax comparison (${document.getElementById("winTitle").textContent}, ${document.getElementById("winChip").textContent}) sent to ${email}.`;
+    });
+  </script>
+</body>
+</html>
