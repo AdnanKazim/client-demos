@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium 6x Multiple &amp; Lowball Risk Calculator | Pre-Sale Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; font-family: 'Inter', sans-serif; background: #f6f7f9; color: #111827; line-height: 1.5; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+    :root { --dark: #101418; --amber: #d98200; --gold: #f59e0b; --green: #16a34a; --muted: #556070; --border: #e2e6ec; }
+    header { background: var(--dark); color: #fff; border-bottom: 3px solid var(--gold); }
+    .hdr { width: 100%; max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 40px; height: 40px; display: block; }
+    .brand strong { display: block; font-family: 'Poppins', sans-serif; font-size: 16px; }
+    .brand span { font-size: 11.5px; color: #cbd5e1; }
+    .pill { font-size: 12px; font-weight: 700; color: #fde68a; border: 1px solid rgba(245,158,11,0.45); padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 26px 20px 44px; }
+    .eyebrow { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 4px; }
+    h1 { font-size: clamp(1.55rem, 3.1vw, 2.25rem); font-weight: 800; line-height: 1.15; margin: 0 0 8px; }
+    .sub { margin: 0 0 22px; color: var(--muted); max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 22px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgba(16,20,24,0.06); min-width: 0; }
+    .card h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--dark); margin: 0 0 14px; }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .ctrl label { font-size: 14px; font-weight: 600; }
+    .val { font-size: 13px; font-weight: 700; color: #9a5b00; background: #fef3c7; padding: 3px 10px; border-radius: 8px; }
+    input[type="range"] { width: 100%; height: 8px; -webkit-appearance: none; appearance: none; background: #e5e7eb; border-radius: 999px; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); border: 3px solid var(--dark); }
+    input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--gold); border: 3px solid var(--dark); }
+    .risks { display: grid; gap: 9px; margin-top: 8px; }
+    .rbtn { display: flex; align-items: flex-start; gap: 10px; min-height: 46px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; background: #f9fafb; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .rbtn input { width: 17px; height: 17px; accent-color: var(--amber); margin-top: 2px; flex-shrink: 0; }
+    .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .vb { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #f8fafc; min-width: 0; }
+    .vb.prem { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .vk { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .vb.prem .vk { color: #fde68a; }
+    .vv { font-family: 'Poppins', sans-serif; font-size: clamp(1.35rem, 2.8vw, 1.85rem); font-weight: 800; line-height: 1.15; margin: 4px 0 2px; }
+    .vs-s { font-size: 12px; color: var(--muted); }
+    .vb.prem .vs-s { color: rgba(255,255,255,0.82); }
+    .delta { border-radius: 12px; padding: 12px 14px; background: #fef3c7; border-left: 4px solid var(--gold); color: #78350f; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .gate { border-top: 1px solid var(--border); padding-top: 16px; }
+    .gate h3 { margin: 0 0 6px; font-size: 15px; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 190px; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; }
+    .cta { min-height: 46px; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--dark); color: #fde68a; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+    .msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    footer { text-align: center; padding: 16px 20px 30px; font-size: 12px; color: #64748b; }
+    @media (max-width: 820px) {
+      .wrap { padding: 18px 16px 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .vs { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .cta { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <div class="brand">
+        <img src="./logo.png" alt="Pre-Sale Prep logo">
+        <div>
+          <strong>Pre-Sale Prep</strong>
+          <span>Nick McLean &bull; Four Pillars Investors</span>
+        </div>
+      </div>
+      <span class="pill">20-Year Buy-Side M&amp;A Lens</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">Exit at a Premium Multiple</div>
+    <h1>Premium 6x Multiple &amp; Lowball Risk Calculator</h1>
+    <p class="sub">See how the five classic deal-killers compress what private equity buyers offer today versus fixing them before you hire a broker or banker.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Your Company EBITDA</h2>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="ebitda">Annual Adjusted EBITDA</label><span class="val" id="ebVal">$1,500,000</span></div>
+          <input id="ebitda" type="range" min="500000" max="6000000" step="100000" value="1500000">
+        </div>
+        <h2>Toggle Active Buyer Red Flags (Each Cuts Multiple)</h2>
+        <div class="risks">
+          <label class="rbtn"><input type="checkbox" class="rk" data-cut="0.6" checked><span>Heavy owner dependency (sales or ops stall without you)</span></label>
+          <label class="rbtn"><input type="checkbox" class="rk" data-cut="0.5" checked><span>Customer concentration &gt; 25% in top 1&ndash;2 accounts</span></label>
+          <label class="rbtn"><input type="checkbox" class="rk" data-cut="0.4"><span>Messy books / undocumented add-backs (fails QoE)</span></label>
+          <label class="rbtn"><input type="checkbox" class="rk" data-cut="0.4"><span>Mostly one-off project revenue (low recurring base)</span></label>
+          <label class="rbtn"><input type="checkbox" class="rk" data-cut="0.3"><span>Single-buyer negotiation (no competitive process)</span></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="vs">
+          <div class="vb">
+            <div class="vk">Lowball Offer Today</div>
+            <div class="vv" id="lowVal">$7.35M</div>
+            <div class="vs-s" id="lowMult">4.9x EBITDA multiple</div>
+          </div>
+          <div class="vb prem">
+            <div class="vk">Pre-Sale Ready (6.0x)</div>
+            <div class="vv" id="premVal">$9.00M</div>
+            <div class="vs-s">Clean buyer-ready exit</div>
+          </div>
+        </div>
+        <div class="delta" id="gapBox">Money Left on the Table: <strong>$1.65M</strong> lost to 2 fixable deal-killers.</div>
+
+        <div class="gate">
+          <h3>Unlock your Pre-Sale Prep action brief</h3>
+          <p>Enter your email to save this multiple gap estimate before your Exit Readiness Call.</p>
+          <form class="gate-form" id="leadForm" novalidate>
+            <input type="email" id="leadEmail" placeholder="owner@company.com" aria-label="Email address" required>
+            <button type="submit" class="cta">Save Multiple Gap</button>
+          </form>
+          <div class="msg" id="gateMsg"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Interactive prototype built for Nick McLean &bull; Pre-Sale Prep &bull; Illustrative valuation estimates only.</footer>
+
+  <script>
+    (function () {
+      const el = (id) => document.getElementById(id);
+      const fmtM = (n) => '$' + (n / 1000000).toFixed(2) + 'M';
+      function update() {
+        const eb = Number(el('ebitda').value);
+        el('ebVal').textContent = '$' + eb.toLocaleString('en-US');
+        let cut = 0, cnt = 0;
+        document.querySelectorAll('.rk').forEach((c) => { if (c.checked) { cut += Number(c.dataset.cut); cnt++; } });
+        const lowMult = Math.max(3.2, 6.0 - cut);
+        const lowV = eb * lowMult;
+        const premV = eb * 6.0;
+        el('lowVal').textContent = fmtM(lowV);
+        el('lowMult').textContent = lowMult.toFixed(1) + 'x EBITDA multiple';
+        el('premVal').textContent = fmtM(premV);
+        el('gapBox').innerHTML = cnt > 0
+          ? 'Money Left on the Table: <strong>' + fmtM(premV - lowV) + '</strong> lost to ' + cnt + ' fixable ' + (cnt === 1 ? 'deal-killer.' : 'deal-killers.')
+          : '<strong>Sale-Ready Posture:</strong> Zero major red flags checked. Positioned to defend a 6.0x+ premium multiple.';
+      }
+      el('ebitda').addEventListener('input', update);
+      document.querySelectorAll('.rk').forEach((c) => c.addEventListener('change', update));
+      el('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = el('leadEmail').value.trim();
+        const msg = el('gateMsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = 'msg err'; msg.textContent = 'Enter a valid email address.'; return; }
+        msg.className = 'msg ok';
+        msg.textContent = 'Gap brief unlocked for ' + email + ' (demo mode). Ready for Pre-Sale Prep call booking.';
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>
