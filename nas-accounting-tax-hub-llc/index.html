@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Year-End Deduction &amp; Cash Flow Timing Planner | NAS Accounting &amp; Tax Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; font-family: 'Montserrat', sans-serif; background: #f3f7f6; color: #0b1c26; line-height: 1.5; }
+    h1 { font-family: 'Playfair Display', Georgia, serif; }
+    :root {
+      --emerald: #016e4f;
+      --navy: #001333;
+      --sky: #2ea3f2;
+      --mint: #2cbf91;
+      --muted: #52646b;
+      --border: #d5e2df;
+    }
+    header { background: #ffffff; border-bottom: 3px solid var(--emerald); }
+    .hdr { width: 100%; max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .hdr img { height: 46px; width: auto; max-width: 100%; display: block; }
+    .pill { font-size: 11.5px; font-weight: 700; color: var(--emerald); background: #e6f5f0; border: 1px solid #b8e3d5; padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 20px 44px; }
+    .hero { margin-bottom: 22px; }
+    .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sky); margin-bottom: 6px; }
+    h1 { font-size: clamp(1.6rem, 3.1vw, 2.3rem); font-weight: 700; line-height: 1.15; margin: 0 0 8px; color: var(--navy); }
+    .sub { margin: 0; color: var(--muted); max-width: 68ch; font-size: 0.96rem; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 22px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgba(0,19,51,0.06); min-width: 0; }
+    .card h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--emerald); margin: 0 0 14px; font-weight: 800; }
+    .ctrl { margin-bottom: 16px; }
+    .ctrl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .ctrl label { font-size: 13.5px; font-weight: 700; }
+    .val { font-size: 13px; font-weight: 700; color: var(--emerald); background: #e6f5f0; padding: 3px 10px; border-radius: 8px; }
+    input[type="range"] { width: 100%; height: 8px; -webkit-appearance: none; appearance: none; background: #d8ebe5; border-radius: 999px; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--emerald); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(1,110,79,0.35); }
+    input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--emerald); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(1,110,79,0.35); }
+    .chk-box { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px; background: #f8fbfa; margin-bottom: 10px; cursor: pointer; font-size: 13px; font-weight: 600; min-height: 46px; }
+    .chk-box input { width: 17px; height: 17px; accent-color: var(--emerald); margin-top: 2px; flex-shrink: 0; }
+    .summary { background: linear-gradient(135deg, var(--navy) 0%, var(--emerald) 100%); color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .sum-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #a7e8d3; font-weight: 700; }
+    .sum-v { font-size: clamp(1.9rem, 3.8vw, 2.55rem); font-weight: 800; line-height: 1.1; margin: 4px 0 6px; }
+    .sum-s { margin: 0; font-size: 12.5px; color: rgba(255,255,255,0.88); }
+    .rule-cards { display: grid; gap: 10px; margin-bottom: 16px; }
+    .rule { border: 1px solid var(--border); border-left: 4px solid var(--emerald); border-radius: 10px; padding: 10px 12px; background: #f7fbf9; font-size: 12.5px; }
+    .rule.warn { border-left-color: #d97706; background: #fffbeb; color: #713f12; }
+    .rule strong { display: block; margin-bottom: 2px; }
+    .gate { border-top: 1px solid var(--border); padding-top: 16px; }
+    .gate h3 { margin: 0 0 6px; font-size: 14.5px; }
+    .gate p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 190px; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font: inherit; font-size: 13.5px; }
+    .cta { min-height: 46px; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--emerald); color: #fff; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .cta:hover { background: #01543c; }
+    .msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; }
+    .msg.ok { display: block; background: #e6f5f0; color: #065f46; border: 1px solid #a7f3d0; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    footer { text-align: center; padding: 16px 20px 30px; font-size: 12px; color: #64748b; }
+    @media (max-width: 820px) {
+      .wrap { padding: 18px 16px 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .gate-form { flex-direction: column; }
+      .cta { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <img src="./logo.png" alt="NAS Accounting & Tax Hub, LLC logo">
+      <span class="pill">Certified Tax Coach &bull; Dec 31 Checker</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">IRS Year-End Timing Rules</div>
+      <h1>Year-End Deduction &amp; Cash Flow Timing Planner</h1>
+      <p class="sub">Before spending cash in December just to lower taxes, check what is actually deductible this year under inventory, placed-in-service equipment, and $25 client gift rules.</p>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Planned December Spending</h2>
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="equip">Equipment / machinery purchase</label>
+            <span class="val" id="equipVal">$25,000</span>
+          </div>
+          <input id="equip" type="range" min="0" max="150000" step="2500" value="25000">
+        </div>
+        <label class="chk-box"><input type="checkbox" id="inService" checked><span>Equipment is delivered &amp; <strong>placed in service</strong> by Dec 31</span></label>
+
+        <div class="ctrl" style="margin-top:14px;">
+          <div class="ctrl-top">
+            <label for="inv">Bulk inventory restock before Dec 31</label>
+            <span class="val" id="invVal">$18,000</span>
+          </div>
+          <input id="inv" type="range" min="0" max="100000" step="2000" value="18000">
+        </div>
+        <label class="chk-box"><input type="checkbox" id="smallBiz"><span>Under small-business taxpayer exemption (non-incidental materials)</span></label>
+
+        <div class="ctrl" style="margin-top:14px;">
+          <div class="ctrl-top">
+            <label for="giftCount">Number of clients receiving holiday gifts</label>
+            <span class="val" id="giftCntVal">20 clients</span>
+          </div>
+          <input id="giftCount" type="range" min="0" max="100" step="5" value="20">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="giftEach">Average cost per client gift</label>
+            <span class="val" id="giftEachVal">$75 / client</span>
+          </div>
+          <input id="giftEach" type="range" min="15" max="200" step="5" value="75">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="rate">Your marginal tax rate</label>
+            <span class="val" id="rateVal">30%</span>
+          </div>
+          <input id="rate" type="range" min="18" max="45" step="1" value="30">
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="summary">
+          <div class="sum-k">Actually Deductible This Tax Year</div>
+          <div class="sum-v" id="dedOut">$25,500</div>
+          <p class="sum-s" id="taxSub">Estimated cash tax saved: <strong>$7,650</strong> vs <strong>$44,500</strong> cash spent.</p>
+        </div>
+
+        <div class="rule-cards" id="rulesWrap"></div>
+
+        <div class="gate">
+          <h3>Get your Dec 31 action sheet</h3>
+          <p>Enter your email to unlock a demo checklist tailored to your cash flow and tax timing.</p>
+          <form class="gate-form" id="leadForm" novalidate>
+            <input type="email" id="leadEmail" placeholder="owner@smallbiz.com" aria-label="Email address" required>
+            <button type="submit" class="cta">Get Action Sheet</button>
+          </form>
+          <div class="msg" id="gateMsg"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Interactive prototype built for NAS Accounting &amp; Tax Hub, LLC &bull; Not formal tax advice.</footer>
+
+  <script>
+    (function () {
+      const el = (id) => document.getElementById(id);
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+      function update() {
+        const equip = Number(el('equip').value);
+        const inSvc = el('inService').checked;
+        const inv = Number(el('inv').value);
+        const smallBiz = el('smallBiz').checked;
+        const gCnt = Number(el('giftCount').value);
+        const gEach = Number(el('giftEach').value);
+        const rate = Number(el('rate').value) / 100;
+
+        el('equipVal').textContent = fmt(equip);
+        el('invVal').textContent = fmt(inv);
+        el('giftCntVal').textContent = gCnt + ' clients';
+        el('giftEachVal').textContent = fmt(gEach) + ' / client';
+        el('rateVal').textContent = Math.round(rate * 100) + '%';
+
+        const equipDed = inSvc ? equip : 0;
+        const invDed = smallBiz ? inv * 0.6 : 0; // conservative illustration until sold/used
+        const giftSpent = gCnt * gEach;
+        const giftDed = gCnt * Math.min(25, gEach);
+        const cashOut = equip + inv + giftSpent;
+        const totalDed = equipDed + invDed + giftDed;
+        const saved = totalDed * rate;
+
+        el('dedOut').textContent = fmt(totalDed);
+        el('taxSub').innerHTML = 'Est. tax saved: <strong>' + fmt(saved) + '</strong> on <strong>' + fmt(cashOut) + '</strong> cash spent (net cash hit: ' + fmt(Math.max(0, cashOut - saved)) + ').';
+
+        const wrap = el('rulesWrap');
+        wrap.innerHTML = '';
+
+        const addRule = (warn, title, body) => {
+          const d = document.createElement('div');
+          d.className = 'rule' + (warn ? ' warn' : '');
+          d.innerHTML = '<strong>' + title + '</strong>' + body;
+          wrap.appendChild(d);
+        };
+
+        if (equip > 0) {
+          addRule(!inSvc,
+            inSvc ? 'Equipment: Eligible (' + fmt(equipDed) + ')' : 'Equipment: Delayed to Next Year ($0)',
+            inSvc ? 'Placed in service by Dec 31 qualifies for immediate expensing considerations.' : 'Paying or ordering in December is not enough. If it arrives or installs in January, this year\'s deduction is $0.'
+          );
+        }
+        if (inv > 0) {
+          addRule(!smallBiz,
+            smallBiz ? 'Inventory: Partial Timing Check (' + fmt(invDed) + ')' : 'Inventory: Usually Deducted When Sold ($0)',
+            smallBiz ? 'Verify non-incidental materials accounting rules before counting on an immediate write-off.' : 'Stocking shelves before Dec 31 converts cash into an asset, lowering liquidity without cutting this year\'s tax.'
+          );
+        }
+        if (gCnt > 0) {
+          addRule(gEach > 25,
+            '$25 Gift Rule: ' + fmt(giftDed) + ' of ' + fmt(giftSpent) + ' Deductible',
+            gEach > 25 ? 'The IRS caps direct business gifts at $25 per recipient per year. ' + fmt(giftSpent - giftDed) + ' is non-deductible.' : 'All client gifts stay within the $25 per recipient IRS limit.'
+          );
+        }
+        if (cashOut === 0) {
+          addRule(false, 'Add Your December Moves', 'Slide any planned purchase above to verify whether it lowers this year\'s bill or just drains cash flow.');
+        }
+      }
+
+      ['equip', 'inService', 'inv', 'smallBiz', 'giftCount', 'giftEach', 'rate'].forEach((id) => {
+        el(id).addEventListener('input', update);
+        el(id).addEventListener('change', update);
+      });
+      el('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = el('leadEmail').value.trim();
+        const msg = el('gateMsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          msg.className = 'msg err';
+          msg.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        msg.className = 'msg ok';
+        msg.textContent = 'Action sheet unlocked for ' + email + ' (demo mode). Ready to route to your CPA review.';
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

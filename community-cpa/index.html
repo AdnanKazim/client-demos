@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-Part Growth Tax &amp; Audit Risk Scorecard | Community CPA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; font-family: 'Open Sans', sans-serif; background: #f3f7f8; color: #16292e; line-height: 1.5; }
+    h1 { font-family: 'Playfair Display', Georgia, serif; }
+    h2, h3 { font-family: 'DM Sans', sans-serif; }
+    :root {
+      --teal-dark: #0a5866;
+      --teal: #3bbfad;
+      --berry: #cc3366;
+      --amber: #f18a00;
+      --muted: #50666c;
+      --border: #d5e2e5;
+    }
+    header { background: var(--teal-dark); color: #fff; border-bottom: 4px solid var(--amber); }
+    .hdr { width: 100%; max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .hdr img { height: 32px; width: auto; max-width: 100%; display: block; }
+    .pill { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; color: #fff; background: rgba(59,191,173,0.22); border: 1px solid rgba(59,191,173,0.55); padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 20px 44px; }
+    .hero { margin-bottom: 22px; }
+    .eyebrow { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--berry); margin-bottom: 6px; }
+    h1 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.15; margin: 0 0 8px; color: #09353e; }
+    .sub { margin: 0; color: var(--muted); max-width: 68ch; font-size: 0.98rem; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 22px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgba(10,88,102,0.07); min-width: 0; }
+    .q-block { padding: 14px 0; border-bottom: 1px solid #e7eff1; }
+    .q-block:last-child { border-bottom: 0; padding-bottom: 0; }
+    .q-tag { display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-dark); background: #e5f5f3; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
+    .q-title { font-family: 'DM Sans', sans-serif; font-size: 14.5px; font-weight: 700; margin: 0 0 10px; color: #0d2b31; }
+    .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .choice { min-height: 44px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: #f8fbfc; font: inherit; font-size: 12.5px; font-weight: 600; color: #264147; cursor: pointer; }
+    .choice.active { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }
+    .score-panel { background: linear-gradient(135deg, var(--teal-dark) 0%, #063d47 100%); color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .sp-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .sp-k { font-family: 'DM Sans', sans-serif; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #a7ebe2; }
+    .sp-score { font-family: 'DM Sans', sans-serif; font-size: clamp(2.1rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.1; margin: 4px 0 6px; }
+    .sp-tier { display: inline-block; font-size: 12px; font-weight: 700; background: var(--amber); color: #fff; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .sp-desc { margin: 0; font-size: 13px; color: rgba(255,255,255,0.88); }
+    .meters { display: grid; gap: 10px; margin-bottom: 16px; }
+    .m-row-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; gap: 8px; }
+    .m-trk { width: 100%; height: 9px; background: #e6eff1; border-radius: 999px; overflow: hidden; }
+    .m-fl { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .gate { border-top: 1px solid var(--border); padding-top: 16px; }
+    .gate h3 { margin: 0 0 6px; font-size: 15px; color: #09353e; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-direction: column; gap: 10px; }
+    .gate-form input { width: 100%; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; }
+    .cta { width: 100%; min-height: 46px; padding: 10px 16px; border: 0; border-radius: 10px; background: var(--berry); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+    .cta:hover { background: #ad2653; }
+    .msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+    .msg.ok { display: block; background: #e6f5f2; color: #065f46; border: 1px solid #99e2d6; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    footer { text-align: center; padding: 16px 20px 30px; font-size: 12px; color: #64748b; }
+    @media (max-width: 820px) {
+      .wrap { padding: 18px 16px 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .choices { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <img src="./logo.png" alt="Community CPA logo">
+      <span class="pill">Scaling Business Tax &amp; Audit Readiness</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Your Business Has Grown. Your Tax Strategy Should, Too.</div>
+      <h1>4-Part Growth Tax &amp; Audit Risk Scorecard</h1>
+      <p class="sub">See whether your company has outgrown basic compliance accounting, using the four pillars highlighted in Community CPA's high-earner tax strategy and audit webinars.</p>
+    </div>
+
+    <div class="grid">
+      <section class="card" id="qWrap"></section>
+
+      <section class="card">
+        <div class="score-panel">
+          <div class="sp-top">
+            <span class="sp-k">Growth Readiness Score</span>
+            <span class="sp-tier" id="tierBadge">Needs Restructuring</span>
+          </div>
+          <div class="sp-score" id="scoreVal">55 / 100</div>
+          <p class="sp-desc" id="tierDesc">Basic accounting is keeping you filed, but growth has created avoidable tax drag and compliance blind spots.</p>
+        </div>
+
+        <div class="meters">
+          <div>
+            <div class="m-row-top"><span>Tax Drag Reduction Readiness</span><span id="m1t">50%</span></div>
+            <div class="m-trk"><div class="m-fl" id="m1b" style="width:50%;background:#0a5866;"></div></div>
+          </div>
+          <div>
+            <div class="m-row-top"><span>Audit Defense Posture</span><span id="m2t">60%</span></div>
+            <div class="m-trk"><div class="m-fl" id="m2b" style="width:60%;background:#3bbfad;"></div></div>
+          </div>
+          <div>
+            <div class="m-row-top"><span>State &amp; Entity Compliance</span><span id="m3t">55%</span></div>
+            <div class="m-trk"><div class="m-fl" id="m3b" style="width:55%;background:#f18a00;"></div></div>
+          </div>
+        </div>
+
+        <div class="gate">
+          <h3>Unlock your Free Discovery Call prep brief</h3>
+          <p>Enter your email to save these 4 scores before speaking with Ying Sa's advisory team.</p>
+          <form class="gate-form" id="leadForm" novalidate>
+            <input type="email" id="leadEmail" placeholder="founder@growingbiz.com" aria-label="Email address" required>
+            <button type="submit" class="cta">Get My Prep Brief</button>
+          </form>
+          <div class="msg" id="gateMsg"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Interactive prototype built for Community CPA &amp; Associates Inc. &bull; Educational diagnostic only.</footer>
+
+  <script>
+    (function () {
+      const qs = [
+        { k: 'drag', tag: 'Pillar 1 • Income Shifting', t: 'Are profits optimized across entities, owners & family?', o: [['Single default', 5], ['Reviewed once', 12], ['Multi-year plan', 20]] },
+        { k: 'struct', tag: 'Pillar 2 • Real Estate & Assets', t: 'Do real estate or investment assets offset active tax?', o: [['Not structured', 5], ['Ad-hoc deals', 12], ['Coordinated', 20]] },
+        { k: 'state', tag: 'Pillar 3 • State Good Standing', t: 'Are LLC annual/biennial reports tracked across states?', o: [['Unsure', 5], ['Manual reminders', 12], ['Automated CPA', 20]] },
+        { k: 'audit', tag: 'Pillar 4 • Audit Mitigation', t: 'Could your financials pass an IRS or DOL review today?', o: [['Risky / messy', 5], ['Mostly clean', 12], ['Audit-ready', 20]] },
+        { k: 'gifts', tag: 'Deduction Capture', t: 'Are employee bonuses, client gifts & party rules documented?', o: [['Guessed at tax time', 5], ['Partial receipts', 12], ['Written policy', 20]] }
+      ];
+      const ans = { drag: 12, struct: 5, state: 12, audit: 12, gifts: 12 };
+      const qWrap = document.getElementById('qWrap');
+
+      qs.forEach((q) => {
+        const block = document.createElement('div');
+        block.className = 'q-block';
+        block.innerHTML = '<span class="q-tag">' + q.tag + '</span><p class="q-title">' + q.t + '</p>';
+        const ch = document.createElement('div');
+        ch.className = 'choices';
+        q.o.forEach(([label, val]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice' + (ans[q.k] === val ? ' active' : '');
+          btn.textContent = label;
+          btn.addEventListener('click', () => {
+            ans[q.k] = val;
+            ch.querySelectorAll('.choice').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            render();
+          });
+          ch.appendChild(btn);
+        });
+        block.appendChild(ch);
+        qWrap.appendChild(block);
+      });
+
+      function render() {
+        const total = Object.values(ans).reduce((a, b) => a + b, 0);
+        document.getElementById('scoreVal').textContent = total + ' / 100';
+        const tb = document.getElementById('tierBadge');
+        const td = document.getElementById('tierDesc');
+        if (total >= 80) {
+          tb.textContent = 'Scaling Ready';
+          tb.style.background = '#3bbfad';
+          td.textContent = 'Strong governance and planning foundation. Focus on cross-border, estate, and advanced wealth preservation.';
+        } else if (total >= 55) {
+          tb.textContent = 'Outgrowing Basic CPA';
+          tb.style.background = '#f18a00';
+          td.textContent = 'Compliance is mostly covered, yet growth has opened real tax-drag and audit gaps worth closing before year-end.';
+        } else {
+          tb.textContent = 'High Tax & Audit Gap';
+          tb.style.background = '#cc3366';
+          td.textContent = 'High upside from upgrading to proactive tax restructuring, state filing tracking, and audit-ready financials.';
+        }
+
+        const m1 = Math.round(((ans.drag + ans.struct) / 40) * 100);
+        const m2 = Math.round(((ans.audit + ans.gifts) / 40) * 100);
+        const m3 = Math.round((ans.state / 20) * 100);
+        document.getElementById('m1t').textContent = m1 + '%';
+        document.getElementById('m1b').style.width = m1 + '%';
+        document.getElementById('m2t').textContent = m2 + '%';
+        document.getElementById('m2b').style.width = m2 + '%';
+        document.getElementById('m3t').textContent = m3 + '%';
+        document.getElementById('m3b').style.width = m3 + '%';
+      }
+
+      document.getElementById('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('leadEmail').value.trim();
+        const msg = document.getElementById('gateMsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          msg.className = 'msg err';
+          msg.textContent = 'Enter a valid email address to continue.';
+          return;
+        }
+        msg.className = 'msg ok';
+        msg.textContent = 'Brief ready for ' + email + ' (demo mode). Ready to attach to Community CPA discovery call intake.';
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

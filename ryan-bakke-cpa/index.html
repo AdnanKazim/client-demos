@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S-Corp Salary &amp; Tax Strategy Planner | Tax Strategy 365</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; font-family: 'Inter', sans-serif; background: #f6f8fb; color: #0f172a; line-height: 1.5; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    :root {
+      --navy: #0f172a;
+      --bronze: #c89878;
+      --bronze-dark: #9d6a49;
+      --slate: #475569;
+      --border: #e2e8f0;
+    }
+    header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--bronze); }
+    .hdr { width: 100%; max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--bronze); flex-shrink: 0; }
+    .brand-txt strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; line-height: 1.15; }
+    .brand-txt span { font-size: 12px; color: #cbd5e1; }
+    .pill { font-size: 12px; font-weight: 600; color: #fde8d7; background: rgba(200,152,120,0.2); border: 1px solid rgba(200,152,120,0.5); padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 20px 44px; }
+    .hero { margin-bottom: 22px; }
+    .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bronze-dark); margin-bottom: 6px; }
+    h1 { font-size: clamp(1.5rem, 3.2vw, 2.25rem); font-weight: 800; line-height: 1.14; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .sub { margin: 0; color: var(--slate); max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 22px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgba(15,23,42,0.06); min-width: 0; }
+    .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--slate); margin: 0 0 14px; }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .ctrl label { font-size: 14px; font-weight: 600; }
+    .val { font-size: 13px; font-weight: 700; background: #fdf3eb; color: #7c4d2e; padding: 3px 10px; border-radius: 8px; }
+    input[type="range"] { width: 100%; height: 8px; -webkit-appearance: none; appearance: none; background: #e2e8f0; border-radius: 999px; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); border: 3px solid var(--bronze); }
+    input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--navy); border: 3px solid var(--bronze); }
+    .levers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+    .lever { display: flex; align-items: flex-start; gap: 10px; min-height: 58px; padding: 12px; border: 1.5px solid var(--border); border-radius: 12px; background: #f8fafc; cursor: pointer; text-align: left; font: inherit; color: var(--navy); }
+    .lever.on { border-color: var(--bronze-dark); background: #fdf6f0; }
+    .lever-chk { width: 18px; height: 18px; border-radius: 5px; border: 2px solid #94a3b8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; font-size: 12px; font-weight: 800; color: #fff; }
+    .lever.on .lever-chk { background: var(--bronze-dark); border-color: var(--bronze-dark); }
+    .lever strong { display: block; font-size: 13px; }
+    .lever small { display: block; font-size: 11.5px; color: var(--slate); line-height: 1.3; margin-top: 2px; }
+    .summary { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .sum-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #f1d3bd; font-weight: 700; }
+    .sum-big { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; color: #ffffff; line-height: 1.1; margin: 4px 0 6px; }
+    .sum-sub { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .bar-zone { display: grid; gap: 10px; margin-bottom: 16px; }
+    .b-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; gap: 8px; }
+    .b-trk { width: 100%; height: 9px; background: #e8eef5; border-radius: 999px; overflow: hidden; }
+    .b-fl { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .risk-badge { padding: 12px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 16px; border-left: 4px solid #16a34a; background: #f0fdf4; color: #14532d; }
+    .risk-badge.warn { border-left-color: #d97706; background: #fffbeb; color: #78350f; }
+    .gate { border-top: 1px solid var(--border); padding-top: 16px; }
+    .gate h3 { margin: 0 0 6px; font-size: 15px; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--slate); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 190px; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; }
+    .cta { min-height: 46px; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--bronze-dark); color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .cta:hover { background: #835538; }
+    .msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+    .msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    footer { text-align: center; padding: 16px 20px 30px; font-size: 12px; color: #64748b; }
+    @media (max-width: 820px) {
+      .wrap { padding: 18px 16px 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .levers { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .cta { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <div class="brand">
+        <img class="avatar" src="./logo.png" alt="Ryan Bakke, CPA">
+        <div class="brand-txt">
+          <strong>Tax Strategy 365</strong>
+          <span>Ryan Bakke, CPA &bull; S-Corp &amp; Real Estate Tax Planning</span>
+        </div>
+      </div>
+      <span class="pill">Target: $10K to $50K+/yr Savings</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Pre-Application Tax Strategy Planner</div>
+      <h1>S-Corp Salary &amp; $10k to $50k Tax Strategy Planner</h1>
+      <p class="sub">Dial in your business profit, test your reasonable W-2 salary against IRS audit risk, and toggle the exact levers covered on Ryan's channel to preview your annual tax savings.</p>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Profit &amp; Reasonable Compensation</h2>
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="profit">Annual business net profit</label>
+            <span class="val" id="profitVal">$280,000</span>
+          </div>
+          <input id="profit" type="range" min="80000" max="1000000" step="10000" value="280000">
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="salary">Your S-Corp W-2 salary</label>
+            <span class="val" id="salaryVal">$95,000 (34%)</span>
+          </div>
+          <input id="salary" type="range" min="30000" max="300000" step="5000" value="95000">
+        </div>
+
+        <h2 style="margin-top:20px;">2. Toggle Tax Strategy Levers</h2>
+        <div class="levers">
+          <button type="button" class="lever on" data-key="augusta">
+            <span class="lever-chk">&#10003;</span>
+            <span><strong>Augusta Rule (280A)</strong><small>Rent home to business up to 14 days</small></span>
+          </button>
+          <button type="button" class="lever on" data-key="kids">
+            <span class="lever-chk">&#10003;</span>
+            <span><strong>Hiring Your Child</strong><small>Pay up to std deduction for real work</small></span>
+          </button>
+          <button type="button" class="lever" data-key="costseg">
+            <span class="lever-chk"></span>
+            <span><strong>STR / Cost Segregation</strong><small>Model year-1 depreciation offset</small></span>
+          </button>
+          <button type="button" class="lever on" data-key="solo">
+            <span class="lever-chk">&#10003;</span>
+            <span><strong>Solo 401(k) / SEP</strong><small>Shelter pre-tax owner earnings</small></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="summary">
+          <div class="sum-lbl">Projected Combined Annual Tax Savings</div>
+          <div class="sum-big" id="totalOut">$32,140</div>
+          <p class="sum-sub" id="subOut">Effective tax savings equal <strong>11.5%</strong> of business profit.</p>
+        </div>
+
+        <div class="risk-badge" id="auditBox">
+          <strong>IRS Audit Posture: Balanced.</strong> Your W-2 salary sits at 34% of profit, keeping payroll tax lean while maintaining defensible compensation.
+        </div>
+
+        <div class="bar-zone">
+          <div>
+            <div class="b-top"><span>S-Corp SE Tax Spread</span><span id="b1">$18,780</span></div>
+            <div class="b-trk"><div class="b-fl" id="bf1" style="width:55%;background:#0f172a;"></div></div>
+          </div>
+          <div>
+            <div class="b-top"><span>Augusta Rule + Child Payroll</span><span id="b2">$8,360</span></div>
+            <div class="b-trk"><div class="b-fl" id="bf2" style="width:28%;background:#c89878;"></div></div>
+          </div>
+          <div>
+            <div class="b-top"><span>STR Cost Seg &amp; Retirement Offset</span><span id="b3">$5,000</span></div>
+            <div class="b-trk"><div class="b-fl" id="bf3" style="width:20%;background:#475569;"></div></div>
+          </div>
+        </div>
+
+        <div class="gate">
+          <h3>Save this strategy mix before applying</h3>
+          <p>Enter your email to lock in a demo copy of your S-corp salary target and audit-defense checklist.</p>
+          <form class="gate-form" id="leadForm" novalidate>
+            <input type="email" id="leadEmail" placeholder="you@business.com" aria-label="Email address" required>
+            <button type="submit" class="cta">Save Strategy Plan</button>
+          </form>
+          <div class="msg" id="gateMsg"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Interactive prototype built for Ryan Bakke, CPA &bull; Tax Strategy 365 &bull; Estimates are illustrative only.</footer>
+
+  <script>
+    (function () {
+      const levers = { augusta: true, kids: true, costseg: false, solo: true };
+      const el = (id) => document.getElementById(id);
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+      function update() {
+        const profit = Number(el('profit').value);
+        let salary = Number(el('salary').value);
+        if (salary > profit) {
+          salary = profit;
+          el('salary').value = profit;
+        }
+        const ratio = profit ? salary / profit : 0;
+        el('profitVal').textContent = fmt(profit);
+        el('salaryVal').textContent = fmt(salary) + ' (' + Math.round(ratio * 100) + '%)';
+
+        const rate = profit > 400000 ? 0.37 : profit > 200000 ? 0.32 : 0.28;
+        // Rough SE tax spread on distributions vs sole prop (cap Social Security component realistically)
+        const dist = Math.max(0, profit - salary);
+        const seSpread = Math.min(dist, 176100) * 0.124 * 0.72 + dist * 0.029;
+        const augusta = levers.augusta ? 16000 * rate : 0;
+        const kids = levers.kids ? 15000 * rate : 0;
+        const costseg = levers.costseg ? Math.min(profit * 0.25, 75000) * rate : 0;
+        const solo = levers.solo ? Math.min(salary * 0.25 + 8000, 35000) * rate * 0.65 : 0;
+
+        const g1 = seSpread;
+        const g2 = augusta + kids;
+        const g3 = costseg + solo;
+        const total = g1 + g2 + g3;
+
+        el('totalOut').textContent = fmt(total);
+        el('subOut').innerHTML = 'Combined tax savings equal <strong>' + ((total / profit) * 100).toFixed(1) + '%</strong> of annual business profit.';
+        el('b1').textContent = fmt(g1);
+        el('b2').textContent = fmt(g2);
+        el('b3').textContent = fmt(g3);
+
+        const maxV = Math.max(total, 1);
+        el('bf1').style.width = Math.min(100, g1 ? Math.max(6, (g1 / maxV) * 100) : 0) + '%';
+        el('bf2').style.width = Math.min(100, g2 ? Math.max(6, (g2 / maxV) * 100) : 0) + '%';
+        el('bf3').style.width = Math.min(100, g3 ? Math.max(6, (g3 / maxV) * 100) : 0) + '%';
+
+        const ab = el('auditBox');
+        if (ratio < 0.25 && profit >= 120000) {
+          ab.className = 'risk-badge warn';
+          ab.innerHTML = '<strong>IRS Audit Flag: Low Salary.</strong> At ' + Math.round(ratio * 100) + '% of profit, reasonable compensation may draw scrutiny. Document market wage data before running distributions.';
+        } else if (ratio > 0.6) {
+          ab.className = 'risk-badge warn';
+          ab.innerHTML = '<strong>Overpaying Payroll Tax:</strong> Paying ' + Math.round(ratio * 100) + '% as W-2 wages leaves extra FICA tax on the table. Test a lower defensible wage range.';
+        } else {
+          ab.className = 'risk-badge';
+          ab.innerHTML = '<strong>IRS Audit Posture: Balanced.</strong> Your W-2 salary sits at ' + Math.round(ratio * 100) + '% of profit, keeping payroll tax lean while maintaining defensible compensation.';
+        }
+      }
+
+      document.querySelectorAll('.lever').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.key;
+          levers[k] = !levers[k];
+          btn.classList.toggle('on', levers[k]);
+          btn.querySelector('.lever-chk').innerHTML = levers[k] ? '&#10003;' : '';
+          update();
+        });
+      });
+      ['profit', 'salary'].forEach((id) => el(id).addEventListener('input', update));
+      el('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = el('leadEmail').value.trim();
+        const msg = el('gateMsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          msg.className = 'msg err';
+          msg.textContent = 'Enter a valid email to save your demo strategy plan.';
+          return;
+        }
+        msg.className = 'msg ok';
+        msg.textContent = 'Saved for ' + email + ' (demo mode). Ready to hand off to your /yt-app intake form on the live site.';
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>
