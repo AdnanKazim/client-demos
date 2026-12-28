@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Low-Tax Retirement Paycheck &amp; Bracket Mixer | Ellis Retirement Advisors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; font-family: 'Mulish', sans-serif; background: #f2f7fa; color: #133f57; line-height: 1.5; }
+    h1, h2, h3 { font-family: 'Ubuntu', sans-serif; }
+    :root { --navy: #133f57; --blue: #007cba; --sky: #48a8d8; --muted: #4f6b7d; --border: #d2e0ea; }
+    header { background: #0f2433; color: #fff; border-bottom: 3px solid var(--sky); }
+    .hdr { width: 100%; max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .hdr img { height: 38px; width: auto; max-width: 100%; display: block; }
+    .pill { font-size: 12px; font-weight: 700; color: #d8f1fc; border: 1px solid rgba(72,168,216,0.55); padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 26px 20px 44px; }
+    .eyebrow { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 4px; }
+    h1 { font-size: clamp(1.55rem, 3.1vw, 2.25rem); font-weight: 700; line-height: 1.15; margin: 0 0 8px; }
+    .sub { margin: 0 0 22px; color: var(--muted); max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 22px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgba(19,63,87,0.06); min-width: 0; }
+    .card h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--blue); margin: 0 0 16px; }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .ctrl label { font-size: 14px; font-weight: 700; }
+    .val { font-size: 13px; font-weight: 800; color: var(--blue); background: #eaf5fc; padding: 3px 10px; border-radius: 8px; }
+    input[type="range"] { width: 100%; height: 8px; -webkit-appearance: none; appearance: none; background: #dae8f2; border-radius: 999px; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,124,186,0.35); }
+    input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,124,186,0.35); }
+    .hero-out { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #bfe8fb; font-weight: 700; }
+    .big { font-family: 'Ubuntu', sans-serif; font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 700; line-height: 1.1; margin: 4px 0 6px; }
+    .hero-out p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.9); }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kpi { background: #f4f9fc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .kpi .k { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+    .kpi .v { font-size: 1.25rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .stack { width: 100%; height: 22px; border-radius: 999px; overflow: hidden; display: flex; background: #e6eff5; margin: 6px 0 14px; }
+    .gate { border-top: 1px solid var(--border); padding-top: 16px; }
+    .gate h3 { margin: 0 0 6px; font-size: 15px; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 190px; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; }
+    .cta { min-height: 46px; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font-family: 'Ubuntu', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+    .msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    footer { text-align: center; padding: 16px 20px 30px; font-size: 12px; color: #64748b; }
+    @media (max-width: 820px) {
+      .wrap { padding: 18px 16px 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .pair { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .cta { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <img src="./logo.svg" alt="Ellis Retirement Advisors logo">
+      <span class="pill">Retirement On Your Terms</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">Inspired by the $145K Paycheck at &lt;1% Tax Video</div>
+    <h1>Low-Tax Retirement Paycheck &amp; Bracket Mixer</h1>
+    <p class="sub">Blend Social Security, pre-tax IRA pulls, and long-term capital gains from a brokerage bucket (married filing jointly, illustrative 2026 standard deduction) to preview your effective federal tax rate.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Mix Your Annual Retirement Paycheck</h2>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="ira">Traditional IRA / 401(k) Withdrawal</label><span class="val" id="iraVal">$35,000</span></div>
+          <input id="ira" type="range" min="0" max="150000" step="1000" value="35000">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="brok">Brokerage Capital Gains / Dividends</label><span class="val" id="brokVal">$62,000</span></div>
+          <input id="brok" type="range" min="0" max="150000" step="1000" value="62000">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="ss">Annual Social Security Benefits (MFJ)</label><span class="val" id="ssVal">$48,000</span></div>
+          <input id="ss" type="range" min="0" max="90000" step="2000" value="48000">
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="hero-out">
+          <div class="lbl">Estimated Effective Federal Tax Rate</div>
+          <div class="big" id="effOut">0.9%</div>
+          <p id="taxLine">Est. federal income tax of <strong>$1,250</strong> on a <strong>$145,000</strong> retirement paycheck.</p>
+        </div>
+
+        <div class="pair">
+          <div class="kpi"><div class="k">Total Gross Paycheck</div><div class="v" id="grossOut">$145,000</div></div>
+          <div class="kpi"><div class="k">Take-Home After Fed Tax</div><div class="v" id="netOut" style="color:#0d6e4e;">$143,750</div></div>
+        </div>
+
+        <div style="font-size:12px;font-weight:700;color:#4f6b7d;">Income Source Blend</div>
+        <div class="stack">
+          <div id="sIra" style="background:#133f57;width:24%;transition:width .25s;"></div>
+          <div id="sBrok" style="background:#48a8d8;width:43%;transition:width .25s;"></div>
+          <div id="sSs" style="background:#7bc6b7;width:33%;transition:width .25s;"></div>
+        </div>
+
+        <div class="gate">
+          <h3>Save your low-tax paycheck mix</h3>
+          <p>Enter your email to unlock a demo copy before booking an intro call with Grant Ellis.</p>
+          <form class="gate-form" id="leadForm" novalidate>
+            <input type="email" id="leadEmail" placeholder="you@email.com" aria-label="Email address" required>
+            <button type="submit" class="cta">Save Mix</button>
+          </form>
+          <div class="msg" id="gateMsg"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Interactive prototype built for Grant Ellis &bull; Ellis Retirement Advisors &bull; Simplified illustrative federal math only.</footer>
+
+  <script>
+    (function () {
+      const el = (id) => document.getElementById(id);
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+      function update() {
+        const ira = Number(el('ira').value);
+        const brok = Number(el('brok').value);
+        const ss = Number(el('ss').value);
+        const gross = ira + brok + ss;
+
+        el('iraVal').textContent = fmt(ira);
+        el('brokVal').textContent = fmt(brok);
+        el('ssVal').textContent = fmt(ss);
+
+        // Simplified MFJ federal estimate (std deduction ~$32,200 + 65+ add-on illustrative, 0% LTCG zone ~$96,700)
+        const provisional = ira + brok + ss * 0.5;
+        let taxableSS = 0;
+        if (provisional > 44000) taxableSS = Math.min(ss * 0.85, (provisional - 44000) * 0.85 + 6000);
+        else if (provisional > 32000) taxableSS = Math.min(ss * 0.5, (provisional - 32000) * 0.5);
+
+        const stdDed = 35500;
+        const ordTaxable = Math.max(0, ira + taxableSS - stdDed);
+        const ordTax = Math.min(ordTaxable, 24000) * 0.10 + Math.max(0, Math.min(ordTaxable - 24000, 72000)) * 0.12 + Math.max(0, ordTaxable - 96000) * 0.22;
+        const gainHeadroom = Math.max(0, 96700 - ordTaxable);
+        const ltcgTaxable = Math.max(0, brok - Math.max(0, stdDed - (ira + taxableSS)) - gainHeadroom);
+        const fedTax = Math.max(0, ordTax + ltcgTaxable * 0.15);
+        const eff = gross > 0 ? (fedTax / gross) * 100 : 0;
+
+        el('effOut').textContent = eff.toFixed(1) + '%';
+        el('taxLine').innerHTML = 'Est. federal tax of <strong>' + fmt(fedTax) + '</strong> on a <strong>' + fmt(gross) + '</strong> paycheck (illustrative MFJ).';
+        el('grossOut').textContent = fmt(gross);
+        el('netOut').textContent = fmt(Math.max(0, gross - fedTax));
+
+        const tot = Math.max(gross, 1);
+        el('sIra').style.width = (ira / tot * 100) + '%';
+        el('sBrok').style.width = (brok / tot * 100) + '%';
+        el('sSs').style.width = (ss / tot * 100) + '%';
+      }
+
+      ['ira', 'brok', 'ss'].forEach((id) => el(id).addEventListener('input', update));
+      el('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = el('leadEmail').value.trim();
+        const msg = el('gateMsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          msg.className = 'msg err';
+          msg.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        msg.className = 'msg ok';
+        msg.textContent = 'Paycheck mix saved for ' + email + ' (demo mode). Ready for Ellis Retirement Advisors.';
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

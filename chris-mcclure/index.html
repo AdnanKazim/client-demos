@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5-Box $2M–$10M Retirement Readiness Scorecard | McClure Wealth Advisors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; font-family: 'Inter', sans-serif; background: #f5f7fb; color: #162436; line-height: 1.5; }
+    h1 { font-family: 'Baskervville', Georgia, serif; }
+    :root { --blue: #1868a8; --navy: #0f253c; --rose: #b8325a; --muted: #526273; --border: #d8e1eb; }
+    header { background: #fff; border-bottom: 3px solid var(--blue); }
+    .hdr { width: 100%; max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { height: 38px; width: auto; display: block; }
+    .brand strong { display: block; font-size: 16px; color: var(--navy); }
+    .brand span { font-size: 11.5px; color: var(--muted); }
+    .pill { font-size: 12px; font-weight: 700; color: var(--blue); background: #edf4fb; border: 1px solid #c3d9ee; padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 26px 20px 44px; }
+    .eyebrow { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 4px; }
+    h1 { font-size: clamp(1.7rem, 3.3vw, 2.45rem); line-height: 1.12; margin: 0 0 8px; color: var(--navy); }
+    .sub { margin: 0 0 22px; color: var(--muted); max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 22px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgba(15,37,60,0.06); min-width: 0; }
+    .card h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--blue); margin: 0 0 14px; }
+    .box-list { display: grid; gap: 10px; margin-bottom: 20px; }
+    .box-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; background: #f8fafd; cursor: pointer; font-size: 13.5px; min-height: 54px; }
+    .box-item.checked { border-color: var(--blue); background: #eef5fc; }
+    .box-item input { width: 18px; height: 18px; accent-color: var(--blue); margin-top: 2px; flex-shrink: 0; }
+    .box-item strong { display: block; color: var(--navy); }
+    .box-item small { color: var(--muted); font-size: 12px; }
+    .ctrl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .ctrl-top label { font-size: 14px; font-weight: 700; }
+    .val { font-size: 13px; font-weight: 700; color: var(--blue); background: #edf4fb; padding: 3px 10px; border-radius: 8px; }
+    input[type="range"] { width: 100%; height: 8px; -webkit-appearance: none; appearance: none; background: #dce6f0; border-radius: 999px; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(24,104,168,0.35); }
+    input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(24,104,168,0.35); }
+    .hero-out { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #c7e0f7; font-weight: 700; }
+    .big { font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 800; line-height: 1.1; margin: 4px 0 6px; }
+    .hero-out p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.88); }
+    .buckets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .bk { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #f8fafd; min-width: 0; }
+    .bk.core { border-top: 4px solid var(--blue); }
+    .bk.grow { border-top: 4px solid var(--navy); }
+    .bk .k { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+    .bk .v { font-size: 1.35rem; font-weight: 800; color: var(--navy); margin: 4px 0 2px; }
+    .bk small { font-size: 11.5px; color: var(--muted); }
+    .gate { border-top: 1px solid var(--border); padding-top: 16px; }
+    .gate h3 { margin: 0 0 6px; font-size: 15px; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 190px; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; }
+    .cta { min-height: 46px; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--navy); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+    .msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    footer { text-align: center; padding: 16px 20px 30px; font-size: 12px; color: #64748b; }
+    @media (max-width: 820px) {
+      .wrap { padding: 18px 16px 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .buckets { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .cta { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <div class="brand">
+        <img src="./logo.png" alt="McClure Wealth Advisors mark">
+        <div>
+          <strong>McClure Wealth Advisors</strong>
+          <span>30 Years Simplifying Complex Wealth</span>
+        </div>
+      </div>
+      <span class="pill">2027 Exit &amp; $5M+ Check</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">Inspired by the 5-Box &amp; 2-Bucket Framework</div>
+    <h1>5-Box High-Net-Worth Retirement Readiness Scorecard</h1>
+    <p class="sub">When wealth grows, so does complexity. Check the 5 boxes Chris McClure walks families through before stepping back, and preview your 2-bucket liquidity split.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Check Your 5 Readiness Boxes</h2>
+        <div class="box-list">
+          <label class="box-item checked"><input type="checkbox" class="bx" checked><span><strong>1. Cash-Flow Clarity</strong><small>Know exact annual spending across lifestyle &amp; taxes</small></span></label>
+          <label class="box-item checked"><input type="checkbox" class="bx" checked><span><strong>2. Two-Bucket Liquidity Plan</strong><small>5&ndash;7 years of spending shielded from equity swings</small></span></label>
+          <label class="box-item checked"><input type="checkbox" class="bx" checked><span><strong>3. Proactive Multi-Year Tax Plan</strong><small>Roth, capital-gains harvesting &amp; exit timing mapped</small></span></label>
+          <label class="box-item"><input type="checkbox" class="bx"><span><strong>4. Updated Smart Estate Plan</strong><small>Trust, titling &amp; legacy beneficiaries aligned</small></span></label>
+          <label class="box-item"><input type="checkbox" class="bx"><span><strong>5. Purpose &amp; Transition Privacy</strong><small>Plan for time, gifting &amp; keeping wealth discreet</small></span></label>
+        </div>
+
+        <div class="ctrl-top"><label for="nw">Total Investable Assets ($2M&ndash;$15M)</label><span class="val" id="nwVal">$5,000,000</span></div>
+        <input id="nw" type="range" min="2000000" max="15000000" step="500000" value="5000000">
+      </section>
+
+      <section class="card">
+        <div class="hero-out">
+          <div class="lbl">Readiness Score</div>
+          <div class="big" id="scoreOut">3 / 5 Boxes</div>
+          <p id="tierTxt">Solid foundation &mdash; closing your estate &amp; transition boxes simplifies the final leap to 2027.</p>
+        </div>
+
+        <div class="buckets">
+          <div class="bk core">
+            <div class="k">Bucket 1 &bull; Safety (25%)</div>
+            <div class="v" id="b1Out">$1.25M</div>
+            <small>Bonds, Treasuries &amp; cash covering ~5&ndash;7 yrs</small>
+          </div>
+          <div class="bk grow">
+            <div class="k">Bucket 2 &bull; Growth (75%)</div>
+            <div class="v" id="b2Out">$3.75M</div>
+            <small>Equities compounding ahead of inflation</small>
+          </div>
+        </div>
+
+        <div class="gate">
+          <h3>Get the Smart Estate Plan checklist</h3>
+          <p>Enter your email to save your 5-box score before chatting with Chris McClure.</p>
+          <form class="gate-form" id="leadForm" novalidate>
+            <input type="email" id="leadEmail" placeholder="family@domain.com" aria-label="Email address" required>
+            <button type="submit" class="cta">Save 5-Box Score</button>
+          </form>
+          <div class="msg" id="gateMsg"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Interactive prototype built for Chris McClure &bull; McClure Wealth Advisors &bull; Illustrative guide only.</footer>
+
+  <script>
+    (function () {
+      const el = (id) => document.getElementById(id);
+      const fmtM = (n) => '$' + (n / 1000000).toFixed(2) + 'M';
+
+      function update() {
+        const boxes = document.querySelectorAll('.bx');
+        let count = 0;
+        boxes.forEach((b) => {
+          b.closest('.box-item').classList.toggle('checked', b.checked);
+          if (b.checked) count++;
+        });
+        const nw = Number(el('nw').value);
+        el('nwVal').textContent = '$' + nw.toLocaleString('en-US');
+        el('scoreOut').textContent = count + ' / 5 Boxes';
+        el('tierTxt').textContent = count === 5
+          ? 'All 5 boxes checked! You are well positioned to step back with clarity and confidence.'
+          : count >= 3
+            ? 'Strong foundation. Closing the remaining ' + (5 - count) + ' ' + (5 - count === 1 ? 'box' : 'boxes') + ' simplifies your transition.'
+            : 'Significant complexity left unaddressed. Prioritize tax planning and bucket structure before retiring.';
+
+        el('b1Out').textContent = fmtM(nw * 0.25);
+        el('b2Out').textContent = fmtM(nw * 0.75);
+      }
+
+      document.querySelectorAll('.bx').forEach((b) => b.addEventListener('change', update));
+      el('nw').addEventListener('input', update);
+      el('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = el('leadEmail').value.trim();
+        const msg = el('gateMsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          msg.className = 'msg err';
+          msg.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        msg.className = 'msg ok';
+        msg.textContent = 'Score saved for ' + email + ' (demo mode). Ready for your /chat-with-chris intake.';
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

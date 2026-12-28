@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coast-to-Retirement Rebalance &amp; Roth Check | Imagine Financial Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; font-family: 'Inter', sans-serif; background: #f3f8fc; color: #162433; line-height: 1.5; }
+    :root { --blue: #007cba; --cyan: #00b5ea; --gold: #ffb600; --navy: #0c3554; --muted: #556677; --border: #d5e4ee; }
+    header { background: #fff; border-bottom: 3px solid var(--cyan); }
+    .hdr { width: 100%; max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .hdr img { height: 42px; width: auto; max-width: 100%; display: block; }
+    .pill { font-size: 12px; font-weight: 700; color: var(--navy); background: #fff8e1; border: 1px solid #f7d983; padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 26px 20px 44px; }
+    .eyebrow { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 4px; }
+    h1 { font-size: clamp(1.55rem, 3.1vw, 2.25rem); font-weight: 800; line-height: 1.15; margin: 0 0 8px; color: var(--navy); }
+    .sub { margin: 0 0 22px; color: var(--muted); max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 22px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgba(0,124,186,0.06); min-width: 0; }
+    .card h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--blue); margin: 0 0 14px; }
+    .ctrl { margin-bottom: 16px; }
+    .ctrl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .ctrl label { font-size: 14px; font-weight: 600; }
+    .val { font-size: 13px; font-weight: 700; color: var(--blue); background: #e6f3ff; padding: 3px 10px; border-radius: 8px; }
+    input[type="range"] { width: 100%; height: 8px; -webkit-appearance: none; appearance: none; background: #dae9f4; border-radius: 999px; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,124,186,0.35); }
+    input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,124,186,0.35); }
+    .chk-list { display: grid; gap: 8px; margin-top: 8px; }
+    .chk { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; background: #f8fbfd; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 44px; }
+    .chk input { width: 17px; height: 17px; accent-color: var(--blue); margin-top: 2px; flex-shrink: 0; }
+    .hero-out { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #ffe08a; font-weight: 700; }
+    .big { font-size: clamp(1.9rem, 3.8vw, 2.55rem); font-weight: 800; line-height: 1.1; margin: 4px 0 6px; }
+    .hero-out p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.88); }
+    .drift-bar { width: 100%; height: 22px; border-radius: 999px; overflow: hidden; display: flex; background: #e8eef2; margin: 10px 0 6px; }
+    .seg-eq { background: var(--blue); height: 100%; transition: width 0.25s ease; }
+    .seg-bd { background: var(--gold); height: 100%; transition: width 0.25s ease; }
+    .legend { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 16px; gap: 8px; }
+    .badge-box { border-left: 4px solid var(--gold); background: #fffbeb; color: #5c4300; border-radius: 10px; padding: 12px 14px; font-size: 13px; margin-bottom: 16px; }
+    .gate { border-top: 1px solid var(--border); padding-top: 16px; }
+    .gate h3 { margin: 0 0 6px; font-size: 15px; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 190px; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; }
+    .cta { min-height: 46px; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+    .msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    footer { text-align: center; padding: 16px 20px 30px; font-size: 12px; color: #64748b; }
+    @media (max-width: 820px) {
+      .wrap { padding: 18px 16px 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .gate-form { flex-direction: column; }
+      .cta { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <img src="./logo.png" alt="Imagine Financial Security logo">
+      <span class="pill">Fee-Only Fiduciary &bull; $2M+ Pre-Retirees</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">Inspired by Kevin Lao's Rebalance &amp; 5-Step Roth Videos</div>
+    <h1>Coast-to-Retirement Rebalance &amp; Roth Check</h1>
+    <p class="sub">After strong stock runs, drifted portfolios quietly add crash risk right before retirement. Check your equity drift and run the 5 quick Roth conversion readiness tests.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Portfolio Drift Check</h2>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="bal">Total Portfolio Balance</label><span class="val" id="balVal">$2,500,000</span></div>
+          <input id="bal" type="range" min="1000000" max="7000000" step="100000" value="2500000">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="eqNow">Current Stock Allocation (After 5-Yr Rally)</label><span class="val" id="eqNowVal">76% Stocks</span></div>
+          <input id="eqNow" type="range" min="40" max="95" step="1" value="76">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="eqTgt">Target Pre-Retirement Stock Mix</label><span class="val" id="eqTgtVal">60% Stocks</span></div>
+          <input id="eqTgt" type="range" min="35" max="80" step="5" value="60">
+        </div>
+
+        <h2 style="margin-top:18px;">2. 5-Point Roth Conversion Check</h2>
+        <div class="chk-list">
+          <label class="chk"><input type="checkbox" class="rc" checked><span>Today's tax bracket is lower than projected future RMD bracket</span></label>
+          <label class="chk"><input type="checkbox" class="rc" checked><span>Cash outside the IRA is available to pay the conversion tax</span></label>
+          <label class="chk"><input type="checkbox" class="rc"><span>Checked Medicare IRMAA &amp; ACA subsidy cliffs (2-year lookback)</span></label>
+          <label class="chk"><input type="checkbox" class="rc"><span>Won't need the converted dollars for at least 5+ years</span></label>
+          <label class="chk"><input type="checkbox" class="rc" checked><span>Coordinated with estate/survivor tax bracket risk</span></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="hero-out">
+          <div class="lbl">Recommended Rebalance Shift</div>
+          <div class="big" id="shiftOut">$400,000</div>
+          <p id="shiftSub">Moving <strong>16%</strong> from equities back into bonds/cash trims sequence-of-returns risk.</p>
+        </div>
+
+        <div style="font-size:12.5px;font-weight:700;color:#0c3554;">Current Allocation vs. Target</div>
+        <div class="drift-bar">
+          <div class="seg-eq" id="barEq" style="width:76%;"></div>
+          <div class="seg-bd" id="barBd" style="width:24%;"></div>
+        </div>
+        <div class="legend">
+          <span id="legEq" style="color:#007cba;">Stocks: 76%</span>
+          <span id="legBd" style="color:#a16e00;">Bonds / Cash: 24%</span>
+        </div>
+
+        <div class="badge-box" id="rothBox">
+          <strong>Roth Readiness Score: 3 / 5 Checks Met.</strong> Review IRMAA cliffs and your 5-year horizon before converting this year.
+        </div>
+
+        <div class="gate">
+          <h3>Save this check before your questionnaire</h3>
+          <p>Enter your email to attach this rebalance and Roth readiness snapshot to your IFS intake.</p>
+          <form class="gate-form" id="leadForm" novalidate>
+            <input type="email" id="leadEmail" placeholder="you@email.com" aria-label="Email address" required>
+            <button type="submit" class="cta">Save Check</button>
+          </form>
+          <div class="msg" id="gateMsg"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Interactive prototype built for Kevin Lao &bull; Imagine Financial Security &bull; Educational tool only.</footer>
+
+  <script>
+    (function () {
+      const el = (id) => document.getElementById(id);
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+      function update() {
+        const bal = Number(el('bal').value);
+        const now = Number(el('eqNow').value);
+        const tgt = Number(el('eqTgt').value);
+        const drift = now - tgt;
+        const dollars = Math.abs(drift / 100) * bal;
+
+        el('balVal').textContent = fmt(bal);
+        el('eqNowVal').textContent = now + '% Stocks';
+        el('eqTgtVal').textContent = tgt + '% Stocks';
+
+        el('barEq').style.width = now + '%';
+        el('barBd').style.width = (100 - now) + '%';
+        el('legEq').textContent = 'Stocks: ' + now + '%';
+        el('legBd').textContent = 'Bonds / Cash: ' + (100 - now) + '%';
+
+        if (drift > 0) {
+          el('shiftOut').textContent = fmt(dollars);
+          el('shiftSub').innerHTML = 'Rebalancing <strong>' + drift + '%</strong> from stocks to bonds/cash cushions downturn risk before retiring.';
+        } else if (drift < 0) {
+          el('shiftOut').textContent = fmt(dollars);
+          el('shiftSub').innerHTML = 'You are <strong>' + Math.abs(drift) + '% underweight</strong> stocks versus your target mix.';
+        } else {
+          el('shiftOut').textContent = 'On Target';
+          el('shiftSub').innerHTML = 'Your stock/bond mix matches your target allocation with zero rebalance drift.';
+        }
+
+        const checked = document.querySelectorAll('.rc:checked').length;
+        const rb = el('rothBox');
+        if (checked >= 4) {
+          rb.innerHTML = '<strong>Roth Readiness: ' + checked + ' / 5 Checks Met (Strong Fit).</strong> Verify exact bracket headroom before executing your annual conversion.';
+        } else if (checked >= 2) {
+          rb.innerHTML = '<strong>Roth Readiness: ' + checked + ' / 5 Checks Met (Caution).</strong> Double-check IRMAA/ACA cliffs and cash tax funding so the conversion does not leave you worse off.';
+        } else {
+          rb.innerHTML = '<strong>Roth Readiness: ' + checked + ' / 5 Checks Met (Pause).</strong> Hold off on large conversions until bracket and cash-source assumptions are verified.';
+        }
+      }
+
+      ['bal', 'eqNow', 'eqTgt'].forEach((id) => el(id).addEventListener('input', update));
+      document.querySelectorAll('.rc').forEach((c) => c.addEventListener('change', update));
+      el('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = el('leadEmail').value.trim();
+        const msg = el('gateMsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          msg.className = 'msg err';
+          msg.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        msg.className = 'msg ok';
+        msg.textContent = 'Saved for ' + email + ' (demo mode). Ready for your IFS retirement readiness questionnaire.';
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

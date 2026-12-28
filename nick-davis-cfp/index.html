@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Guardrails Spending &amp; Paid-Off Home Calculator | Brindle &amp; Bay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; font-family: 'Inter', sans-serif; background: #f4f6f9; color: #16202a; line-height: 1.5; }
+    h1 { font-family: 'Cormorant Garamond', Georgia, serif; }
+    :root { --navy: #1E3A8A; --charcoal: #2c353d; --teal: #0f766e; --muted: #52606d; --border: #dbe2ea; }
+    header { background: var(--charcoal); color: #fff; border-bottom: 3px solid var(--navy); }
+    .hdr { width: 100%; max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; border-radius: 8px; display: block; }
+    .brand strong { display: block; font-size: 16px; letter-spacing: 0.01em; }
+    .brand span { font-size: 12px; color: #cbd5e1; }
+    .pill { font-size: 12px; font-weight: 600; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.28); padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 26px 20px 44px; }
+    .hero { margin-bottom: 22px; }
+    .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy); margin-bottom: 4px; }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.08; margin: 0 0 8px; color: #0f172a; }
+    .sub { margin: 0; color: var(--muted); max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 22px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgba(15,23,42,0.06); min-width: 0; }
+    .card h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--navy); margin: 0 0 16px; }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .ctrl label { font-size: 14px; font-weight: 600; }
+    .val { font-size: 13px; font-weight: 700; color: var(--navy); background: #eef2ff; padding: 3px 10px; border-radius: 8px; }
+    input[type="range"] { width: 100%; height: 8px; -webkit-appearance: none; appearance: none; background: #dde4ef; border-radius: 999px; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(30,58,138,0.35); }
+    input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--navy); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(30,58,138,0.35); }
+    .home-tog { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 12px; background: #f8fafc; cursor: pointer; font-size: 13.5px; font-weight: 600; }
+    .home-tog input { width: 17px; height: 17px; accent-color: var(--navy); flex-shrink: 0; }
+    .hero-out { background: linear-gradient(135deg, var(--charcoal) 0%, #1e3a8a 100%); color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #cbd5e1; font-weight: 700; }
+    .big { font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 800; line-height: 1.1; margin: 4px 0 6px; }
+    .hero-out p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.88); }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+    .kpi .k { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi .v { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
+    .band-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; color: #134e4a; }
+    .gate { border-top: 1px solid var(--border); padding-top: 16px; }
+    .gate h3 { margin: 0 0 6px; font-size: 15px; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 190px; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; }
+    .cta { min-height: 46px; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--navy); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+    .msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    footer { text-align: center; padding: 16px 20px 30px; font-size: 12px; color: #64748b; }
+    @media (max-width: 820px) {
+      .wrap { padding: 18px 16px 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .pair { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .cta { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <div class="brand">
+        <img src="./logo.png" alt="Brindle & Bay Wealth Management monogram">
+        <div>
+          <strong>Brindle &amp; Bay Wealth Management</strong>
+          <span>Retire with calmness and clarity</span>
+        </div>
+      </div>
+      <span class="pill">Interactive Modern Guardrails</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Beyond the Static Guardrails PDF</div>
+      <h1>Modern Guardrails Spending &amp; Paid-Off Home Calculator</h1>
+      <p class="sub">See how much more you may safely spend versus the rigid 4% rule, and how eliminating a mortgage shifts your safe paycheck and peace-of-mind reserve.</p>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Your Retirement Snapshot</h2>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="port">Invested Retirement Portfolio</label><span class="val" id="portVal">$2,000,000</span></div>
+          <input id="port" type="range" min="750000" max="6000000" step="50000" value="2000000">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="age">Target Retirement Age</label><span class="val" id="ageVal">Age 62</span></div>
+          <input id="age" type="range" min="55" max="72" step="1" value="62">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="ss">Expected Social Security / Pension (Annual)</label><span class="val" id="ssVal">$48,000</span></div>
+          <input id="ss" type="range" min="0" max="110000" step="2000" value="48000">
+        </div>
+        <label class="home-tog"><input type="checkbox" id="paidOff" checked><span>Home is paid off (frees mortgage cash flow &amp; lowers forced withdrawals)</span></label>
+      </section>
+
+      <section class="card">
+        <div class="hero-out">
+          <div class="lbl">Modern Guardrails Total Spending Paycheck</div>
+          <div class="big" id="totSpend">$152,000/yr</div>
+          <p id="moSpend">Roughly <strong>$12,667/month</strong> pre-tax &mdash; +<strong>$24,000/yr</strong> more than a rigid 4% rule.</p>
+        </div>
+
+        <div class="pair">
+          <div class="kpi"><div class="k">Rigid 4% Portfolio Pull</div><div class="v" id="fourPct">$80,000</div></div>
+          <div class="kpi"><div class="k">Guardrails Start (5.2% Est.)</div><div class="v" id="guardPull">$104,000</div></div>
+        </div>
+
+        <div class="band-box" id="bandTxt">
+          <strong>Guardrail Adjustment Zone:</strong> Upper raise trigger at <strong>$2.40M</strong> (+10% paycheck). Lower trim trigger at <strong>$1.60M</strong> (-10% temporary adjustment).
+        </div>
+
+        <div class="gate">
+          <h3>Save your Modern Guardrails snapshot</h3>
+          <p>Enter your email to unlock a demo copy of your safe paycheck triggers and paid-off home impact.</p>
+          <form class="gate-form" id="leadForm" novalidate>
+            <input type="email" id="leadEmail" placeholder="you@email.com" aria-label="Email address" required>
+            <button type="submit" class="cta">Save Guardrails Plan</button>
+          </form>
+          <div class="msg" id="gateMsg"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Interactive prototype built for Nick Davis, CFP&reg; &bull; Brindle &amp; Bay Wealth Management &bull; Illustrative estimates only.</footer>
+
+  <script>
+    (function () {
+      const el = (id) => document.getElementById(id);
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+      const fmtM = (n) => '$' + (n / 1000000).toFixed(2) + 'M';
+
+      function update() {
+        const port = Number(el('port').value);
+        const age = Number(el('age').value);
+        const ss = Number(el('ss').value);
+        const paidOff = el('paidOff').checked;
+
+        el('portVal').textContent = fmt(port);
+        el('ageVal').textContent = 'Age ' + age;
+        el('ssVal').textContent = fmt(ss);
+
+        // Guardrails starting withdrawal rate scales gently with age & paid-off home flexibility
+        const gRate = Math.min(0.062, Math.max(0.046, 0.048 + (age - 60) * 0.0008 + (paidOff ? 0.0025 : 0)));
+        const fourPull = port * 0.04;
+        const guardPull = port * gRate;
+        const total = guardPull + ss;
+        const bonus = guardPull - fourPull;
+
+        el('totSpend').textContent = fmt(total) + '/yr';
+        el('moSpend').innerHTML = 'Roughly <strong>' + fmt(total / 12) + '/month</strong> pre-tax &bull; +' + fmt(bonus) + '/yr vs. the rigid 4% rule.';
+        el('fourPct').textContent = fmt(fourPull);
+        el('guardPull').textContent = fmt(guardPull) + ' (' + (gRate * 100).toFixed(1) + '%)';
+
+        const up = port * 1.2;
+        const down = port * 0.8;
+        el('bandTxt').innerHTML = '<strong>Guardrail Triggers:</strong> Give yourself a raise above <strong>' + fmtM(up) + '</strong>. Trim spending slightly below <strong>' + fmtM(down) + '</strong>.' + (paidOff ? ' A paid-off home dramatically lowers your fixed-expense floor.' : ' Carrying a mortgage raises your fixed floor during downturns.');
+      }
+
+      ['port', 'age', 'ss', 'paidOff'].forEach((id) => {
+        el(id).addEventListener('input', update);
+        el(id).addEventListener('change', update);
+      });
+      el('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = el('leadEmail').value.trim();
+        const msg = el('gateMsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          msg.className = 'msg err';
+          msg.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        msg.className = 'msg ok';
+        msg.textContent = 'Snapshot unlocked for ' + email + ' (demo mode). Ready to pair with the Brindle & Bay one-page summary.';
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

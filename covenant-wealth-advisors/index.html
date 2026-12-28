@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fixed vs. Guardrails Retirement Paycheck Estimator | Covenant Wealth Advisors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; font-family: 'Open Sans', sans-serif; background: #f4f6f8; color: #00182c; line-height: 1.5; }
+    h1 { font-family: 'Cormorant Garamond', Georgia, serif; }
+    :root { --navy: #00182c; --navy2: #003057; --olive: #5e843c; --blue: #116dff; --muted: #4b5c6b; --border: #d7e0e8; }
+    header { background: #fff; border-bottom: 3px solid var(--navy); }
+    .hdr { width: 100%; max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .hdr img { height: 40px; width: auto; max-width: 100%; display: block; }
+    .pill { font-size: 12px; font-weight: 700; color: var(--navy); background: #edf3f8; border: 1px solid #cbd9e6; padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 26px 20px 44px; }
+    .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--olive); margin-bottom: 4px; }
+    h1 { font-size: clamp(1.85rem, 3.5vw, 2.65rem); line-height: 1.08; margin: 0 0 8px; }
+    .sub { margin: 0 0 22px; color: var(--muted); max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 22px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgba(0,24,44,0.06); min-width: 0; }
+    .card h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--navy2); margin: 0 0 16px; }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .ctrl label { font-size: 14px; font-weight: 700; }
+    .val { font-size: 13px; font-weight: 700; color: var(--navy); background: #edf3f8; padding: 3px 10px; border-radius: 8px; }
+    input[type="range"] { width: 100%; height: 8px; -webkit-appearance: none; appearance: none; background: #dce5ee; border-radius: 999px; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--navy2); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,48,87,0.35); }
+    input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--navy2); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,48,87,0.35); }
+    .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .vbox { border-radius: 14px; padding: 16px; border: 1px solid var(--border); background: #f6f9fb; min-width: 0; }
+    .vbox.hi { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .vk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--muted); }
+    .vbox.hi .vk { color: #b5d496; }
+    .vv { font-size: clamp(1.35rem, 2.8vw, 1.85rem); font-weight: 800; line-height: 1.15; margin: 4px 0 2px; }
+    .vs-s { font-size: 12px; color: var(--muted); }
+    .vbox.hi .vs-s { color: rgba(255,255,255,0.84); }
+    .note { border-left: 4px solid var(--olive); background: #f3f7ef; color: #2a4018; border-radius: 10px; padding: 12px 14px; font-size: 13px; margin-bottom: 16px; }
+    .gate { border-top: 1px solid var(--border); padding-top: 16px; }
+    .gate h3 { margin: 0 0 6px; font-size: 15px; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 190px; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; }
+    .cta { min-height: 46px; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--olive); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+    .msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    footer { text-align: center; padding: 16px 20px 30px; font-size: 12px; color: #64748b; }
+    @media (max-width: 820px) {
+      .wrap { padding: 18px 16px 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .vs { grid-template-columns: 1fr; }
+      .gate-form { flex-direction: column; }
+      .cta { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <img src="./logo.png" alt="Covenant Wealth Advisors logo">
+      <span class="pill">Fee-Only Fiduciary &bull; $1M+ Households</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">Companion to Mark Fonville's Retirement Calculator</div>
+    <h1>Fixed vs. Guardrails Retirement Paycheck Estimator</h1>
+    <p class="sub">Compare a static fixed withdrawal against flexible guardrails spending (modeled on Morningstar's framework) plus estimate tax savings from a last-year charitable DAF gift before Dec 31.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Your Portfolio &amp; Year-End Move</h2>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="bal">Investable Retirement Savings</label><span class="val" id="balVal">$1,500,000</span></div>
+          <input id="bal" type="range" min="1000000" max="6000000" step="100000" value="1500000">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="horizon">Planned Retirement Horizon</label><span class="val" id="horVal">30 years</span></div>
+          <input id="horizon" type="range" min="20" max="40" step="5" value="30">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="daf">Pre-Retirement Charitable / DAF Gift</label><span class="val" id="dafVal">$50,000</span></div>
+          <input id="daf" type="range" min="0" max="150000" step="5000" value="50000">
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="vs">
+          <div class="vbox">
+            <div class="vk">Fixed Withdrawal</div>
+            <div class="vv" id="fixedOut">$52,500/yr</div>
+            <div class="vs-s" id="fixedPct">~3.5% static pull</div>
+          </div>
+          <div class="vbox hi">
+            <div class="vk">Guardrails Approach</div>
+            <div class="vv" id="guardOut">$78,000/yr</div>
+            <div class="vs-s" id="guardPct">~5.2% flexible pull</div>
+          </div>
+        </div>
+
+        <div class="note" id="giftNote">
+          <strong>Year-End Tax Lever:</strong> Funding a <strong>$50,000</strong> Donor-Advised Fund in your last high-earning year can trim roughly <strong>$11,500</strong> in federal income tax (at 23% effective marginal offset).
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <svg viewBox="0 0 380 96" width="100%" style="max-width:100%;height:auto;display:block;" aria-label="Paycheck bar chart">
+            <text x="0" y="18" fill="#4b5c6b" font-size="11" font-weight="700">FIXED PAYCHECK</text>
+            <rect x="0" y="25" width="360" height="20" rx="6" fill="#e5ecf2"/>
+            <rect id="bFix" x="0" y="25" width="220" height="20" rx="6" fill="#6d8296"/>
+            <text x="0" y="66" fill="#00182c" font-size="11" font-weight="700">GUARDRAILS PAYCHECK</text>
+            <rect x="0" y="73" width="360" height="20" rx="6" fill="#e5ecf2"/>
+            <rect id="bGrd" x="0" y="73" width="330" height="20" rx="6" fill="#5e843c"/>
+          </svg>
+        </div>
+
+        <div class="gate">
+          <h3>Get the Dec 31 Pre-Retirement Checklist</h3>
+          <p>Enter your email to unlock a demo copy alongside Covenant's 15 free retirement checklists.</p>
+          <form class="gate-form" id="leadForm" novalidate>
+            <input type="email" id="leadEmail" placeholder="name@email.com" aria-label="Email address" required>
+            <button type="submit" class="cta">Get Checklist</button>
+          </form>
+          <div class="msg" id="gateMsg"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Interactive prototype built for Covenant Wealth Advisors &bull; Illustrative estimates, not financial advice.</footer>
+
+  <script>
+    (function () {
+      const el = (id) => document.getElementById(id);
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+      function update() {
+        const bal = Number(el('bal').value);
+        const h = Number(el('horizon').value);
+        const daf = Number(el('daf').value);
+
+        el('balVal').textContent = fmt(bal);
+        el('horVal').textContent = h + ' years';
+        el('dafVal').textContent = fmt(daf);
+
+        const fixRate = h >= 35 ? 0.035 : h === 30 ? 0.039 : h === 25 ? 0.043 : 0.049;
+        const grdRate = h >= 35 ? 0.048 : h === 30 ? 0.052 : h === 25 ? 0.057 : 0.063;
+        const fix = bal * fixRate;
+        const grd = bal * grdRate;
+        const taxSaved = daf * 0.23;
+
+        el('fixedOut').textContent = fmt(fix) + '/yr';
+        el('fixedPct').textContent = '~' + (fixRate * 100).toFixed(1) + '% static pull (' + fmt(fix / 12) + '/mo)';
+        el('guardOut').textContent = fmt(grd) + '/yr';
+        el('guardPct').textContent = '~' + (grdRate * 100).toFixed(1) + '% flexible (' + fmt(grd / 12) + '/mo)';
+
+        el('bFix').setAttribute('width', String(Math.round((fix / grd) * 360)));
+        el('bGrd').setAttribute('width', '360');
+
+        el('giftNote').innerHTML = daf > 0
+          ? '<strong>Last-Year Charitable Move:</strong> Front-loading <strong>' + fmt(daf) + '</strong> before Dec 31 could cut roughly <strong>' + fmt(taxSaved) + '</strong> in federal tax while funding future giving.'
+          : '<strong>Tip:</strong> Test a pre-retirement Donor-Advised Fund gift above to see how bunching charity lowers your final high-bracket tax bill.';
+      }
+
+      ['bal', 'horizon', 'daf'].forEach((id) => el(id).addEventListener('input', update));
+      el('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = el('leadEmail').value.trim();
+        const msg = el('gateMsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          msg.className = 'msg err';
+          msg.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        msg.className = 'msg ok';
+        msg.textContent = 'Unlocked for ' + email + ' (demo mode). Ready to link into your Strategy Session flow.';
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

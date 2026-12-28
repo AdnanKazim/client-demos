@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Early Retirement (60–65) Bridge &amp; Tax Planner | Greenbush Financial Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; font-family: 'Open Sans', sans-serif; background: #f4f7f5; color: #22292f; line-height: 1.5; }
+    :root { --green: #6c9b20; --blue: #005687; --slate: #535a5f; --border: #dce3dc; }
+    header { background: #fff; border-bottom: 3px solid var(--green); }
+    .hdr { width: 100%; max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .hdr img { height: 42px; width: auto; max-width: 100%; display: block; }
+    .pill { font-size: 12px; font-weight: 700; color: var(--blue); background: #edf5fa; border: 1px solid #c0d8e6; padding: 6px 12px; border-radius: 999px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 26px 20px 44px; }
+    .eyebrow { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); margin-bottom: 4px; }
+    h1 { font-size: clamp(1.55rem, 3.1vw, 2.25rem); font-weight: 800; line-height: 1.15; margin: 0 0 8px; color: #1b2832; }
+    .sub { margin: 0 0 22px; color: var(--slate); max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 22px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgba(0,86,135,0.06); min-width: 0; }
+    .card h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--blue); margin: 0 0 16px; }
+    .ctrl { margin-bottom: 18px; }
+    .ctrl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .ctrl label { font-size: 14px; font-weight: 700; }
+    .val { font-size: 13px; font-weight: 700; color: var(--blue); background: #edf5fa; padding: 3px 10px; border-radius: 8px; }
+    input[type="range"] { width: 100%; height: 8px; -webkit-appearance: none; appearance: none; background: #e1eae2; border-radius: 999px; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--green); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(108,155,32,0.4); }
+    input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--green); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(108,155,32,0.4); }
+    .hero-out { background: linear-gradient(135deg, var(--blue) 0%, #003a5c 100%); color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #c7e695; font-weight: 700; }
+    .big { font-size: clamp(2rem, 4vw, 2.65rem); font-weight: 800; line-height: 1.1; margin: 4px 0 6px; }
+    .hero-out p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.88); }
+    .bars { display: grid; gap: 11px; margin-bottom: 16px; }
+    .b-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; gap: 8px; }
+    .trk { width: 100%; height: 10px; background: #e8eef0; border-radius: 999px; overflow: hidden; }
+    .fl { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .check { border-left: 4px solid var(--green); background: #f4f9ec; color: #2f450e; border-radius: 10px; padding: 12px 14px; font-size: 13px; margin-bottom: 16px; }
+    .gate { border-top: 1px solid var(--border); padding-top: 16px; }
+    .gate h3 { margin: 0 0 6px; font-size: 15px; }
+    .gate p { margin: 0 0 12px; font-size: 13px; color: var(--slate); }
+    .gate-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gate-form input { flex: 1 1 190px; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font: inherit; font-size: 14px; }
+    .cta { min-height: 46px; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--green); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .msg { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+    .msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    footer { text-align: center; padding: 16px 20px 30px; font-size: 12px; color: #64748b; }
+    @media (max-width: 820px) {
+      .wrap { padding: 18px 16px 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .gate-form { flex-direction: column; }
+      .cta { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr">
+      <img src="./logo.png" alt="Greenbush Financial Group logo">
+      <span class="pill">$500M+ Independent RIA &bull; Albany &amp; Virtual</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">Early Retirement &amp; Top 12 Tax Strategies</div>
+    <h1>Early Retirement (60–65) Bridge &amp; Tax Planner</h1>
+    <p class="sub">Map the exact cash bridge you need to retire before Medicare and Social Security kick in, including healthcare premiums, inflation buffer, and Roth conversion window savings.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Your Early Retirement Inputs</h2>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="retAge">Target Retirement Age</label><span class="val" id="ageVal">Age 60</span></div>
+          <input id="retAge" type="range" min="55" max="64" step="1" value="60">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="need">Annual Lifestyle Spending (Before SS)</label><span class="val" id="needVal">$110,000/yr</span></div>
+          <input id="need" type="range" min="60000" max="220000" step="5000" value="110000">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="hc">Couple Monthly Pre-Medicare Health Plan</label><span class="val" id="hcVal">$1,850/mo</span></div>
+          <input id="hc" type="range" min="600" max="3200" step="50" value="1850">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="hsa">Existing HSA Balance (Tax-Free Medical)</label><span class="val" id="hsaVal">$35,000</span></div>
+          <input id="hsa" type="range" min="0" max="150000" step="5000" value="35000">
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="hero-out">
+          <div class="lbl">Total Cash &amp; Taxable Bridge Needed to Age 65</div>
+          <div class="big" id="bridgeTot">$626,000</div>
+          <p id="bridgeSub">Covers <strong>5 gap years</strong> of living costs + pre-Medicare health insurance minus your HSA cushion.</p>
+        </div>
+
+        <div class="bars">
+          <div>
+            <div class="b-top"><span>Core Living Expense Bridge</span><span id="l1">$550,000</span></div>
+            <div class="trk"><div class="fl" id="b1" style="width:82%;background:#005687;"></div></div>
+          </div>
+          <div>
+            <div class="b-top"><span>Pre-Medicare Health Insurance Gap</span><span id="l2">$111,000</span></div>
+            <div class="trk"><div class="fl" id="b2" style="width:24%;background:#6c9b20;"></div></div>
+          </div>
+          <div>
+            <div class="b-top"><span>Est. Roth Window Tax Savings (Gap Yrs)</span><span id="l3">$46,200</span></div>
+            <div class="trk"><div class="fl" id="b3" style="width:14%;background:#22292f;"></div></div>
+          </div>
+        </div>
+
+        <div class="check" id="winNote">
+          <strong>Golden Tax Window:</strong> Retiring at 60 opens <strong>5 low-income years</strong> before Medicare IRMAA &amp; RMDs to run strategic Roth conversions and manage taxable MAGI.
+        </div>
+
+        <div class="gate">
+          <h3>Request your pre-65 bridge summary</h3>
+          <p>Enter your email to save this plan ahead of a consult with Michael Ruger's team.</p>
+          <form class="gate-form" id="leadForm" novalidate>
+            <input type="email" id="leadEmail" placeholder="you@email.com" aria-label="Email address" required>
+            <button type="submit" class="cta">Save Bridge Plan</button>
+          </form>
+          <div class="msg" id="gateMsg"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Interactive prototype built for Michael Ruger, CFP&reg; &bull; Greenbush Financial Group &bull; Illustrative estimates only.</footer>
+
+  <script>
+    (function () {
+      const el = (id) => document.getElementById(id);
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+      function update() {
+        const age = Number(el('retAge').value);
+        const need = Number(el('need').value);
+        const hc = Number(el('hc').value);
+        const hsa = Number(el('hsa').value);
+        const yrs = Math.max(1, 65 - age);
+
+        const living = need * yrs;
+        const health = hc * 12 * yrs;
+        const total = Math.max(0, living + health - hsa);
+        const rothSave = yrs * 9240;
+
+        el('ageVal').textContent = 'Age ' + age;
+        el('needVal').textContent = fmt(need) + '/yr';
+        el('hcVal').textContent = fmt(hc) + '/mo';
+        el('hsaVal').textContent = fmt(hsa);
+        el('bridgeTot').textContent = fmt(total);
+        el('bridgeSub').innerHTML = 'Covers <strong>' + yrs + (yrs === 1 ? ' gap year' : ' gap years') + '</strong> of living + healthcare minus your HSA cushion.';
+        el('l1').textContent = fmt(living);
+        el('l2').textContent = fmt(health);
+        el('l3').textContent = fmt(rothSave);
+
+        const maxV = Math.max(living, health, rothSave, 1);
+        el('b1').style.width = Math.max(6, (living / maxV) * 100) + '%';
+        el('b2').style.width = Math.max(6, (health / maxV) * 100) + '%';
+        el('b3').style.width = Math.max(6, (rothSave / maxV) * 100) + '%';
+        el('winNote').innerHTML = '<strong>Golden Tax Window:</strong> Retiring at ' + age + ' creates <strong>' + yrs + ' lower-bracket ' + (yrs === 1 ? 'year' : 'years') + '</strong> before Medicare to plan Roth conversions, HSA use, and Social Security timing.';
+      }
+
+      ['retAge', 'need', 'hc', 'hsa'].forEach((id) => el(id).addEventListener('input', update));
+      el('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = el('leadEmail').value.trim();
+        const msg = el('gateMsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          msg.className = 'msg err';
+          msg.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        msg.className = 'msg ok';
+        msg.textContent = 'Bridge plan saved for ' + email + ' (demo mode). Ready for your Greenbush consultation.';
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>
