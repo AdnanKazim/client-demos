@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecommerce Google Ads & AI Max Readiness Scorecard | Big Flare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #dc2929;
+      --red-dark: #b91c1c;
+      --teal: #0f766e;
+      --teal-deep: #134e4a;
+      --teal-tint: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #f0b429;
+      --amber-hover: #dea020;
+      --ink: #141414;
+      --ink-soft: #4b5563;
+      --ink-muted: #6b7280;
+      --bg: #f8fafb;
+      --surface: #ffffff;
+      --line: #e2e8f0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .wordmark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .wordmark .big { color: var(--red); }
+    .wordmark .flare { color: var(--teal); font-weight: 600; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal-tint);
+      color: var(--teal-deep);
+      border: 1px solid var(--teal-border);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    /* Hero intro */
+    .hero {
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .hero h1 .hl { color: var(--red); }
+    .hero p {
+      margin: 0;
+      font-size: clamp(14px, 1.5vw, 16px);
+      color: var(--ink-soft);
+      max-width: 760px;
+      line-height: 1.5;
+    }
+
+    /* Split workspace */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+    }
+
+    /* Progress strip */
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .progress-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .progress-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teal);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--teal), var(--red));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Questions */
+    .q-block {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfdfe;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .q-block:last-child { margin-bottom: 0; }
+    .q-block.active {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .q-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+    .q-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: #eef2f6;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #d5dce4;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.3;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--teal);
+      background: #f4fbfa;
+    }
+    .opt-btn.selected {
+      border-color: var(--teal);
+      background: var(--teal);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 3px 8px rgba(15, 118, 110, 0.22);
+    }
+    .opt-btn .opt-sub {
+      display: block;
+      font-size: 11px;
+      opacity: 0.78;
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    /* Spend slider */
+    .spend-box {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .spend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .spend-row label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .spend-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #d9e2ec;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(220, 41, 41, 0.35);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(220, 41, 41, 0.35);
+    }
+
+    /* Results card */
+    .results-card {
+      position: sticky;
+      top: 16px;
+      border-top: 4px solid var(--red);
+    }
+    .score-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .gauge {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+    }
+    .gauge svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .gauge-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .gauge-num strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .gauge-num span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .tier-info {
+      flex: 1;
+      min-width: 160px;
+    }
+    .tier-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .tier-ready { background: #dcfce7; color: #166534; }
+    .tier-warn { background: #fef3c7; color: #92400e; }
+    .tier-risk { background: #fee2e2; color: #991b1b; }
+    .tier-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      line-height: 1.25;
+    }
+    .tier-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    /* KPI pair */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      min-width: 0;
+    }
+    .kpi .k-label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .kpi .k-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .kpi .k-val.red { color: var(--red); }
+    .kpi .k-val.teal { color: var(--teal); }
+
+    /* Breakdown bars */
+    .bars {
+      margin-bottom: 16px;
+    }
+    .bars-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }
+    .bar-item {
+      margin-bottom: 9px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--ink-soft);
+    }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: #edf2f7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    /* Priority fix */
+    .fix-box {
+      background: var(--teal-tint);
+      border: 1px solid var(--teal-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .fix-box h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal-deep);
+    }
+    .fix-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .fix-list li { margin-bottom: 4px; }
+
+    /* Lead capture gate */
+    .gate {
+      background: #141414;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .gate h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      margin: 0 0 4px;
+    }
+    .gate p {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gate-input {
+      flex: 1 1 180px;
+      min-width: 0;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .gate-input::placeholder { color: #94a3b8; }
+    .gate-input:focus { border-color: var(--amber); }
+    .gate-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--amber);
+      color: #141414;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .gate-btn:hover { background: var(--amber-hover); }
+    .gate-msg {
+      margin-top: 8px;
+      font-size: 12.5px;
+      display: none;
+      line-height: 1.4;
+    }
+    .gate-msg.ok { display: block; color: #86efac; }
+    .gate-msg.err { display: block; color: #fca5a5; }
+
+    /* Footer */
+    .preview-foot {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .results-card { position: static; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 16px 28px; }
+      .card { padding: 16px; }
+      .options { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: 1fr; }
+      .gate-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./logo.svg" alt="Big Flare logo">
+        <div class="wordmark"><span class="big">BIG</span> <span class="flare">flare</span></div>
+      </div>
+      <div class="pill"><span class="dot"></span> Interactive Ecommerce Diagnostic</div>
+    </header>
+
+    <section class="hero">
+      <h1>Before You Flip On <span class="hl">AI Max</span>, Check Your Readiness Score</h1>
+      <p>Answer 5 quick questions about your conversion data, product feed, and campaign structure to see if your Google Ads account is ready to scale profitably or quietly leaking spend.</p>
+    </section>
+
+    <div class="grid">
+      <!-- Left: 5-question interactive diagnostic -->
+      <main class="card">
+        <div class="progress-head">
+          <span class="progress-label">Account Readiness Checklist</span>
+          <span class="progress-count" id="progressText">5 / 5 scored live</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressBar" style="width: 100%;"></div></div>
+
+        <div id="questionsContainer"></div>
+      </main>
+
+      <!-- Right: Live scorecard results -->
+      <aside class="card results-card">
+        <div class="spend-box">
+          <div class="spend-row">
+            <label for="spendSlider">Monthly Google Ads Spend</label>
+            <span class="spend-val" id="spendDisplay">$25,000/mo</span>
+          </div>
+          <input type="range" id="spendSlider" min="5000" max="150000" step="5000" value="25000" aria-label="Monthly Google Ads Spend">
+        </div>
+
+        <div class="score-hero">
+          <div class="gauge">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="11"></circle>
+              <circle id="gaugeArc" cx="60" cy="60" r="50" fill="none" stroke="#0f766e" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="125"></circle>
+            </svg>
+            <div class="gauge-num">
+              <strong id="scoreNum">60</strong>
+              <span>/ 100</span>
+            </div>
+          </div>
+          <div class="tier-info">
+            <span class="tier-badge tier-warn" id="tierBadge">Fix Signal First</span>
+            <h2 class="tier-title" id="tierTitle">Hold off on full AI Max rollout</h2>
+            <p class="tier-desc" id="tierDesc">Tighten your conversion data and feed health before letting automation spend harder.</p>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="k-label">Est. Monthly Spend at Risk</div>
+            <div class="k-val red" id="riskVal">$5,250</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Annual Recovery Upside</div>
+            <div class="k-val teal" id="upsideVal">$63,000</div>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div class="bars-title">Pillar Breakdown</div>
+          <div id="barsContainer"></div>
+        </div>
+
+        <div class="fix-box">
+          <h4>Top Priorities Before Scaling</h4>
+          <ul class="fix-list" id="fixList"></ul>
+        </div>
+
+        <div class="gate">
+          <h3>Get Your Custom Growth Roadmap</h3>
+          <p>Enter your email to receive your 5-pillar score breakdown and a tailored action plan.</p>
+          <form class="gate-form" id="gateForm" novalidate>
+            <input type="email" class="gate-input" id="gateEmail" placeholder="you@yourstore.com" aria-label="Work email">
+            <button type="submit" class="gate-btn">Send My Score</button>
+          </form>
+          <div class="gate-msg" id="gateMsg" role="status"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="preview-foot">
+      Interactive prototype built for Big Flare
+    </footer>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: "conv",
+        tag: "AI Max Signal",
+        title: "1. Monthly purchase conversions per main campaign (last 30 days)",
+        fix: "Consolidate fragmented campaigns until core campaigns clear 30-50+ clean monthly purchases before enabling AI Max.",
+        options: [
+          { label: "Under 15 purchases", sub: "Thin signal", score: 25 },
+          { label: "15 to 49 purchases", sub: "Borderline", score: 65 },
+          { label: "50+ purchases", sub: "Strong data", score: 100 }
+        ],
+        defaultIdx: 1
+      },
+      {
+        id: "feed",
+        tag: "Product Feed",
+        title: "2. Merchant Center feed quality (titles, custom labels & margin tiers)",
+        fix: "Upgrade product titles with buyer search terms and add custom margin labels so Shopping, PMax, and Demand Gen bid on profit.",
+        options: [
+          { label: "Raw store export", sub: "No labels", score: 20 },
+          { label: "Basic title cleanup", sub: "Partial setup", score: 60 },
+          { label: "Optimized + margin labels", sub: "Full control", score: 100 }
+        ],
+        defaultIdx: 0
+      },
+      {
+        id: "broad",
+        tag: "Broad Match",
+        title: "3. How are Broad Match keywords currently paired with bidding?",
+        fix: "Pair Broad Match strictly with value-based bidding (tROAS) and regular search-term guardrails instead of manual or max clicks.",
+        options: [
+          { label: "Manual CPC / Max Clicks", sub: "High waste risk", score: 20 },
+          { label: "tCPA or mixed setup", sub: "Needs tuning", score: 60 },
+          { label: "tROAS + negative lists", sub: "Healthy pairing", score: 100 }
+        ],
+        defaultIdx: 1
+      },
+      {
+        id: "mix",
+        tag: "Channel Mix",
+        title: "4. Non-Search demand generation beyond Shopping & Brand Search",
+        fix: "Layer structured Demand Gen and YouTube creative alongside PMax so Google Ads keeps growing when Meta slows down.",
+        options: [
+          { label: "Only Search / Brand", sub: "Capped reach", score: 30 },
+          { label: "PMax only", sub: "Limited visibility", score: 65 },
+          { label: "Search + PMax + Demand Gen", sub: "Full funnel", score: 100 }
+        ],
+        defaultIdx: 1
+      },
+      {
+        id: "tracking",
+        tag: "Profit Data",
+        title: "5. Conversion tracking accuracy & profit-based reporting",
+        fix: "Audit Enhanced Conversions, deduplicate GA4/Shopify tags, and measure new-customer MER alongside in-platform ROAS.",
+        options: [
+          { label: "Platform ROAS only", sub: "No profit view", score: 25 },
+          { label: "Clean tags, no margin", sub: "Revenue only", score: 65 },
+          { label: "Enhanced + profit/NC view", sub: "P&L aligned", score: 100 }
+        ],
+        defaultIdx: 1
+      }
+    ];
+
+    const state = {};
+    QUESTIONS.forEach(q => { state[q.id] = q.defaultIdx; });
+
+    const qContainer = document.getElementById("questionsContainer");
+    const barsContainer = document.getElementById("barsContainer");
+    const fixList = document.getElementById("fixList");
+    const spendSlider = document.getElementById("spendSlider");
+
+    function money(n) {
+      return "$" + Math.round(n).toLocaleString("en-US");
+    }
+
+    function renderQuestions() {
+      qContainer.innerHTML = "";
+      QUESTIONS.forEach((q) => {
+        const block = document.createElement("div");
+        block.className = "q-block";
+        block.innerHTML = `
+          <div class="q-top">
+            <h3 class="q-title">${q.title}</h3>
+            <span class="q-tag">${q.tag}</span>
+          </div>
+          <div class="options" role="radiogroup" aria-label="${q.title}">
+            ${q.options.map((opt, idx) => `
+              <button type="button" class="opt-btn ${state[q.id] === idx ? "selected" : ""}" data-q="${q.id}" data-idx="${idx}" aria-pressed="${state[q.id] === idx}">
+                ${opt.label}
+                <span class="opt-sub">${opt.sub}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+        qContainer.appendChild(block);
+      });
+
+      qContainer.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.q;
+          const idx = Number(btn.dataset.idx);
+          state[qid] = idx;
+          renderQuestions();
+          updateResults();
+        });
+      });
+    }
+
+    function barColor(score) {
+      if (score >= 80) return "#0f766e";
+      if (score >= 55) return "#d97706";
+      return "#dc2929";
+    }
+
+    function updateResults() {
+      const spend = Number(spendSlider.value);
+      document.getElementById("spendDisplay").textContent = money(spend) + "/mo";
+
+      const scores = QUESTIONS.map(q => ({
+        tag: q.tag,
+        score: q.options[state[q.id]].score,
+        fix: q.fix
+      }));
+      const avg = Math.round(scores.reduce((s, x) => s + x.score, 0) / scores.length);
+
+      // Gauge
+      const circumference = 314.16;
+      const offset = circumference - (avg / 100) * circumference;
+      const arc = document.getElementById("gaugeArc");
+      arc.style.strokeDashoffset = offset.toFixed(2);
+      arc.style.stroke = barColor(avg);
+      document.getElementById("scoreNum").textContent = avg;
+
+      // Tier
+      const badge = document.getElementById("tierBadge");
+      const title = document.getElementById("tierTitle");
+      const desc = document.getElementById("tierDesc");
+      if (avg >= 80) {
+        badge.className = "tier-badge tier-ready";
+        badge.textContent = "Ready to Scale";
+        title.textContent = "Green light for AI Max & Demand Gen";
+        desc.textContent = "Your signal and feed foundation are strong enough to test automated scaling safely.";
+      } else if (avg >= 55) {
+        badge.className = "tier-badge tier-warn";
+        badge.textContent = "Fix Signal First";
+        title.textContent = "Tighten 1-2 gaps before scaling";
+        desc.textContent = "Switching on full automation now risks paying for low-margin or cold search queries.";
+      } else {
+        badge.className = "tier-badge tier-risk";
+        badge.textContent = "High Leak Risk";
+        title.textContent = "Pause expansion & rebuild basics";
+        desc.textContent = "Automation amplifies messy feeds and thin conversion tracking. Fix inputs first.";
+      }
+
+      // Estimated spend at risk (ranges roughly 5% to 36%)
+      const riskPct = Math.max(0.05, Math.min(0.38, (105 - avg) * 0.0048));
+      const monthlyRisk = spend * riskPct;
+      document.getElementById("riskVal").textContent = money(monthlyRisk);
+      document.getElementById("upsideVal").textContent = money(monthlyRisk * 12);
+
+      // Bars
+      barsContainer.innerHTML = scores.map(item => `
+        <div class="bar-item">
+          <div class="bar-head"><span>${item.tag}</span><span>${item.score}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${item.score}%;background:${barColor(item.score)};"></div></div>
+        </div>
+      `).join("");
+
+      // Top 2 priority fixes
+      const weakest = [...scores].sort((a, b) => a.score - b.score).slice(0, 2);
+      if (weakest[0].score === 100) {
+        fixList.innerHTML = "<li>All 5 pillars look strong. Focus next on creative velocity for Demand Gen & YouTube Shopping.</li>";
+      } else {
+        fixList.innerHTML = weakest.filter(w => w.score < 100).map(w => `<li><strong>${w.tag}:</strong> ${w.fix}</li>`).join("");
+      }
+    }
+
+    spendSlider.addEventListener("input", updateResults);
+
+    document.getElementById("gateForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("gateEmail");
+      const msg = document.getElementById("gateMsg");
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = "gate-msg err";
+        msg.textContent = "Please enter a valid work email address.";
+        return;
+      }
+      const score = document.getElementById("scoreNum").textContent;
+      msg.className = "gate-msg ok";
+      msg.textContent = `Demo confirmed: score (${score}/100) and roadmap prepared for ${email}. No external email was sent in preview mode.`;
+      input.value = "";
+    });
+
+    renderQuestions();
+    updateResults();
+  </script>
+</body>
+</html>

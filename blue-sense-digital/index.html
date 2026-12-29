@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P&L Contribution Margin & Next-Dollar Allocation Calculator | Blue Sense Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #0362d1;
+      --blue-hover: #0252b0;
+      --navy: #0b1220;
+      --navy-2: #121c30;
+      --stone: #f4f2ec;
+      --stone-2: #ebe8e0;
+      --stone-3: #ded9cc;
+      --ink: #0b0f16;
+      --ink-soft: #4b5563;
+      --ink-mute: #6b7280;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--stone);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Dark editorial header so white logo pops crisply */
+    .topbar-wrap {
+      background: var(--navy);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .topbar {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      height: 34px;
+      width: auto;
+      max-width: 185px;
+      object-fit: contain;
+      display: block;
+    }
+    .top-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 20px 38px;
+    }
+
+    .hero {
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--blue);
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0 0 8px;
+      max-width: 820px;
+    }
+    .hero p {
+      margin: 0;
+      font-size: clamp(14px, 1.5vw, 15.5px);
+      color: var(--ink-soft);
+      max-width: 760px;
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Input card */
+    .panel-light {
+      background: var(--white);
+      border: 1px solid var(--stone-3);
+      border-radius: 16px;
+      padding: 20px;
+      min-width: 0;
+      box-shadow: 0 2px 10px rgba(11, 18, 32, 0.04);
+    }
+
+    .preset-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-mute);
+      margin-bottom: 8px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--stone-3);
+      background: var(--stone);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .preset-btn:hover { border-color: var(--blue); }
+    .preset-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .ctrl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+    .ctrl {
+      min-width: 0;
+    }
+    .ctrl.full { grid-column: 1 / -1; }
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .ctrl-head label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .ctrl-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 7px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--stone-2);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 6px rgba(3, 98, 209, 0.35);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 6px rgba(3, 98, 209, 0.35);
+    }
+
+    /* Dark P&L verdict panel */
+    .panel-dark {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 20px;
+      min-width: 0;
+      box-shadow: 0 12px 30px rgba(11, 18, 32, 0.16);
+    }
+    .verdict-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .verdict-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .st-good { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .st-warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .st-risk { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .big-metric {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.06;
+      margin: 0 0 6px;
+    }
+    .big-sub {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--navy-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      min-width: 0;
+    }
+    .kpi .k-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .kpi .k-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 800;
+      color: var(--white);
+    }
+    .kpi .k-val.green { color: #6ee7b7; }
+    .kpi .k-val.amber { color: #fcd34d; }
+    .kpi .k-val.red { color: #fca5a5; }
+
+    /* Waterfall breakdown */
+    .wf-box {
+      background: var(--navy-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .wf-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin: 0 0 10px;
+    }
+    .wf-row {
+      margin-bottom: 8px;
+    }
+    .wf-row:last-child { margin-bottom: 0; }
+    .wf-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      color: #e2e8f0;
+      gap: 8px;
+    }
+    .wf-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .wf-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Allocation callout */
+    .alloc-box {
+      border-left: 3px solid var(--blue);
+      background: rgba(3, 98, 209, 0.14);
+      padding: 11px 13px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+    .alloc-box strong { color: #ffffff; }
+
+    /* Lead gate */
+    .gate {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .gate h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 0 0 3px;
+    }
+    .gate p {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gate-input {
+      flex: 1 1 180px;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .gate-input:focus { border-color: var(--blue); }
+    .gate-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: none;
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .gate-btn:hover { background: var(--blue-hover); }
+    .gate-msg {
+      display: none;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .gate-msg.ok { display: block; color: #047857; }
+    .gate-msg.err { display: block; color: #b91c1c; }
+
+    .preview-foot {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-mute);
+      padding-top: 16px;
+      border-top: 1px solid var(--stone-3);
+    }
+
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 16px 16px 28px; }
+      .panel-light, .panel-dark { padding: 16px; }
+      .ctrl-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .gate-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./logo.png" alt="Blue Sense Digital logo">
+      </div>
+      <div class="top-tag">P&amp;L Growth Model</div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Judged By The P&amp;L, Not Platform ROAS</span>
+      <h1>Contribution Margin &amp; Next-Dollar Spend Calculator</h1>
+      <p>Model your real new-customer profit after COGS, fulfillment, and ad spend to answer one question: where does your next $10k/mo actually belong?</p>
+    </section>
+
+    <div class="grid">
+      <!-- Left: Operator inputs -->
+      <section class="panel-light">
+        <div class="preset-lbl">Portfolio Benchmark Presets</div>
+        <div class="presets">
+          <button type="button" class="preset-btn active" data-preset="apparel">$10M Apparel</button>
+          <button type="button" class="preset-btn" data-preset="supps">$15M Supplements</button>
+          <button type="button" class="preset-btn" data-preset="home">$30M Home Goods</button>
+        </div>
+
+        <div class="ctrl-grid">
+          <div class="ctrl full">
+            <div class="ctrl-head">
+              <label for="rev">Monthly Store Revenue</label>
+              <span class="ctrl-val" id="revOut">$800,000</span>
+            </div>
+            <input type="range" id="rev" min="200000" max="4000000" step="50000" value="800000">
+          </div>
+
+          <div class="ctrl full">
+            <div class="ctrl-head">
+              <label for="spend">Monthly Paid Media Spend (Meta + Google + TikTok)</label>
+              <span class="ctrl-val" id="spendOut">$160,000</span>
+            </div>
+            <input type="range" id="spend" min="20000" max="800000" step="10000" value="160000">
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="gm">Gross Margin %</label>
+              <span class="ctrl-val" id="gmOut">64%</span>
+            </div>
+            <input type="range" id="gm" min="30" max="85" step="1" value="64">
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="fulfill">Shipping &amp; Fees %</label>
+              <span class="ctrl-val" id="fulfillOut">14%</span>
+            </div>
+            <input type="range" id="fulfill" min="4" max="28" step="1" value="14">
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="aov">Average Order Value</label>
+              <span class="ctrl-val" id="aovOut">$135</span>
+            </div>
+            <input type="range" id="aov" min="40" max="500" step="5" value="135">
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="ncShare">New-Customer Rev Share</label>
+              <span class="ctrl-val" id="ncShareOut">58%</span>
+            </div>
+            <input type="range" id="ncShare" min="25" max="90" step="1" value="58">
+          </div>
+
+          <div class="ctrl full">
+            <div class="ctrl-head">
+              <label for="repeatLift">12-Mo Repeat Gross Profit per New Buyer</label>
+              <span class="ctrl-val" id="repeatLiftOut">$95</span>
+            </div>
+            <input type="range" id="repeatLift" min="0" max="350" step="5" value="95">
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Dark P&L verdict -->
+      <aside class="panel-dark">
+        <div class="verdict-top">
+          <span class="verdict-label">Monthly Contribution After Ads</span>
+          <span class="status-pill st-good" id="statusPill">Profitable to Scale</span>
+        </div>
+        <div class="big-metric" id="contribOut">$240,000/mo</div>
+        <p class="big-sub" id="bigSub">Reported MER is <strong>5.0x</strong>, which hides true acquisition efficiency. Your real new-customer CAC is <strong>$46</strong> against <strong>$68</strong> first-order gross profit.</p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-lbl">True New-Customer CAC</div>
+            <div class="k-val" id="ncCacOut">$46</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">First-Order Margin / Order</div>
+            <div class="k-val green" id="foMarginOut">$68</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Blended MER vs Break-Even</div>
+            <div class="k-val amber" id="merRatioOut">5.0x / 2.0x</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Est. CAC Payback</div>
+            <div class="k-val" id="paybackOut">Day 1</div>
+          </div>
+        </div>
+
+        <div class="wf-box">
+          <div class="wf-title">Unit Economics Waterfall (% of Revenue)</div>
+          <div id="waterfallRows"></div>
+        </div>
+
+        <div class="alloc-box" id="allocBox">
+          <strong>Next-$10k/mo Verdict:</strong> Scale profitable acquisition creative on non-brand prospecting.
+        </div>
+
+        <div class="gate">
+          <h3>Request Your Anonymised P&amp;L Audit</h3>
+          <p>Drop your email to save this model snapshot and review the exact allocation assumptions.</p>
+          <form class="gate-form" id="gateForm" novalidate>
+            <input type="email" class="gate-input" id="gateEmail" placeholder="operator@yourbrand.com" aria-label="Work email">
+            <button type="submit" class="gate-btn">Send Model</button>
+          </form>
+          <div class="gate-msg" id="gateMsg" role="status"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="preview-foot">
+      Interactive prototype built for Blue Sense Digital
+    </footer>
+  </div>
+
+  <script>
+    const PRESETS = {
+      apparel: { rev: 800000, spend: 160000, gm: 64, fulfill: 14, aov: 135, ncShare: 58, repeatLift: 95 },
+      supps:   { rev: 1250000, spend: 340000, gm: 76, fulfill: 12, aov: 85, ncShare: 45, repeatLift: 165 },
+      home:    { rev: 2500000, spend: 450000, gm: 54, fulfill: 18, aov: 310, ncShare: 72, repeatLift: 60 }
+    };
+
+    const els = {
+      rev: document.getElementById("rev"),
+      spend: document.getElementById("spend"),
+      gm: document.getElementById("gm"),
+      fulfill: document.getElementById("fulfill"),
+      aov: document.getElementById("aov"),
+      ncShare: document.getElementById("ncShare"),
+      repeatLift: document.getElementById("repeatLift")
+    };
+
+    function money(n) {
+      const sign = n < 0 ? "-" : "";
+      return sign + "$" + Math.abs(Math.round(n)).toLocaleString("en-US");
+    }
+
+    function update() {
+      const rev = Number(els.rev.value);
+      const spend = Number(els.spend.value);
+      const gmPct = Number(els.gm.value) / 100;
+      const fulPct = Number(els.fulfill.value) / 100;
+      const aov = Number(els.aov.value);
+      const ncSharePct = Number(els.ncShare.value) / 100;
+      const repeatLift = Number(els.repeatLift.value);
+
+      document.getElementById("revOut").textContent = money(rev);
+      document.getElementById("spendOut").textContent = money(spend);
+      document.getElementById("gmOut").textContent = Math.round(gmPct * 100) + "%";
+      document.getElementById("fulfillOut").textContent = Math.round(fulPct * 100) + "%";
+      document.getElementById("aovOut").textContent = money(aov);
+      document.getElementById("ncShareOut").textContent = Math.round(ncSharePct * 100) + "%";
+      document.getElementById("repeatLiftOut").textContent = money(repeatLift);
+
+      const cmBeforeAdsPct = Math.max(0.01, gmPct - fulPct);
+      const cmBeforeAds = rev * cmBeforeAdsPct;
+      const netContrib = cmBeforeAds - spend;
+      const mer = rev / spend;
+      const beMer = 1 / cmBeforeAdsPct;
+
+      const ncRev = rev * ncSharePct;
+      const ncOrders = Math.max(1, ncRev / aov);
+      const ncCac = spend / ncOrders;
+      const foMargin = aov * cmBeforeAdsPct;
+      const firstOrderProfit = foMargin - ncCac;
+
+      let paybackText = "Day 1";
+      if (firstOrderProfit < 0) {
+        if (repeatLift <= 0) {
+          paybackText = "> 12 mos";
+        } else {
+          const days = Math.round((Math.abs(firstOrderProfit) / repeatLift) * 365);
+          paybackText = days > 365 ? "> 12 mos" : `~${days} days`;
+        }
+      }
+
+      const contribEl = document.getElementById("contribOut");
+      contribEl.textContent = money(netContrib) + "/mo";
+      contribEl.style.color = netContrib >= 0 ? "#ffffff" : "#fca5a5";
+
+      document.getElementById("bigSub").innerHTML =
+        `Reported MER is <strong>${mer.toFixed(1)}x</strong>, while true new-customer CAC is <strong>${money(ncCac)}</strong> against <strong>${money(foMargin)}</strong> first-order gross profit.`;
+
+      const ncCacEl = document.getElementById("ncCacOut");
+      ncCacEl.textContent = money(ncCac);
+      ncCacEl.className = "k-val " + (firstOrderProfit >= 0 ? "green" : (firstOrderProfit + repeatLift >= 0 ? "amber" : "red"));
+
+      document.getElementById("foMarginOut").textContent = money(foMargin);
+      document.getElementById("merRatioOut").textContent = `${mer.toFixed(1)}x / ${beMer.toFixed(1)}x`;
+      document.getElementById("paybackOut").textContent = paybackText;
+
+      const status = document.getElementById("statusPill");
+      const alloc = document.getElementById("allocBox");
+      if (firstOrderProfit >= 0 && netContrib > 0) {
+        status.className = "status-pill st-good";
+        status.textContent = "Profitable First Order";
+        alloc.innerHTML = "<strong>Next-$10k/mo Verdict:</strong> Put incremental spend into net-new prospecting creative across Meta and non-brand Google Shopping while guarding first-order margin.";
+      } else if (firstOrderProfit + repeatLift >= 0 && netContrib >= 0) {
+        status.className = "status-pill st-warn";
+        status.textContent = "Retention-Dependent";
+        alloc.innerHTML = "<strong>Next-$10k/mo Verdict:</strong> Stop judging ads on blended MER alone. Your store relies on repeat orders to pay back CAC; test higher-AOV bundles or tighten brand spend leakage first.";
+      } else {
+        status.className = "status-pill st-risk";
+        status.textContent = "Margin Constrained";
+        alloc.innerHTML = "<strong>Next-$10k/mo Verdict:</strong> Hold paid media expansion. Cut wasted search/prospecting spend and improve gross margin or fulfillment efficiency before adding another $10k/mo.";
+      }
+
+      const rows = [
+        { label: "COGS", pct: Math.round((1 - gmPct) * 100), color: "#64748b" },
+        { label: "Shipping & Fees", pct: Math.round(fulPct * 100), color: "#f59e0b" },
+        { label: "Paid Media Spend", pct: Math.round((spend / rev) * 100), color: "#ef4444" },
+        { label: "Net Contribution Margin", pct: Math.round((netContrib / rev) * 100), color: netContrib >= 0 ? "#10b981" : "#ef4444" }
+      ];
+      document.getElementById("waterfallRows").innerHTML = rows.map(r => `
+        <div class="wf-row">
+          <div class="wf-head"><span>${r.label}</span><span>${r.pct}%</span></div>
+          <div class="wf-track"><div class="wf-fill" style="width:${Math.max(2, Math.min(100, Math.abs(r.pct)))}%;background:${r.color};"></div></div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = PRESETS[btn.dataset.preset];
+        Object.keys(p).forEach(k => { els[k].value = p[k]; });
+        update();
+      });
+    });
+
+    Object.values(els).forEach(el => {
+      el.addEventListener("input", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+        update();
+      });
+    });
+
+    document.getElementById("gateForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("gateEmail");
+      const msg = document.getElementById("gateMsg");
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = "gate-msg err";
+        msg.textContent = "Please enter a valid work email address.";
+        return;
+      }
+      const contrib = document.getElementById("contribOut").textContent;
+      msg.className = "gate-msg ok";
+      msg.textContent = `Demo confirmed: P&L snapshot (${contrib}) saved for ${email}. No external email was sent in preview mode.`;
+      input.value = "";
+    });
+
+    update();
+  </script>
+</body>
+</html>

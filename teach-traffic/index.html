@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agency Fee vs. In-House Google Ads Profit Calculator | Teach Traffic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #3858e9;
+      --blue-dark: #2337c8;
+      --navy: #0b0070;
+      --tint: #ecf0fa;
+      --tint-border: #cfd8f6;
+      --pink: #f83888;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --ink: #111827;
+      --ink-soft: #4b5563;
+      --ink-muted: #6b7280;
+      --bg: #f6f8fd;
+      --surface: #ffffff;
+      --line: #e2e8f4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 12px rgba(56, 88, 233, 0.06);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand img {
+      height: 40px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      display: block;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--tint);
+      color: var(--blue-dark);
+      border: 1px solid var(--tint-border);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(24px, 3.2vw, 35px);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+    .hero h1 span { color: var(--blue); }
+    .hero p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: clamp(14px, 1.5vw, 16px);
+      max-width: 740px;
+      line-height: 1.5;
+    }
+
+    /* Main grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(11, 0, 112, 0.05);
+      min-width: 0;
+    }
+
+    /* Preset pills */
+    .preset-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--tint-border);
+      background: #f8faff;
+      color: var(--navy);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .preset-btn:hover { border-color: var(--blue); }
+    .preset-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    /* Sliders */
+    .control {
+      margin-bottom: 16px;
+    }
+    .control:last-child { margin-bottom: 0; }
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+    .ctrl-head label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .ctrl-val {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+    .ctrl-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #dde4f7;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(56, 88, 233, 0.38);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(56, 88, 233, 0.38);
+    }
+
+    /* Results side */
+    .result-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .rh-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 4px;
+    }
+    .rh-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 900;
+      line-height: 1.08;
+      margin: 0 0 6px;
+    }
+    .rh-sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.4;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: #f8faff;
+      border: 1px solid var(--tint-border);
+      border-radius: 12px;
+      padding: 12px;
+      min-width: 0;
+    }
+    .kpi .k-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .kpi .k-val {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .kpi .k-val.green { color: var(--green); }
+    .kpi .k-val.pink { color: var(--pink); }
+
+    /* Visual comparison bars */
+    .compare-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      background: #fbfcff;
+    }
+    .compare-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin: 0 0 12px;
+    }
+    .cmp-row {
+      margin-bottom: 12px;
+    }
+    .cmp-row:last-child { margin-bottom: 0; }
+    .cmp-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cmp-track {
+      width: 100%;
+      height: 22px;
+      background: #edf1fb;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+    }
+    .cmp-seg-ads {
+      height: 100%;
+      background: var(--blue);
+      transition: width 0.25s ease;
+    }
+    .cmp-seg-fee {
+      height: 100%;
+      background: var(--pink);
+      transition: width 0.25s ease;
+    }
+    .cmp-seg-keep {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; }
+
+    /* Lead capture gate */
+    .gate {
+      background: var(--green-bg);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .gate h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #065f46;
+      margin: 0 0 4px;
+    }
+    .gate p {
+      margin: 0 0 11px;
+      font-size: 13px;
+      color: #047857;
+      line-height: 1.4;
+    }
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gate-input {
+      flex: 1 1 180px;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #6ee7b7;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .gate-input:focus { border-color: var(--blue); }
+    .gate-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--blue);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .gate-btn:hover { background: var(--blue-dark); }
+    .gate-msg {
+      display: none;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .gate-msg.ok { display: block; color: #065f46; }
+    .gate-msg.err { display: block; color: #b91c1c; }
+
+    .preview-foot {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 840px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 16px 28px; }
+      .card { padding: 16px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .gate-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./logo.svg" alt="Teach Traffic logo">
+      </div>
+      <div class="badge">Interactive Ad-Spend Maths</div>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">The Maths Nobody At The Agency Will Do With You</span>
+      <h1>Agency Fee vs. <span>In-House Google Ads</span> Calculator</h1>
+      <p>Plug in your monthly ad budget, agency retainer, and typical lead cost to see how much cash stays in your business when you run paid traffic in-house.</p>
+    </section>
+
+    <div class="grid">
+      <!-- Inputs -->
+      <section class="card">
+        <div class="preset-label">Quick Business Preset</div>
+        <div class="presets">
+          <button type="button" class="preset-btn active" data-preset="dentist">Dentist</button>
+          <button type="button" class="preset-btn" data-preset="lawyer">Law Firm</button>
+          <button type="button" class="preset-btn" data-preset="trades">Trades / HVAC</button>
+          <button type="button" class="preset-btn" data-preset="clinic">Health Clinic</button>
+        </div>
+
+        <div class="control">
+          <div class="ctrl-head">
+            <label for="adSpend">Monthly Google Ads Spend</label>
+            <span class="ctrl-val" id="adSpendVal">$4,000/mo</span>
+          </div>
+          <input type="range" id="adSpend" min="1000" max="25000" step="500" value="4000">
+          <div class="ctrl-hint">Cash going directly to Google clicks.</div>
+        </div>
+
+        <div class="control">
+          <div class="ctrl-head">
+            <label for="agencyFee">Monthly Agency Management Fee</label>
+            <span class="ctrl-val" id="agencyFeeVal">$1,500/mo</span>
+          </div>
+          <input type="range" id="agencyFee" min="500" max="6000" step="100" value="1500">
+          <div class="ctrl-hint">Retainer paid on top of your ad budget.</div>
+        </div>
+
+        <div class="control">
+          <div class="ctrl-head">
+            <label for="cpl">Average Cost Per Lead (CPL)</label>
+            <span class="ctrl-val" id="cplVal">$80</span>
+          </div>
+          <input type="range" id="cpl" min="20" max="350" step="5" value="80">
+          <div class="ctrl-hint">Typical cost for one phone call or form enquiry.</div>
+        </div>
+
+        <div class="control">
+          <div class="ctrl-head">
+            <label for="closeRate">Lead-to-Client Close Rate</label>
+            <span class="ctrl-val" id="closeRateVal">25%</span>
+          </div>
+          <input type="range" id="closeRate" min="5" max="60" step="1" value="25">
+        </div>
+
+        <div class="control">
+          <div class="ctrl-head">
+            <label for="clientVal">Average Client Value</label>
+            <span class="ctrl-val" id="clientValOut">$1,200</span>
+          </div>
+          <input type="range" id="clientVal" min="250" max="10000" step="50" value="1200">
+        </div>
+      </section>
+
+      <!-- Live results -->
+      <aside class="card">
+        <div class="result-hero">
+          <div class="rh-label">Annual Agency Fee Kept In Your Business</div>
+          <div class="rh-num" id="annualSaved">$18,000/yr</div>
+          <p class="rh-sub" id="heroSummary">Reinvesting that retainer buys <strong>225 extra leads</strong> a year (about <strong>56 new clients</strong>).</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-lbl">Agency Fee % of Total Cost</div>
+            <div class="k-val pink" id="feePct">27%</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Extra Revenue if Reinvested</div>
+            <div class="k-val green" id="extraRev">$67,500/yr</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Agency Break-Even Clients/mo</div>
+            <div class="k-val" id="beAgency">4.6</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">In-House Break-Even Clients/mo</div>
+            <div class="k-val green" id="beInHouse">3.3</div>
+          </div>
+        </div>
+
+        <div class="compare-box">
+          <h3 class="compare-title">12-Month Budget Breakdown</h3>
+
+          <div class="cmp-row">
+            <div class="cmp-head">
+              <span>With an Agency</span>
+              <span id="totAgencyLbl">$66,000 total ($48,000 clicks + $18,000 fee)</span>
+            </div>
+            <div class="cmp-track">
+              <div class="cmp-seg-ads" id="barAgAds" style="width:73%"></div>
+              <div class="cmp-seg-fee" id="barAgFee" style="width:27%"></div>
+            </div>
+          </div>
+
+          <div class="cmp-row">
+            <div class="cmp-head">
+              <span>In-House (Same Budget)</span>
+              <span id="totInHouseLbl">$48,000 clicks + $18,000 kept or reinvested</span>
+            </div>
+            <div class="cmp-track">
+              <div class="cmp-seg-ads" id="barInAds" style="width:73%"></div>
+              <div class="cmp-seg-keep" id="barInKeep" style="width:27%"></div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <span class="leg-item"><span class="swatch" style="background:var(--blue)"></span>Ad Clicks</span>
+            <span class="leg-item"><span class="swatch" style="background:var(--pink)"></span>Agency Fee</span>
+            <span class="leg-item"><span class="swatch" style="background:var(--green)"></span>Saved / Reinvested</span>
+          </div>
+        </div>
+
+        <div class="gate">
+          <h3>Email Me My Custom Breakdown</h3>
+          <p>Get this side-by-side calculation plus a quick checklist of the sneaky Google Ads settings to switch off first.</p>
+          <form class="gate-form" id="gateForm" novalidate>
+            <input type="email" class="gate-input" id="gateEmail" placeholder="you@yourbusiness.com" aria-label="Email address">
+            <button type="submit" class="gate-btn">Send Breakdown</button>
+          </form>
+          <div class="gate-msg" id="gateMsg" role="status"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="preview-foot">
+      Interactive prototype built for Teach Traffic
+    </footer>
+  </div>
+
+  <script>
+    const PRESETS = {
+      dentist: { adSpend: 4000, agencyFee: 1500, cpl: 80, closeRate: 25, clientVal: 1200 },
+      lawyer:  { adSpend: 7500, agencyFee: 2200, cpl: 185, closeRate: 20, clientVal: 3500 },
+      trades:  { adSpend: 5000, agencyFee: 1600, cpl: 65, closeRate: 30, clientVal: 950 },
+      clinic:  { adSpend: 3500, agencyFee: 1200, cpl: 70, closeRate: 28, clientVal: 850 }
+    };
+
+    const inputs = {
+      adSpend: document.getElementById("adSpend"),
+      agencyFee: document.getElementById("agencyFee"),
+      cpl: document.getElementById("cpl"),
+      closeRate: document.getElementById("closeRate"),
+      clientVal: document.getElementById("clientVal")
+    };
+
+    function fmt(n) {
+      return "$" + Math.round(n).toLocaleString("en-US");
+    }
+
+    function update() {
+      const spend = Number(inputs.adSpend.value);
+      const fee = Number(inputs.agencyFee.value);
+      const cpl = Number(inputs.cpl.value);
+      const closePct = Number(inputs.closeRate.value) / 100;
+      const val = Number(inputs.clientVal.value);
+
+      document.getElementById("adSpendVal").textContent = fmt(spend) + "/mo";
+      document.getElementById("agencyFeeVal").textContent = fmt(fee) + "/mo";
+      document.getElementById("cplVal").textContent = fmt(cpl);
+      document.getElementById("closeRateVal").textContent = Math.round(closePct * 100) + "%";
+      document.getElementById("clientValOut").textContent = fmt(val);
+
+      const annualSpend = spend * 12;
+      const annualFee = fee * 12;
+      const totalWithAgency = annualSpend + annualFee;
+      const feeShare = Math.round((annualFee / totalWithAgency) * 100);
+      const extraLeads = annualFee / cpl;
+      const extraClients = extraLeads * closePct;
+      const extraRevenue = extraClients * val;
+
+      const beAgency = (spend + fee) / val;
+      const beInHouse = spend / val;
+
+      document.getElementById("annualSaved").textContent = fmt(annualFee) + "/yr";
+      document.getElementById("heroSummary").innerHTML =
+        `Reinvesting that retainer buys <strong>${Math.round(extraLeads).toLocaleString()} extra leads</strong> a year (about <strong>${Math.round(extraClients).toLocaleString()} new clients</strong>).`;
+
+      document.getElementById("feePct").textContent = feeShare + "%";
+      document.getElementById("extraRev").textContent = fmt(extraRevenue) + "/yr";
+      document.getElementById("beAgency").textContent = beAgency.toFixed(1);
+      document.getElementById("beInHouse").textContent = beInHouse.toFixed(1);
+
+      document.getElementById("totAgencyLbl").textContent =
+        `${fmt(totalWithAgency)} total (${fmt(annualSpend)} clicks + ${fmt(annualFee)} fee)`;
+      document.getElementById("totInHouseLbl").textContent =
+        `${fmt(annualSpend)} clicks + ${fmt(annualFee)} kept or reinvested`;
+
+      const adsPct = Math.max(2, Math.min(98, 100 - feeShare));
+      document.getElementById("barAgAds").style.width = adsPct + "%";
+      document.getElementById("barAgFee").style.width = feeShare + "%";
+      document.getElementById("barInAds").style.width = adsPct + "%";
+      document.getElementById("barInKeep").style.width = feeShare + "%";
+    }
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = PRESETS[btn.dataset.preset];
+        Object.keys(p).forEach(k => { inputs[k].value = p[k]; });
+        update();
+      });
+    });
+
+    Object.values(inputs).forEach(el => {
+      el.addEventListener("input", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+        update();
+      });
+    });
+
+    document.getElementById("gateForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("gateEmail");
+      const msg = document.getElementById("gateMsg");
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = "gate-msg err";
+        msg.textContent = "Please enter a valid email address.";
+        return;
+      }
+      const saved = document.getElementById("annualSaved").textContent;
+      msg.className = "gate-msg ok";
+      msg.textContent = `Demo confirmed: ${saved} savings breakdown ready for ${email}. No external email was sent in preview mode.`;
+      input.value = "";
+    });
+
+    update();
+  </script>
+</body>
+</html>
