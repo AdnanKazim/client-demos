@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 Retirement &amp; Legacy Readiness Check | Financial Enhancement Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cardo:wght@700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky: #6ec1e4;
+      --navy: #0f3c5c;
+      --navy-deep: #092940;
+      --navy-soft: #eaf4fa;
+      --green: #41a855;
+      --green-soft: #eaf6ec;
+      --amber: #f7a92d;
+      --amber-dark: #a66a06;
+      --amber-soft: #fef6e7;
+      --bg: #f5f9fc;
+      --surface: #ffffff;
+      --text: #1c2f3f;
+      --muted: #566b7d;
+      --line: #d9e6f0;
+      --risk: #c24b3d;
+      --radius: 15px;
+      --shadow: 0 12px 32px rgba(15, 60, 92, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cardo', Georgia, serif;
+      margin: 0;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    /* Header */
+    .header {
+      background: #fff;
+      border-bottom: 2px solid var(--sky);
+    }
+    .header-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand img {
+      height: 40px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+      display: block;
+    }
+    .tagline-pill {
+      background: var(--navy-soft);
+      border: 1px solid #bfdcf0;
+      color: var(--navy);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .tagline-pill strong { color: var(--green); }
+
+    /* Shell */
+    .shell {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 36px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-copy {
+      width: 100%;
+      max-width: 730px;
+      min-width: 0;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--navy);
+      background: rgba(110, 193, 228, 0.25);
+      border: 1px solid var(--sky);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+      line-height: 1.08;
+      margin-bottom: 7px;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+    }
+    .anniv-badge {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      border-left: 4px solid var(--amber);
+    }
+    .anniv-badge strong { color: var(--sky); display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.92fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 21px;
+      min-width: 0;
+      width: 100%;
+    }
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 13px;
+    }
+    .card-title h2 { font-size: 1.32rem; }
+    .pill-mini {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--navy);
+      background: var(--navy-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Horizon Selector */
+    .horizon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .hz-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 46px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #f9fcfe;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .hz-btn:hover { border-color: var(--sky); }
+    .hz-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 60, 92, 0.2);
+    }
+
+    /* Slider */
+    .slider-block {
+      background: #f5f9fc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 18px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .slider-head label { font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+    .slider-val { font-size: 1.05rem; font-weight: 900; color: var(--navy); }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--sky) var(--pct, 40%), #d3e1ec var(--pct, 40%), #d3e1ec 100%);
+      padding: 10px 0;
+      min-height: 28px;
+      background-clip: content-box;
+      cursor: pointer;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid var(--navy);
+      box-shadow: 0 2px 6px rgba(15, 60, 92, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid var(--navy);
+      box-shadow: 0 2px 6px rgba(15, 60, 92, 0.25);
+      cursor: pointer;
+    }
+    .slider-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Pillar Groups */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .pillar-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px;
+      background: #fff;
+    }
+    .pillar-box h3 {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .pillar-box h3 span {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+    .chk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 6px;
+      min-height: 44px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .chk-row:hover { background: var(--navy-soft); }
+    .chk-row input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .chk-row span {
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    /* Results Column */
+    .results {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 16px;
+    }
+    .score-banner {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 124px) minmax(0, 1fr);
+      gap: 15px;
+      align-items: center;
+    }
+    .radial-wrap { width: 100%; max-width: 124px; margin: 0 auto; }
+    .radial-wrap svg { width: 100%; max-width: 100%; height: auto; display: block; }
+    .score-copy small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sky);
+      margin-bottom: 4px;
+    }
+    .score-copy h3 { color: #fff; font-size: 1.32rem; margin-bottom: 4px; }
+    .score-copy p { margin: 0; font-size: 0.83rem; color: #d5e6f3; }
+
+    /* Heatmap Bars */
+    .heat-list { display: flex; flex-direction: column; gap: 11px; }
+    .heat-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .heat-tag {
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .heat-track {
+      height: 11px;
+      width: 100%;
+      background: #e7eff6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .heat-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease, background-color 0.3s ease;
+    }
+
+    /* Priorities */
+    .prio-list { display: flex; flex-direction: column; gap: 9px; }
+    .prio-item {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--amber);
+      background: #fff;
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+    }
+    .prio-item.urgent { border-left-color: var(--risk); background: #fff9f8; }
+    .prio-item.good { border-left-color: var(--green); background: var(--green-soft); }
+    .prio-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 2px;
+      flex-wrap: wrap;
+    }
+    .prio-head strong { font-size: 0.87rem; color: var(--navy); }
+    .prio-head span {
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-dark);
+    }
+    .prio-item.urgent .prio-head span { color: var(--risk); }
+    .prio-item.good .prio-head span { color: var(--green); }
+    .prio-item p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+    /* Gate */
+    .gate h3 { font-size: 1.2rem; margin-bottom: 3px; }
+    .gate p { margin: 0 0 10px; font-size: 0.82rem; color: var(--muted); }
+    .gate-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .gate-input {
+      flex: 1 1 180px;
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 13px;
+      border: 1.5px solid #bfd3e3;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .gate-input:focus { outline: none; border-color: var(--navy); }
+    .gate-btn {
+      appearance: none;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 9px;
+      background: var(--green);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .gate-btn:hover { background: #358d46; }
+    .gate-err { margin-top: 7px; font-size: 0.8rem; color: var(--risk); display: none; }
+    .gate-ok {
+      margin-top: 10px;
+      background: var(--green-soft);
+      border: 1px solid #b5dec0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #1f5c2c;
+      display: none;
+    }
+    .gate-note { font-size: 0.72rem; color: var(--muted); margin-top: 7px; }
+
+    .footer {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 20px 30px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .footer strong { color: var(--navy); }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+      .results { position: static; }
+    }
+    @media (max-width: 767px) {
+      .shell { padding: 18px 16px 28px; }
+      .header-inner { padding: 12px 16px; }
+      .card, .score-banner { padding: 16px; }
+      .horizon-grid, .pillar-grid { grid-template-columns: 1fr; }
+      .score-banner { grid-template-columns: 1fr; text-align: center; }
+      .gate-btn { width: 100%; }
+      .footer { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./logo.png" alt="Financial Enhancement Group logo">
+      </div>
+      <div class="tagline-pill">27+ Years · <strong>We Help Reduce Financial Regrets</strong></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">2027 Pre-Retiree Checklist</span>
+        <h1>2027 Retirement &amp; Legacy Readiness Check</h1>
+        <p>Spot tax, income, healthcare, and Letter of Instruction blind spots before 2027 arrives. Toggle the items you already have dialed in to see your live Gap Heatmap and ranked regret-reduction priorities.</p>
+      </div>
+      <div class="anniv-badge">
+        <strong>Est. 1997 · Indiana &amp; Nationwide</strong>
+        4-Pillar Fiduciary Readiness Tool
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- Left Inputs -->
+      <div class="card">
+        <div class="card-title">
+          <h2>Your 2027 Profile &amp; Pillar Audit</h2>
+          <span class="pill-mini" id="checkedSummary">5 of 12 complete</span>
+        </div>
+
+        <div class="horizon-grid" role="radiogroup" aria-label="Retirement horizon">
+          <button type="button" class="hz-btn" data-hz="retired" role="radio" aria-checked="false">Already Retired</button>
+          <button type="button" class="hz-btn active" data-hz="near" role="radio" aria-checked="true">1–3 Years Out</button>
+          <button type="button" class="hz-btn" data-hz="mid" role="radio" aria-checked="false">4–10 Years Out</button>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-head">
+            <label for="estateSlider">Estimated Household Investable &amp; Estate Value</label>
+            <span class="slider-val" id="estateOut">$1,250,000</span>
+          </div>
+          <input type="range" id="estateSlider" min="250000" max="4000000" step="50000" value="1250000">
+          <div class="slider-bounds"><span>$250K</span><span>$4.0M</span></div>
+        </div>
+
+        <div class="pillar-grid" id="pillarGrid"></div>
+      </div>
+
+      <!-- Right Live Outputs -->
+      <aside class="results" aria-live="polite">
+        <div class="score-banner">
+          <div class="radial-wrap">
+            <svg viewBox="0 0 120 120" role="img" aria-label="2027 readiness percentage">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="11" />
+              <circle id="radialArc" cx="60" cy="60" r="48" fill="none" stroke="#6ec1e4" stroke-width="11"
+                stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="150"
+                transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 0.4s ease, stroke 0.3s ease;" />
+              <text x="60" y="65" text-anchor="middle" font-family="Lato, sans-serif" font-size="25" font-weight="900" fill="#fff" id="pctText">42%</text>
+            </svg>
+          </div>
+          <div class="score-copy">
+            <small id="horizonReadout">1–3 Years Out · 2027 Readiness</small>
+            <h3 id="scoreHeadline">Room to Trim Tax &amp; Legacy Regrets</h3>
+            <p id="scoreDesc">Tightening your two weakest pillars before 2027 helps safeguard cash flow and ease future transitions.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:10px;">
+            <h2>2027 Gap Heatmap</h2>
+          </div>
+          <div class="heat-list" id="heatList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:10px;">
+            <h2>Regret-Reduction Priorities</h2>
+          </div>
+          <div class="prio-list" id="prioList"></div>
+        </div>
+
+        <div class="card gate">
+          <h3>Unlock Your 2027 Checklist &amp; LOI Guide</h3>
+          <p>Receive a personalized copy of your Gap Heatmap plus FEG’s Letter of Instruction worksheet.</p>
+          <form class="gate-form" id="emailForm" novalidate>
+            <input type="email" class="gate-input" id="emailInput" placeholder="name@household.com" aria-label="Email address" required>
+            <button type="submit" class="gate-btn">Get 2027 Guide</button>
+          </form>
+          <div class="gate-err" id="gateErr">Please enter a valid email address.</div>
+          <div class="gate-ok" id="gateOk"></div>
+          <div class="gate-note">Demo preview: no external network calls are made and no data is stored.</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Interactive prototype built for <strong>Financial Enhancement Group</strong></span>
+    <span>Educational readiness checklist only — not investment, tax, or legal advice.</span>
+  </footer>
+
+  <script>
+    const PILLARS = [
+      {
+        id: 'tax',
+        name: 'Tax & RMD Review',
+        items: [
+          { id: 't1', label: 'Roth conversion & bracket map modeled for 2027+' },
+          { id: 't2', label: 'RMD timing & QCD giving strategy reviewed' },
+          { id: 't3', label: 'Capital gains & tax-loss harvesting coordinated' }
+        ],
+        action: (hz, est) => hz === 'mid'
+          ? `Run a multi-year Roth conversion projection on your ${fmtShort(est)} household balance while brackets remain favorable.`
+          : `Map projected RMDs and IRMAA thresholds so surprise tax spikes do not erode your ${fmtShort(est)} retirement nest egg.`
+      },
+      {
+        id: 'income',
+        name: 'Income & Cashflow Buffer',
+        items: [
+          { id: 'i1', label: '12–24 months of spending held outside equities' },
+          { id: 'i2', label: 'Social Security & pension claiming age finalized' },
+          { id: 'i3', label: 'Written monthly "paycheck" withdrawal plan set' }
+        ],
+        action: (hz) => hz === 'retired'
+          ? 'Verify your near-term cash bucket so market dips never force selling stocks for monthly living costs.'
+          : 'Lock in your Social Security claiming sequence and build a 1–2 year liquid income buffer prior to stopping work.'
+      },
+      {
+        id: 'estate',
+        name: 'Estate & Letter of Instruction',
+        items: [
+          { id: 'e1', label: 'Will, trust & POA docs updated in last 5 years' },
+          { id: 'e2', label: 'Letter of Instruction written for spouse/heirs' },
+          { id: 'e3', label: 'IRA, 401(k) & insurance beneficiaries audited' }
+        ],
+        action: (_, est) => `Draft or update your Letter of Instruction alongside beneficiary designations covering your ${fmtShort(est)} estate.`
+      },
+      {
+        id: 'health',
+        name: 'Healthcare & Long-Term Care',
+        items: [
+          { id: 'h1', label: 'Medicare Part B/D & IRMAA surcharges projected' },
+          { id: 'h2', label: 'HSA funding or drawdown strategy coordinated' },
+          { id: 'h3', label: 'Long-term care funding risk stress-tested' }
+        ],
+        action: (hz) => hz === 'mid'
+          ? 'Stress-test long-term care scenarios now while more self-funding and policy choices are available.'
+          : 'Review Medicare/IRMAA brackets and confirm a dedicated healthcare & caregiving funding plan for both spouses.'
+      }
+    ];
+
+    const HZ_LABELS = {
+      retired: 'Already Retired',
+      near: '1–3 Years Out',
+      mid: '4–10 Years Out'
+    };
+
+    let horizon = 'near';
+    const checked = new Set(['t1', 'i2', 'i3', 'e1', 'h2']);
+
+    const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    const fmtShort = (n) => n >= 1000000 ? `$${(n / 1000000).toFixed(2).replace(/\.00$/, '')}M` : `$${Math.round(n / 1000)}K`;
+
+    const estateSlider = document.getElementById('estateSlider');
+    const estateOut = document.getElementById('estateOut');
+    const pillarGrid = document.getElementById('pillarGrid');
+    const heatList = document.getElementById('heatList');
+    const prioList = document.getElementById('prioList');
+    const radialArc = document.getElementById('radialArc');
+    const pctText = document.getElementById('pctText');
+    const checkedSummary = document.getElementById('checkedSummary');
+    const horizonReadout = document.getElementById('horizonReadout');
+    const scoreHeadline = document.getElementById('scoreHeadline');
+    const scoreDesc = document.getElementById('scoreDesc');
+
+    function renderPillars() {
+      pillarGrid.innerHTML = PILLARS.map(p => {
+        const doneCount = p.items.filter(i => checked.has(i.id)).length;
+        return `
+          <div class="pillar-box">
+            <h3>${p.name} <span>${doneCount}/${p.items.length}</span></h3>
+            ${p.items.map(item => `
+              <label class="chk-row">
+                <input type="checkbox" data-iid="${item.id}" ${checked.has(item.id) ? 'checked' : ''}>
+                <span>${item.label}</span>
+              </label>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+
+      pillarGrid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) checked.add(cb.dataset.iid);
+          else checked.delete(cb.dataset.iid);
+          renderPillars();
+          updateOutputs();
+        });
+      });
+    }
+
+    function updateOutputs() {
+      const est = Number(estateSlider.value);
+      const sliderPct = ((est - Number(estateSlider.min)) / (Number(estateSlider.max) - Number(estateSlider.min))) * 100;
+      estateSlider.style.setProperty('--pct', `${sliderPct}%`);
+      estateOut.textContent = fmt(est);
+
+      const totalItems = PILLARS.reduce((s, p) => s + p.items.length, 0);
+      const doneTotal = checked.size;
+      const pct = Math.round((doneTotal / totalItems) * 100);
+
+      checkedSummary.textContent = `${doneTotal} of ${totalItems} complete`;
+      horizonReadout.textContent = `${HZ_LABELS[horizon]} · 2027 Readiness`;
+      pctText.textContent = `${pct}%`;
+
+      const circ = 301.59;
+      radialArc.style.strokeDashoffset = (circ - (pct / 100) * circ).toFixed(2);
+
+      let arcColor = '#f7a92d', hl = 'Key Regret Risks to Close Soon', ds = 'Tighten your lowest-scoring pillars before 2027 to improve tax efficiency and family clarity.';
+      if (pct >= 80) {
+        arcColor = '#41a855';
+        hl = 'Well Positioned for 2027';
+        ds = 'Strong coordination across income, taxes, healthcare, and legacy. Focus on annual fine-tuning.';
+      } else if (pct >= 50) {
+        arcColor = '#6ec1e4';
+        hl = 'Solid Foundation — Close the Gaps';
+        ds = 'You are halfway to full coordination. Prioritizing your weakest pillar delivers outsized peace of mind.';
+      } else if (pct < 30) {
+        arcColor = '#e06c5c';
+        hl = 'High Opportunity to Reduce Regrets';
+        ds = 'Several retirement transitions are still unmapped. Tackle the top urgency cards below one step at a time.';
+      }
+      radialArc.setAttribute('stroke', arcColor);
+      scoreHeadline.textContent = hl;
+      scoreDesc.textContent = ds;
+
+      // Heatmap
+      const scored = PILLARS.map(p => {
+        const c = p.items.filter(i => checked.has(i.id)).length;
+        const pPct = Math.round((c / p.items.length) * 100);
+        return { ...p, done: c, pct: pPct };
+      });
+
+      heatList.innerHTML = scored.map(p => {
+        let color = '#c24b3d', bg = '#fdeceb', lbl = 'Action Needed';
+        if (p.pct === 100) { color = '#41a855'; bg = '#eaf6ec'; lbl = 'Strong'; }
+        else if (p.pct >= 66) { color = '#2a8ab5'; bg = '#e7f4fa'; lbl = 'On Track'; }
+        else if (p.pct >= 33) { color = '#d98c12'; bg = '#fef6e7'; lbl = 'Gap Found'; }
+        return `
+          <div>
+            <div class="heat-meta">
+              <span>${p.name}</span>
+              <span class="heat-tag" style="color:${color};background:${bg};">${lbl} · ${p.done}/${p.items.length}</span>
+            </div>
+            <div class="heat-track">
+              <div class="heat-fill" style="width:${Math.max(8, p.pct)}%; background:${color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Ranked Priorities
+      const ranked = [...scored].sort((a, b) => a.pct - b.pct);
+      const open = ranked.filter(p => p.pct < 100).slice(0, 3);
+      if (!open.length) {
+        prioList.innerHTML = `
+          <div class="prio-item good">
+            <div class="prio-head"><strong>All 4 Pillars Dialed In</strong><span>Ready</span></div>
+            <p>Schedule an annual 2027 tax-bracket and beneficiary checkup to keep everything current as laws evolve.</p>
+          </div>
+        `;
+      } else {
+        prioList.innerHTML = open.map((p, idx) => {
+          const urgent = p.pct === 0 || (idx === 0 && p.pct < 66);
+          const estWeight = est >= 1500000 && p.id === 'tax' ? 'High Tax Impact' : urgent ? 'Priority #1' : `Priority #${idx + 1}`;
+          return `
+            <div class="prio-item ${urgent ? 'urgent' : ''}">
+              <div class="prio-head">
+                <strong>${p.name}</strong>
+                <span>${estWeight}</span>
+              </div>
+              <p>${p.action(horizon, est)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    document.querySelectorAll('.hz-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        horizon = btn.dataset.hz;
+        document.querySelectorAll('.hz-btn').forEach(b => {
+          const active = b.dataset.hz === horizon;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-checked', active);
+        });
+        updateOutputs();
+      });
+    });
+
+    estateSlider.addEventListener('input', updateOutputs);
+
+    document.getElementById('emailForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('emailInput');
+      const err = document.getElementById('gateErr');
+      const ok = document.getElementById('gateOk');
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        err.style.display = 'block';
+        ok.style.display = 'none';
+        input.focus();
+        return;
+      }
+      err.style.display = 'none';
+      ok.innerHTML = `<strong>2027 Guide unlocked for ${email} (demo mode):</strong> Summary saved at <strong>${pctText.textContent}</strong> readiness (${HZ_LABELS[horizon]}, ${estateOut.textContent} estate profile).`;
+      ok.style.display = 'block';
+      input.value = '';
+    });
+
+    renderPillars();
+    updateOutputs();
+  </script>
+</body>
+</html>

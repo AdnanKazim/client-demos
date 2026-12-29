@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LA Probate Net Proceeds &amp; Timeline Estimator | Bill Gross, the LA Probate Expert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #021b3d;
+      --navy-mid: #0a2a57;
+      --navy-soft: #eef2f7;
+      --gold: #d6a85a;
+      --gold-dark: #a67a2e;
+      --gold-soft: #f9f2e4;
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #162233;
+      --muted: #586578;
+      --line: #e4dfd5;
+      --green: #1d6448;
+      --red: #9b3a32;
+      --radius: 14px;
+      --shadow: 0 12px 34px rgba(2, 27, 61, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      margin: 0;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      color: #fff;
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gold);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #1f3d35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-copy strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #fff;
+      letter-spacing: 0.01em;
+    }
+    .brand-copy span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .loc-chip {
+      font-size: 0.78rem;
+      color: #e9e2d4;
+      border: 1px solid rgba(214, 168, 90, 0.5);
+      background: rgba(214, 168, 90, 0.12);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* Main */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 36px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-copy {
+      width: 100%;
+      max-width: 740px;
+      min-width: 0;
+    }
+    .kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .hero h1 {
+      font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.04;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+    }
+    .statute-pill {
+      background: var(--gold-soft);
+      border: 1px solid #e1cfa9;
+      color: var(--navy);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .statute-pill strong { color: var(--gold-dark); display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      min-width: 0;
+      width: 100%;
+    }
+    .panel-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .panel-title span {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+    }
+
+    /* Controls */
+    .control {
+      margin-bottom: 17px;
+    }
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .control-head label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .val-readout {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy-mid);
+      background: var(--navy-soft);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+    .control-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy) var(--pct, 50%), #e1dcd1 var(--pct, 50%), #e1dcd1 100%);
+      outline: none;
+      cursor: pointer;
+      min-height: 28px;
+      background-clip: content-box;
+      padding: 10px 0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--navy);
+      box-shadow: 0 2px 8px rgba(2, 27, 61, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--navy);
+      box-shadow: 0 2px 8px rgba(2, 27, 61, 0.25);
+      cursor: pointer;
+    }
+
+    .range-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: -2px;
+    }
+
+    /* Segmented Path Selector */
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .path-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 68px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #fcfbf9;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .path-btn:hover { border-color: var(--gold); }
+    .path-btn strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+    .path-btn span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .path-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      box-shadow: 0 6px 18px rgba(2, 27, 61, 0.2);
+    }
+    .path-btn.active strong { color: #fff; }
+    .path-btn.active span { color: var(--gold); }
+
+    /* Toggle row */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #faf9f6;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .toggle-row span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .toggle-row small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Results */
+    .results-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero-kpi {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--navy);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-kpi::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), #f0cf91, var(--gold));
+    }
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .kpi-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .kpi-main-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1;
+      color: #fff;
+    }
+    .timeline-badge {
+      background: rgba(214, 168, 90, 0.18);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 9px 13px;
+      text-align: right;
+    }
+    .timeline-badge small {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #e6dac4;
+    }
+    .timeline-badge strong {
+      font-size: 1.08rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .sub-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .sub-kpi small {
+      display: block;
+      font-size: 0.72rem;
+      color: #c5d1e3;
+    }
+    .sub-kpi strong {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Waterfall Chart */
+    .chart-box {
+      width: 100%;
+    }
+    .chart-box svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Ledger Table */
+    .ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    .ledger td {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+    }
+    .ledger td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .ledger tr.neg td:last-child { color: var(--red); }
+    .ledger tr.total td {
+      border-bottom: none;
+      border-top: 2px solid var(--navy);
+      padding-top: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--navy);
+    }
+    .ledger tr.total td:last-child { color: var(--green); }
+    .ledger small { display: block; color: var(--muted); font-size: 0.74rem; font-weight: 400; }
+
+    /* IAEC Advantage Note */
+    .advantage-box {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--navy);
+    }
+    .advantage-box strong { color: var(--navy); }
+
+    /* Email Gate */
+    .gate {
+      background: var(--navy-soft);
+      border: 1px solid #cfd8e5;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .gate h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .gate p {
+      margin: 0 0 11px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gate-input {
+      flex: 1 1 200px;
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 13px;
+      border: 1.5px solid #bdc9d9;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--navy);
+    }
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .gate-btn {
+      appearance: none;
+      min-height: 46px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--gold);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .gate-btn:hover { background: var(--navy-mid); }
+    .gate-err {
+      margin-top: 7px;
+      font-size: 0.8rem;
+      color: var(--red);
+      display: none;
+    }
+    .gate-ok {
+      margin-top: 10px;
+      background: #e9f4ee;
+      border: 1px solid #b1d6c1;
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      color: #164b35;
+      display: none;
+    }
+    .gate-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    .footer {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 20px 30px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .footer strong { color: var(--navy); }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      .container { padding: 18px 16px 28px; }
+      .topbar-inner { padding: 12px 16px; }
+      .panel, .hero-kpi { padding: 16px; }
+      .path-grid { grid-template-columns: 1fr; }
+      .sub-kpis { grid-template-columns: 1fr; gap: 8px; }
+      .timeline-badge { text-align: left; }
+      .gate-btn { width: 100%; }
+      .footer { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo-badge">
+          <img src="./logo.png" alt="Bill Gross, the LA Probate Expert logo">
+        </div>
+        <div class="brand-copy">
+          <strong>Bill Gross, the LA Probate Expert</strong>
+          <span>Probate, Trust &amp; Litigation Real Estate</span>
+        </div>
+      </div>
+      <div class="loc-chip">Wilshire Blvd · Beverly Hills &amp; LA County</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="kicker">California Probate Code §10810 Estimator</span>
+        <h1>LA Probate Net Proceeds &amp; Timeline Estimator</h1>
+        <p>Model realistic gross estate value, statutory California attorney and executor fees, sale path friction, and estimated cash left for heirs — built specifically for Los Angeles County probate properties.</p>
+      </div>
+      <div class="statute-pill">
+        <strong>CA Statutory Fee Rule</strong>
+        4% / 3% / 2% / 1% on <em>gross</em> estate value
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- Left Inputs -->
+      <div class="panel">
+        <h2 class="panel-title">Estate &amp; Property Inputs <span>Adjust Live</span></h2>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="propVal">LA County Property Market Value</label>
+            <span class="val-readout" id="propValOut">$1,250,000</span>
+          </div>
+          <input type="range" id="propVal" min="400000" max="4000000" step="25000" value="1250000">
+          <div class="range-bounds"><span>$400K</span><span>$4.0M</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="mortgage">Remaining Mortgage &amp; Liens</label>
+            <span class="val-readout" id="mortgageOut">$320,000</span>
+          </div>
+          <input type="range" id="mortgage" min="0" max="2000000" step="10000" value="320000">
+          <div class="range-bounds"><span>$0</span><span>$2.0M</span></div>
+          <div class="control-hint">Note: CA statutory fees calculate on gross value before subtracting mortgages.</div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="prepBudget">Deferred Maintenance / Prep Budget</label>
+            <span class="val-readout" id="prepBudgetOut">$25,000</span>
+          </div>
+          <input type="range" id="prepBudget" min="0" max="150000" step="2500" value="25000">
+          <div class="range-bounds"><span>$0</span><span>$150K</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="otherAssets">Other Probate Assets (Cash, Auto, Accounts)</label>
+            <span class="val-readout" id="otherAssetsOut">$100,000</span>
+          </div>
+          <input type="range" id="otherAssets" min="0" max="1000000" step="10000" value="100000">
+          <div class="range-bounds"><span>$0</span><span>$1.0M</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label>Probate Sale Authority Path</label>
+          </div>
+          <div class="path-grid" role="radiogroup" aria-label="Probate sale authority path">
+            <button type="button" class="path-btn active" data-path="iaea" role="radio" aria-checked="true">
+              <strong>IAEA Full Authority</strong>
+              <span>Bill's specialty · Faster, fewer hearings, broader buyer pool</span>
+            </button>
+            <button type="button" class="path-btn" data-path="court" role="radio" aria-checked="false">
+              <strong>Court Confirmation Sale</strong>
+              <span>Overbid hearing required · Longer timeline &amp; higher carry</span>
+            </button>
+          </div>
+        </div>
+
+        <label class="toggle-row" for="waiveExecutor">
+          <div>
+            <span>Executor Waives Statutory Fee</span>
+            <small>Common when an heir serves as personal representative</small>
+          </div>
+          <input type="checkbox" id="waiveExecutor">
+        </label>
+      </div>
+
+      <!-- Right Live Outputs -->
+      <div class="results-panel" aria-live="polite">
+        <div class="hero-kpi">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-label">Estimated Net Cash to Heirs</div>
+              <div class="kpi-main-val" id="netHeirsOut">$0</div>
+            </div>
+            <div class="timeline-badge">
+              <small>Projected Timeline</small>
+              <strong id="timelineOut">9–14 Months</strong>
+            </div>
+          </div>
+          <div class="sub-kpis">
+            <div class="sub-kpi">
+              <small>Gross Probate Estate</small>
+              <strong id="grossOut">$0</strong>
+            </div>
+            <div class="sub-kpi">
+              <small>§10810 Statutory Fees</small>
+              <strong id="statFeeOut">$0</strong>
+            </div>
+            <div class="sub-kpi">
+              <small>Closing, Sale &amp; Court</small>
+              <strong id="closingOut">$0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">Estate Proceeds Waterfall <span>Gross → Net</span></h2>
+          <div class="chart-box">
+            <svg id="waterfallSvg" viewBox="0 0 600 220" role="img" aria-label="Probate net proceeds waterfall chart"></svg>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">Itemized Estimate <span>LA County Benchmarks</span></h2>
+          <table class="ledger" id="ledgerTable"></table>
+          <div class="advantage-box" id="pathAdvantage" style="margin-top:14px;"></div>
+
+          <div class="gate" style="margin-top:16px;">
+            <h3>Email This Beverly Hills Probate Net Sheet</h3>
+            <p>Receive a formatted breakdown comparing IAEA Full Authority vs. Court Confirmation timelines for this property.</p>
+            <form class="gate-form" id="emailForm" novalidate>
+              <input type="email" class="gate-input" id="emailInput" placeholder="attorney@firm.com or heir@email.com" aria-label="Email address" required>
+              <button type="submit" class="gate-btn">Send Net Sheet</button>
+            </form>
+            <div class="gate-err" id="gateErr">Please enter a valid email address.</div>
+            <div class="gate-ok" id="gateOk"></div>
+            <div class="gate-note">Demo mode only — no external request is sent and no client data is stored.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Interactive prototype built for <strong>Bill Gross, the LA Probate Expert</strong></span>
+    <span>Illustrative estimate based on CA Probate Code §10810 — not legal, tax, or appraisal advice.</span>
+  </footer>
+
+  <script>
+    const fmt = (n) => {
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+    };
+    const fmtShort = (n) => {
+      const abs = Math.abs(n);
+      const sign = n < 0 ? '-' : '';
+      if (abs >= 1000000) return `${sign}$${(abs / 1000000).toFixed(2)}M`;
+      if (abs >= 1000) return `${sign}$${Math.round(abs / 1000)}K`;
+      return `${sign}$${Math.round(abs)}`;
+    };
+
+    // Exact CA Probate Code §10810 single statutory schedule
+    function caSingleStatutoryFee(gross) {
+      let rem = Math.max(0, gross);
+      let fee = 0;
+      const tiers = [
+        { cap: 100000, rate: 0.04 },
+        { cap: 100000, rate: 0.03 },
+        { cap: 800000, rate: 0.02 },
+        { cap: 9000000, rate: 0.01 },
+        { cap: 15000000, rate: 0.005 }
+      ];
+      for (const t of tiers) {
+        if (rem <= 0) break;
+        const slice = Math.min(rem, t.cap);
+        fee += slice * t.rate;
+        rem -= slice;
+      }
+      return fee;
+    }
+
+    let salePath = 'iaea';
+
+    const propValEl = document.getElementById('propVal');
+    const mortgageEl = document.getElementById('mortgage');
+    const prepBudgetEl = document.getElementById('prepBudget');
+    const otherAssetsEl = document.getElementById('otherAssets');
+    const waiveExecEl = document.getElementById('waiveExecutor');
+
+    function paintRange(el) {
+      const min = Number(el.min);
+      const max = Number(el.max);
+      const val = Number(el.value);
+      const pct = ((val - min) / (max - min)) * 100;
+      el.style.setProperty('--pct', `${pct}%`);
+    }
+
+    function update() {
+      const propVal = Number(propValEl.value);
+      const mortgage = Number(mortgageEl.value);
+      const prep = Number(prepBudgetEl.value);
+      const otherAssets = Number(otherAssetsEl.value);
+      const waiveExec = waiveExecEl.checked;
+
+      [propValEl, mortgageEl, prepBudgetEl, otherAssetsEl].forEach(paintRange);
+
+      document.getElementById('propValOut').textContent = fmt(propVal);
+      document.getElementById('mortgageOut').textContent = fmt(mortgage);
+      document.getElementById('prepBudgetOut').textContent = fmt(prep);
+      document.getElementById('otherAssetsOut').textContent = fmt(otherAssets);
+
+      const grossEstate = propVal + otherAssets;
+      const singleFee = caSingleStatutoryFee(grossEstate);
+      const attorneyFee = singleFee;
+      const executorFee = waiveExec ? 0 : singleFee;
+      const totalStatFee = attorneyFee + executorFee;
+
+      // LA County court filing, publication, probate referee (0.1% min $75 max $10k)
+      const refereeFee = Math.min(10000, Math.max(75, grossEstate * 0.001));
+      const baseCourtCosts = 2250 + refereeFee; // filing, notice publication, certified copies
+      const extraCourtFriction = salePath === 'court' ? 6800 : 0; // extra hearing prep, overbid filings, bond/misc
+      const courtCosts = baseCourtCosts + extraCourtFriction;
+
+      // Sale & closing costs (brokerage ~5% + escrow/title/base LA transfer ~1.1% est.)
+      const saleClosingCosts = propVal * 0.061;
+      // Extra holding carry estimate for court confirmation (est. ~5 extra months property tax/ins/util)
+      const extraCarry = salePath === 'court' ? propVal * 0.0055 : 0;
+
+      const totalClosingAndCourt = saleClosingCosts + courtCosts + extraCarry;
+      const netHeirs = grossEstate - mortgage - prep - totalStatFee - totalClosingAndCourt;
+
+      const timeline = salePath === 'iaea' ? '9–14 Months' : '14–20 Months';
+      const timelineNote = salePath === 'iaea'
+        ? 'IAEA Full Authority avoids a mandatory court confirmation hearing, typically shaving 4–6 months off the LA County probate timeline and preserving buyer financing flexibility.'
+        : 'Court Confirmation adds mandatory overbid publication, 10% deposit hurdles, and extra monthly carrying costs (taxes, insurance, utilities, mortgage interest) during a 14–20 month cycle.';
+
+      document.getElementById('netHeirsOut').textContent = fmt(netHeirs);
+      document.getElementById('timelineOut').textContent = timeline;
+      document.getElementById('grossOut').textContent = fmt(grossEstate);
+      document.getElementById('statFeeOut').textContent = fmt(totalStatFee);
+      document.getElementById('closingOut').textContent = fmt(totalClosingAndCourt);
+
+      document.getElementById('pathAdvantage').innerHTML = `<strong>${salePath === 'iaea' ? 'IAEA Full Authority Advantage:' : 'Court Confirmation Impact:'}</strong> ${timelineNote}`;
+
+      // Ledger
+      const ledgerRows = [
+        { label: 'Gross Probate Estate', sub: `Property (${fmt(propVal)}) + Other Assets (${fmt(otherAssets)})`, val: fmt(grossEstate), cls: '' },
+        { label: 'Payoff of Mortgage & Liens', sub: 'Cleared directly through escrow', val: '−' + fmt(mortgage), cls: 'neg' },
+        { label: 'CA §10810 Attorney Fee', sub: '4% / 3% / 2% / 1% statutory tier schedule', val: '−' + fmt(attorneyFee), cls: 'neg' },
+        { label: 'Personal Representative Fee', sub: waiveExec ? 'Waived by executor/heir' : 'Matches statutory schedule', val: waiveExec ? '$0' : '−' + fmt(executorFee), cls: waiveExec ? '' : 'neg' },
+        { label: 'Deferred Maintenance & Prep', sub: 'Clean-out, staging, key repairs', val: '−' + fmt(prep), cls: 'neg' },
+        { label: 'Brokerage, Escrow, Title & Court', sub: salePath === 'court' ? `Includes ${fmt(extraCourtFriction + extraCarry)} est. court hearing & extra carry` : 'Est. 6.1% sale costs + referee & filing fees', val: '−' + fmt(totalClosingAndCourt), cls: 'neg' },
+        { label: 'Estimated Net Cash to Heirs', sub: `Projected distribution in ${timeline.toLowerCase()}`, val: fmt(netHeirs), cls: 'total' }
+      ];
+      document.getElementById('ledgerTable').innerHTML = ledgerRows.map(r => `
+        <tr class="${r.cls}">
+          <td>${r.label}<small>${r.sub}</small></td>
+          <td>${r.val}</td>
+        </tr>
+      `).join('');
+
+      // Waterfall SVG
+      drawWaterfall([
+        { label: 'Gross Estate', value: grossEstate, start: 0, end: grossEstate, color: '#021b3d' },
+        { label: 'Mortgage', value: -mortgage, start: grossEstate, end: grossEstate - mortgage, color: '#9b3a32' },
+        { label: '§10810 Fees', value: -totalStatFee, start: grossEstate - mortgage, end: grossEstate - mortgage - totalStatFee, color: '#b87630' },
+        { label: 'Sale & Court', value: -(totalClosingAndCourt + prep), start: grossEstate - mortgage - totalStatFee, end: netHeirs, color: '#7a5a3a' },
+        { label: 'Net to Heirs', value: netHeirs, start: 0, end: Math.max(0, netHeirs), color: netHeirs >= 0 ? '#1d6448' : '#9b3a32' }
+      ], grossEstate);
+    }
+
+    function drawWaterfall(bars, maxVal) {
+      const svg = document.getElementById('waterfallSvg');
+      const W = 600, H = 220;
+      const padL = 16, padR = 16, padT = 30, padB = 40;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const safeMax = Math.max(100000, maxVal);
+      const yFor = (v) => padT + plotH - (Math.max(0, Math.min(safeMax, v)) / safeMax) * plotH;
+      const colW = plotW / bars.length;
+      const barW = Math.min(72, colW * 0.62);
+
+      let out = '';
+      // Subtle grid lines
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (plotH / 4) * i;
+        out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e9e4da" stroke-width="1" />`;
+      }
+
+      bars.forEach((b, i) => {
+        const cx = padL + colW * i + colW / 2;
+        const x = cx - barW / 2;
+        const yTop = yFor(Math.max(b.start, b.end));
+        const yBot = yFor(Math.min(b.start, b.end));
+        const h = Math.max(4, yBot - yTop);
+
+        out += `<rect x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="6" fill="${b.color}" />`;
+        // Connector line to next bar
+        if (i < bars.length - 2) {
+          const nextX = padL + colW * (i + 1) + colW / 2 - barW / 2;
+          const cy = yFor(b.end);
+          out += `<line x1="${(x + barW).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${nextX.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="#b8afa0" stroke-width="1.2" stroke-dasharray="3 3" />`;
+        }
+        // Value label
+        const valY = Math.max(16, yTop - 8);
+        out += `<text x="${cx.toFixed(1)}" y="${valY.toFixed(1)}" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="700" fill="${b.color}">${fmtShort(b.value)}</text>`;
+        // X-axis label
+        out += `<text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="600" fill="#3a4759">${b.label}</text>`;
+      });
+
+      svg.innerHTML = out;
+    }
+
+    document.querySelectorAll('.path-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        salePath = btn.dataset.path;
+        document.querySelectorAll('.path-btn').forEach(b => {
+          const active = b.dataset.path === salePath;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-checked', active);
+        });
+        update();
+      });
+    });
+
+    [propValEl, mortgageEl, prepBudgetEl, otherAssetsEl, waiveExecEl].forEach(el => {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+
+    document.getElementById('emailForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('emailInput');
+      const err = document.getElementById('gateErr');
+      const ok = document.getElementById('gateOk');
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        err.style.display = 'block';
+        ok.style.display = 'none';
+        input.focus();
+        return;
+      }
+      err.style.display = 'none';
+      const net = document.getElementById('netHeirsOut').textContent;
+      const tl = document.getElementById('timelineOut').textContent;
+      ok.innerHTML = `<strong>Prepared for ${email} (demo mode):</strong> Estimated net proceeds of <strong>${net}</strong> (${tl}) with side-by-side IAEA vs. Court Confirmation assumptions.`;
+      ok.style.display = 'block';
+      input.value = '';
+    });
+
+    update();
+  </script>
+</body>
+</html>

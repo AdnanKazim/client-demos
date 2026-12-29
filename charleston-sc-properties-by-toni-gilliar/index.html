@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charleston Probate Sale Net Estimator | Toni Gilliard, Esq. &amp; Probate REALTOR®</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1f2937;
+      --primary-deep: #111827;
+      --secondary: #cf2e2e;
+      --secondary-soft: #fdf0f0;
+      --slate: #abb8c3;
+      --bg: #f6f7f8;
+      --surface: #ffffff;
+      --border: #d8dee4;
+      --ink: #17202b;
+      --muted: #52606d;
+      --ok: #1b6b4d;
+      --ok-soft: #e7f4ef;
+      --shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 12px 32px rgba(17, 24, 39, 0.09);
+      --radius: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .heading {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 28px);
+      min-width: 0;
+    }
+
+    /* Classic Charleston Header */
+    .site-header {
+      background: var(--primary);
+      color: #f9fafb;
+      border-bottom: 3px solid var(--secondary);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .logo-box {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+
+    .domain-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(171, 184, 195, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(20px, 3vw, 30px) 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--secondary);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--primary-deep);
+      max-width: 780px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span { color: var(--secondary); }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.25vw, 1.05rem);
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0;
+    }
+
+    /* Main Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.22fr);
+      gap: clamp(18px, 2.4vw, 26px);
+      align-items: start;
+      padding-bottom: 40px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(18px, 2.2vw, 24px);
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .panel-results {
+      box-shadow: var(--shadow-md);
+      border-top: 3px solid var(--primary);
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+      margin-bottom: 3px;
+    }
+
+    .panel-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    /* Sliders */
+    .slider-block {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #eceff3;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .slider-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .slider-val {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+    }
+
+    .slider-val.crimson { color: var(--secondary); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #d5dce4;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #d5dce4;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--secondary);
+      margin-top: -9px;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.25);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--secondary);
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.25);
+    }
+
+    .ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: -6px;
+    }
+
+    /* Strategy Focus Selector */
+    .strat-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 12px 0 8px;
+    }
+
+    .strat-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .strat-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #fafbfc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .strat-btn:hover { border-color: var(--primary); }
+    .strat-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .strat-btn-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .strat-btn-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .strat-btn.active .strat-btn-sub { color: #d1d5db; }
+
+    .strat-btn-days {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #e9edf2;
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .strat-btn.active .strat-btn-days {
+      background: var(--secondary);
+      color: #ffffff;
+    }
+
+    /* Results 3-Strategy Side-by-Side Cards */
+    .rec-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--secondary-soft);
+      border: 1px solid #f2c3c3;
+      border-left: 4px solid var(--secondary);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+    }
+
+    .rec-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+    }
+
+    .rec-text {
+      font-size: 0.88rem;
+      color: var(--primary-deep);
+      font-weight: 600;
+    }
+
+    .strategies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .s-card {
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      background: #fbfcfd;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      position: relative;
+    }
+
+    .s-card.recommended {
+      border-color: var(--secondary);
+      background: #fffafa;
+      box-shadow: 0 6px 18px rgba(207, 46, 46, 0.1);
+    }
+
+    .s-card.focused {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .rec-pill {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: #ffffff;
+    }
+
+    .s-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+      line-height: 1.2;
+    }
+
+    .s-net {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.2rem, 1.8vw, 1.48rem);
+      font-weight: 800;
+      color: var(--primary-deep);
+      line-height: 1.1;
+    }
+
+    .s-card.recommended .s-net { color: var(--secondary); }
+
+    .s-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid #e6ebf0;
+      padding-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .s-meta strong { color: var(--ink); }
+
+    /* Chart */
+    .chart-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      background: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chart-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+    }
+
+    .legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .sw {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .chart-svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive Checklist */
+    .check-box {
+      background: #f8f9fb;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 15px;
+      margin-bottom: 16px;
+    }
+
+    .check-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .check-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .check-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .check-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--ink);
+      line-height: 1.3;
+      user-select: none;
+    }
+
+    .check-item input {
+      accent-color: var(--secondary);
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+    }
+
+    /* Email Gate */
+    .gate-box {
+      background: linear-gradient(135deg, #1f2937 0%, #2c384a 100%);
+      border-radius: 11px;
+      padding: 16px;
+      color: #f9fafb;
+    }
+
+    .gate-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+
+    .gate-sub {
+      font-size: 0.82rem;
+      color: #d1d5db;
+      margin: 0 0 11px;
+    }
+
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gate-input {
+      flex: 1 1 200px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      border: 1px solid #6b7280;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-family: inherit;
+      min-width: 0;
+    }
+
+    .gate-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background: var(--secondary);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .gate-btn:hover { background: #b42626; }
+
+    .gate-error {
+      display: none;
+      font-size: 0.8rem;
+      color: #fecaca;
+      margin: 8px 0 0;
+    }
+
+    .gate-success {
+      display: none;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(171, 184, 195, 0.45);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #f3f4f6;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 28px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .site-footer p { margin: 4px 0; }
+
+    @media (max-width: 1000px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      .strategies-grid,
+      .check-list {
+        grid-template-columns: 1fr;
+      }
+      .gate-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo-box">
+          <img src="./logo.png" alt="Toni Gilliard logo" class="brand-logo">
+        </div>
+        <div>
+          <div class="brand-title">Toni Gilliard, Esq. &amp; Probate REALTOR®</div>
+          <div class="brand-sub">Charleston, SC · Estate Real Estate Advisory</div>
+        </div>
+      </div>
+      <div class="domain-pill">ilist-probate.com</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">Fiduciary Estate Net Sheet · Charleston County &amp; Lowcountry</div>
+      <h1>Charleston Probate Sale <span>Net Estimator</span></h1>
+      <p class="hero-sub">Built for probate attorneys, personal representatives, and heirs—compare net proceeds, carrying costs, and days-to-close across all three Charleston disposition strategies.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <h2 class="panel-title">Estate Property Inputs</h2>
+        <p class="panel-desc">Adjust Charleston property value, debt obligations, and condition to compare fiduciary net outcomes.</p>
+
+        <div class="slider-block">
+          <div class="slider-top">
+            <label class="slider-label" for="valueSlider">Charleston Home Estimated Value</label>
+            <span class="slider-val" id="valueDisp">$575,000</span>
+          </div>
+          <input type="range" id="valueSlider" min="200000" max="2000000" step="25000" value="575000">
+          <div class="ticks"><span>$200k</span><span>$1.1M</span><span>$2M</span></div>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-top">
+            <label class="slider-label" for="liensSlider">Existing Mortgage / Liens</label>
+            <span class="slider-val" id="liensDisp">$140,000</span>
+          </div>
+          <input type="range" id="liensSlider" min="0" max="1000000" step="10000" value="140000">
+          <div class="ticks"><span>$0 (Free &amp; Clear)</span><span>$500k</span><span>$1M</span></div>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-top">
+            <label class="slider-label" for="billsSlider">Estimated Probate / Estate Bills</label>
+            <span class="slider-val crimson" id="billsDisp">$22,000</span>
+          </div>
+          <input type="range" id="billsSlider" min="0" max="100000" step="2000" value="22000">
+          <div class="ticks"><span>$0</span><span>$50k</span><span>$100k</span></div>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-top">
+            <label class="slider-label" for="repairsSlider">Deferred Repairs Needed</label>
+            <span class="slider-val crimson" id="repairsDisp">$32,000</span>
+          </div>
+          <input type="range" id="repairsSlider" min="0" max="100000" step="2000" value="32000">
+          <div class="ticks"><span>$0</span><span>$50k</span><span>$100k</span></div>
+        </div>
+
+        <span class="strat-label">Highlight Strategy Detail</span>
+        <div class="strat-buttons" id="stratButtons">
+          <button type="button" class="strat-btn" data-strat="asis">
+            <div>
+              <span class="strat-btn-title">As-Is Cash / Fast Close</span>
+              <span class="strat-btn-sub">Investor/cash buyer · zero repair outlay</span>
+            </div>
+            <span class="strat-btn-days">~21 Days</span>
+          </button>
+          <button type="button" class="strat-btn active" data-strat="light">
+            <div>
+              <span class="strat-btn-title">Light Prep Market Sale</span>
+              <span class="strat-btn-sub">Cleanout, paint, staging · MLS exposure</span>
+            </div>
+            <span class="strat-btn-days">~65 Days</span>
+          </button>
+          <button type="button" class="strat-btn" data-strat="full">
+            <div>
+              <span class="strat-btn-title">Full Prep Retail Sale</span>
+              <span class="strat-btn-sub">Full repairs &amp; turnkey marketing</span>
+            </div>
+            <span class="strat-btn-days">~125 Days</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel panel-results" aria-live="polite">
+        <div class="rec-bar">
+          <div>
+            <div class="rec-kicker">Recommended Fiduciary Path</div>
+            <div class="rec-text" id="recText">Light Prep Market Sale balances highest net recovery with manageable estate carry.</div>
+          </div>
+        </div>
+
+        <div class="strategies-grid" id="strategiesGrid"></div>
+
+        <div class="chart-box">
+          <div class="chart-head">
+            <span class="chart-title">Gross Sale Price vs. Deductions vs. Net Proceeds to Estate</span>
+            <div class="legend">
+              <span><span class="sw" style="background:#1f2937;"></span>Gross Sale</span>
+              <span><span class="sw" style="background:#abb8c3;"></span>Total Deductions</span>
+              <span><span class="sw" style="background:#cf2e2e;"></span>Net to Estate</span>
+            </div>
+          </div>
+          <svg id="probateChart" class="chart-svg" viewBox="0 0 640 220" role="img" aria-label="Grouped comparison bar chart of Charleston probate sale strategies"></svg>
+        </div>
+
+        <div class="check-box">
+          <div class="check-head">
+            <span class="check-title">Attorney / PR Reporting Checklist Preview</span>
+            <span class="check-count" id="checkCount">2 of 6 ready</span>
+          </div>
+          <div class="check-list" id="checkList">
+            <label class="check-item"><input type="checkbox" checked><span>PR Appointment &amp; Deed Authority verified</span></label>
+            <label class="check-item"><input type="checkbox" checked><span>SC Probate Form 350ES Inventory prepared</span></label>
+            <label class="check-item"><input type="checkbox"><span>Charleston County tax &amp; HOA payoff ordered</span></label>
+            <label class="check-item"><input type="checkbox"><span>Creditor claim window status confirmed</span></label>
+            <label class="check-item"><input type="checkbox"><span>Heir distribution &amp; reserve ledger approved</span></label>
+            <label class="check-item"><input type="checkbox"><span>ALTA settlement statement archived for court</span></label>
+          </div>
+        </div>
+
+        <div class="gate-box">
+          <h3 class="gate-title">Generate Fiduciary Net Sheet</h3>
+          <p class="gate-sub">Unlock a court-ready PDF summary for your co-heirs, personal representative, or Charleston probate attorney.</p>
+          <form class="gate-form" id="emailGateForm" novalidate>
+            <input type="email" id="emailInput" class="gate-input" placeholder="attorney@charlestonlaw.com" aria-label="Email address" required>
+            <button type="submit" class="gate-btn">Send Net Sheet</button>
+          </form>
+          <p class="gate-error" id="gateError">Please enter a valid email address.</p>
+          <div class="gate-success" id="gateSuccess"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Interactive prototype built for <strong>Toni Gilliard, Esq. &amp; Probate REALTOR®</strong></p>
+      <p>Educational estimate only — does not constitute legal advice or an attorney-client relationship. Actual SC deed recording fees, probate court costs, taxes, and buyer concessions vary.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const state = {
+        value: 575000,
+        liens: 140000,
+        bills: 22000,
+        repairs: 32000,
+        focus: 'light'
+      };
+
+      const fmt = (n) => (n < 0 ? '-' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+      const fmtK = (n) => {
+        const sign = n < 0 ? '-' : '';
+        const a = Math.abs(n);
+        return a >= 1e6 ? sign + '$' + (a / 1e6).toFixed(2) + 'M' : sign + '$' + Math.round(a / 1000) + 'k';
+      };
+
+      function calcStrategies() {
+        const monthlyCarry = state.value * 0.0038 + 380; // SC tax/ins/util/lawn + vacant premium
+        const liens = Math.min(state.liens, state.value * 1.1);
+
+        const strategies = [
+          {
+            key: 'asis',
+            name: 'As-Is Cash / Fast Close',
+            days: 21,
+            gross: Math.max(0, state.value * 0.84 - state.repairs * 0.35),
+            prepSpend: 0,
+            closingPct: 0.022,
+            carry: monthlyCarry * (21 / 30),
+            note: 'Fastest liquidity'
+          },
+          {
+            key: 'light',
+            name: 'Light Prep Market Sale',
+            days: 65,
+            gross: state.value * 0.96,
+            prepSpend: Math.min(state.repairs * 0.45, 18000),
+            closingPct: 0.064,
+            carry: monthlyCarry * (65 / 30),
+            note: 'Balanced MLS path'
+          },
+          {
+            key: 'full',
+            name: 'Full Prep Retail Sale',
+            days: 125,
+            gross: state.value * 1.045,
+            prepSpend: state.repairs,
+            closingPct: 0.068,
+            carry: monthlyCarry * (125 / 30),
+            note: 'Turnkey retail price'
+          }
+        ].map(s => {
+          const closingCosts = s.gross * s.closingPct + 1850; // SC deed stamps/attorney closing est.
+          const totalDeductions = liens + state.bills + s.prepSpend + closingCosts + s.carry;
+          const net = s.gross - totalDeductions;
+          return { ...s, closingCosts, totalDeductions, net };
+        });
+
+        // Recommended = highest net, unless repair burden is huge & liquidity gap < $15k
+        let best = strategies[0];
+        strategies.forEach(s => { if (s.net > best.net) best = s; });
+        if (state.bills >= 60000 && (best.net - strategies[0].net) < 18000) {
+          best = strategies[0];
+        }
+
+        return { strategies, bestKey: best.key, bestName: best.name, monthlyCarry };
+      }
+
+      function renderChart(strategies) {
+        const svg = document.getElementById('probateChart');
+        const W = 640, H = 220;
+        const padL = 62, padR = 16, padT = 22, padB = 38;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const maxVal = Math.max(...strategies.map(s => Math.max(s.gross, s.totalDeductions, Math.max(0, s.net)))) * 1.12;
+        let grid = '';
+        for (let g = 0; g <= 3; g++) {
+          const val = (maxVal * g) / 3;
+          const y = padT + plotH - (val / Math.max(1, maxVal)) * plotH;
+          grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e6ebf0" stroke-width="1"/>`;
+          grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#52606d" font-family="Source Sans 3, sans-serif">${fmtK(val)}</text>`;
+        }
+
+        const slotW = plotW / 3;
+        const bw = Math.min(34, slotW * 0.22);
+        const gap = 5;
+        let content = '';
+        strategies.forEach((s, i) => {
+          const cx = padL + slotW * i + slotW / 2;
+          const items = [
+            { val: s.gross, color: '#1f2937', label: fmtK(s.gross) },
+            { val: s.totalDeductions, color: '#abb8c3', label: fmtK(s.totalDeductions) },
+            { val: Math.max(0, s.net), color: '#cf2e2e', label: fmtK(s.net) }
+          ];
+          items.forEach((it, j) => {
+            const bx = cx - (bw * 3 + gap * 2) / 2 + j * (bw + gap);
+            const h = (it.val / Math.max(1, maxVal)) * plotH;
+            const by = padT + plotH - h;
+            content += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw}" height="${Math.max(2, h).toFixed(1)}" rx="3" fill="${it.color}"></rect>`;
+            content += `<text x="${(bx + bw / 2).toFixed(1)}" y="${(by - 5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${it.color === '#abb8c3' ? '#4b5563' : it.color}" font-family="Source Sans 3, sans-serif">${it.label}</text>`;
+          });
+          const shortName = s.key === 'asis' ? 'As-Is Cash' : s.key === 'light' ? 'Light Prep' : 'Full Prep';
+          content += `<text x="${cx.toFixed(1)}" y="${H - 13}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#17202b" font-family="Montserrat, sans-serif">${shortName}</text>`;
+        });
+
+        svg.innerHTML = grid + content;
+      }
+
+      function update() {
+        document.getElementById('valueDisp').textContent = fmt(state.value);
+        document.getElementById('liensDisp').textContent = fmt(state.liens);
+        document.getElementById('billsDisp').textContent = fmt(state.bills);
+        document.getElementById('repairsDisp').textContent = fmt(state.repairs);
+
+        const r = calcStrategies();
+        document.getElementById('recText').textContent =
+          `${r.bestName} projects the strongest risk-adjusted outcome (est. estate carry: ${fmt(r.monthlyCarry)}/mo).`;
+
+        document.getElementById('strategiesGrid').innerHTML = r.strategies.map(s => {
+          const isRec = s.key === r.bestKey;
+          const isFoc = s.key === state.focus;
+          return `
+            <div class="s-card ${isRec ? 'recommended' : ''} ${isFoc ? 'focused' : ''}">
+              ${isRec ? '<span class="rec-pill">Recommended</span>' : ''}
+              <div class="s-name">${s.name}</div>
+              <div class="s-net">${fmt(s.net)}</div>
+              <div class="s-meta">
+                <span>Est. Close: <strong>${s.days} days</strong></span>
+                <span>Carry Cost: <strong>${fmt(s.carry)}</strong></span>
+                <span>Prep / Repairs: <strong>${fmt(s.prepSpend)}</strong></span>
+                <span>Gross Sale: <strong>${fmt(s.gross)}</strong></span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        renderChart(r.strategies);
+      }
+
+      document.getElementById('valueSlider').addEventListener('input', e => { state.value = Number(e.target.value); update(); });
+      document.getElementById('liensSlider').addEventListener('input', e => { state.liens = Number(e.target.value); update(); });
+      document.getElementById('billsSlider').addEventListener('input', e => { state.bills = Number(e.target.value); update(); });
+      document.getElementById('repairsSlider').addEventListener('input', e => { state.repairs = Number(e.target.value); update(); });
+
+      document.querySelectorAll('#stratButtons .strat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.focus = btn.getAttribute('data-strat');
+          document.querySelectorAll('#stratButtons .strat-btn').forEach(b => b.classList.toggle('active', b === btn));
+          update();
+        });
+      });
+
+      const checkboxes = document.querySelectorAll('#checkList input[type="checkbox"]');
+      function updateChecks() {
+        const done = [...checkboxes].filter(c => c.checked).length;
+        document.getElementById('checkCount').textContent = `${done} of ${checkboxes.length} ready`;
+      }
+      checkboxes.forEach(c => c.addEventListener('change', updateChecks));
+
+      document.getElementById('emailGateForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('emailInput').value.trim();
+        const err = document.getElementById('gateError');
+        const ok = document.getElementById('gateSuccess');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          err.style.display = 'block';
+          ok.style.display = 'none';
+          return;
+        }
+        err.style.display = 'none';
+        const r = calcStrategies();
+        const [a, l, f] = r.strategies;
+        ok.innerHTML = `<strong>Fiduciary Net Sheet prepared for ${email}</strong><br>As-Is: ${fmt(a.net)} · Light Prep: ${fmt(l.net)} · Full Prep: ${fmt(f.net)} · Recommended: ${r.bestName}. (Interactive demo — no email sent.)`;
+        ok.style.display = 'block';
+      });
+
+      updateChecks();
+      update();
+    })();
+  </script>
+</body>
+</html>

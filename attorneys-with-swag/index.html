@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legacy &amp; Estate Basics Readiness Quiz | Attorneys with Swag</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #87591f;
+      --brand-hover: #6e4717;
+      --brand-soft: #f3eadc;
+      --brand-border: #d9c3a3;
+      --taupe: #70634f;
+      --dark: #342b20;
+      --dark-deep: #241d15;
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --text: #2c241b;
+      --muted: #655a4a;
+      --line: #e7ddd0;
+      --good: #2f6f4e;
+      --warn: #a66a19;
+      --risk: #a63d2f;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(52, 43, 32, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Mulish', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .display {
+      font-family: 'Archivo', sans-serif;
+      margin: 0;
+      letter-spacing: -0.02em;
+      color: var(--dark);
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--dark);
+      color: #fff;
+      border-bottom: 3px solid var(--brand);
+    }
+    .header-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .logo-frame {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--dark-deep);
+      border: 1px solid rgba(255,255,255,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .logo-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .brand-text strong {
+      display: block;
+      font-family: 'Archivo', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #fff;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.76rem;
+      color: #d9c3a3;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      min-height: 36px;
+      border-radius: 999px;
+      background: rgba(135, 89, 31, 0.28);
+      border: 1px solid rgba(217, 195, 163, 0.45);
+      color: #f7efe2;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .header-pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e5b368;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .shell {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 20px 36px;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-copy {
+      width: 100%;
+      max-width: 720px;
+      min-width: 0;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.3vw, 1.06rem);
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .meta-tag {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      color: var(--taupe);
+      font-weight: 700;
+    }
+    .meta-tag strong { color: var(--dark); }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    /* Progress Strip */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .quiz-top h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #efe7db;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--brand), #c28a3d);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Question Items */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .q-block {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fffdf9;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .q-block:hover {
+      border-color: var(--brand-border);
+    }
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .q-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--dark);
+      color: #f7efe2;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .q-title-wrap { min-width: 0; flex: 1; }
+    .q-pillar {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand);
+      margin-bottom: 2px;
+    }
+    .q-question {
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.99rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.3;
+    }
+    .q-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.18s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--brand);
+      background: #fcf8f1;
+    }
+    .opt-btn .opt-pts {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--taupe);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .opt-btn.selected {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(52, 43, 32, 0.18);
+    }
+    .opt-btn.selected .opt-pts {
+      color: #e5b368;
+    }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .reset-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--brand-border);
+      color: var(--taupe);
+      border-radius: 10px;
+      padding: 10px 16px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .reset-btn:hover {
+      color: var(--dark);
+      border-color: var(--dark);
+      background: var(--brand-soft);
+    }
+    .tip-inline {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Results Panel */
+    .results-card {
+      position: sticky;
+      top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--brand);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      min-width: 0;
+      width: 100%;
+    }
+    .score-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 148px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .ring-wrap {
+      width: 100%;
+      max-width: 148px;
+      margin: 0 auto;
+    }
+    .ring-wrap svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .badge-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid var(--brand-border);
+    }
+    .badge-label.starter { background: #fbeae7; color: var(--risk); border-color: #ecc3bc; }
+    .badge-label.progress { background: #fbf2e1; color: var(--warn); border-color: #ebd0a0; }
+    .badge-label.ready { background: #e8f3ee; color: var(--good); border-color: #bad9c9; }
+    .badge-label.locked { background: var(--dark); color: #f0cf99; border-color: var(--dark); }
+
+    .score-summary h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .score-summary p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Pillar Bars */
+    .section-kicker {
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--taupe);
+      margin-bottom: 10px;
+    }
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .bar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--dark);
+      gap: 8px;
+    }
+    .bar-meta span:last-child {
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.79rem;
+      color: var(--taupe);
+    }
+    .bar-track {
+      height: 8px;
+      width: 100%;
+      background: #efe7db;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease, background-color 0.3s ease;
+    }
+
+    /* Quick Wins */
+    .wins-box {
+      background: #faf5ec;
+      border: 1px solid var(--brand-border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .wins-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .wins-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.85rem;
+      color: var(--dark);
+      line-height: 1.4;
+    }
+    .win-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Email Gate */
+    .gate {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .gate h4 {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .gate p {
+      margin: 0 0 12px;
+      font-size: 0.83rem;
+      color: #dfd4c4;
+    }
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gate-input {
+      flex: 1 1 180px;
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .gate-input::placeholder { color: #c7b8a3; }
+    .gate-input:focus {
+      outline: none;
+      border-color: #e5b368;
+      background: rgba(255,255,255,0.14);
+    }
+    .gate-btn {
+      appearance: none;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+      flex: 0 1 auto;
+    }
+    .gate-btn:hover { background: #a46e28; }
+    .gate-error {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #ffb8ac;
+      display: none;
+    }
+    .gate-success {
+      display: none;
+      background: rgba(47, 111, 78, 0.25);
+      border: 1px solid rgba(145, 214, 177, 0.55);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: #eef9f2;
+    }
+    .gate-success strong { color: #fff; display: block; margin-bottom: 3px; }
+    .gate-note {
+      font-size: 0.72rem;
+      color: #bfb09a;
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 20px 30px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .site-footer strong { color: var(--dark); }
+
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+      .results-card { position: static; }
+    }
+    @media (max-width: 767px) {
+      .shell { padding: 18px 16px 28px; }
+      .header-inner { padding: 12px 16px; }
+      .card, .results-card { padding: 16px; }
+      .opt-grid { grid-template-columns: 1fr; }
+      .score-hero { grid-template-columns: 1fr; text-align: center; }
+      .gate-btn { width: 100%; }
+      .site-footer { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="logo-frame">
+          <img src="./logo.png" alt="Attorneys with Swag logo">
+        </div>
+        <div class="brand-text">
+          <strong>Attorneys with Swag</strong>
+          <span>Trusts &amp; Estates Explained</span>
+        </div>
+      </div>
+      <div class="header-pill">Zero-Jargon 60-Second Checkup</div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Legacy &amp; Estate Basics</span>
+        <h1>How Ready Is Your Family If Life Happens Tomorrow?</h1>
+        <p>No Latin, no intimidating legalese. Answer 5 quick, plain-English questions to get your personal Readiness Score, spot the sneaky gaps most people miss, and grab 3 easy wins you can knock out this week.</p>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-tag"><strong>5</strong> Quick Questions</div>
+        <div class="meta-tag"><strong>100%</strong> Plain English</div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <!-- Left: Quiz -->
+      <div class="card">
+        <div class="quiz-top">
+          <h2>Your 5-Pillar Readiness Quiz</h2>
+          <span class="progress-label" id="progressLabel">5 of 5 answered</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:100%;"></div>
+        </div>
+
+        <div class="q-list" id="quizList"></div>
+
+        <div class="quiz-actions">
+          <button type="button" class="reset-btn" id="resetBtn">Start Over</button>
+          <span class="tip-inline">Tap any answer to watch your score update live.</span>
+        </div>
+      </div>
+
+      <!-- Right: Live Results -->
+      <aside class="results-card" aria-live="polite">
+        <div class="score-hero">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 140 140" role="img" aria-label="Readiness score gauge">
+              <defs>
+                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#87591f" />
+                  <stop offset="100%" stop-color="#c99346" />
+                </linearGradient>
+              </defs>
+              <circle cx="70" cy="70" r="56" fill="none" stroke="#efe7db" stroke-width="12" />
+              <circle id="scoreArc" cx="70" cy="70" r="56" fill="none" stroke="url(#scoreGrad)" stroke-width="12"
+                stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="175"
+                transform="rotate(-90 70 70)" style="transition: stroke-dashoffset 0.45s ease, stroke 0.3s ease;" />
+              <text x="70" y="66" text-anchor="middle" font-family="Archivo, sans-serif" font-size="32" font-weight="800" fill="#342b20" id="scoreNumber">0</text>
+              <text x="70" y="86" text-anchor="middle" font-family="Mulish, sans-serif" font-size="11" font-weight="700" fill="#70634f" letter-spacing="1.2">OUT OF 100</text>
+            </svg>
+          </div>
+          <div class="score-summary">
+            <span class="badge-label" id="badgeLabel">Starter</span>
+            <h3 id="badgeHeadline">Good start — let's lock in the basics</h3>
+            <p id="badgeDesc">Right now, a few simple steps can dramatically cut stress and confusion for the people you love.</p>
+          </div>
+        </div>
+
+        <div class="section-kicker">Plain-English Pillar Breakdown</div>
+        <div class="bars" id="pillarBars"></div>
+
+        <div class="wins-box">
+          <div class="section-kicker" style="color:var(--brand);margin-bottom:8px;">Top 3 "Do This Week" Quick Wins</div>
+          <ul class="wins-list" id="quickWins"></ul>
+        </div>
+
+        <div class="gate">
+          <h4>Send Me My Plain-English Action Sheet</h4>
+          <p>Unlock a saveable copy of your score plus the 1-page starter checklist Attorneys with Swag recommends.</p>
+          <form class="gate-form" id="emailForm" novalidate>
+            <input type="email" class="gate-input" id="emailInput" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit" class="gate-btn">Unlock Sheet</button>
+          </form>
+          <div class="gate-error" id="gateError">Please enter a valid email address to unlock your action sheet.</div>
+          <div class="gate-success" id="gateSuccess">
+            <strong>Action sheet unlocked (demo mode)</strong>
+            <span id="gateSuccessText"></span>
+          </div>
+          <div class="gate-note">Demo preview: no emails are sent externally and no data leaves your browser.</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Interactive prototype built for <strong>Attorneys with Swag</strong></span>
+    <span>Educational readiness estimate only — not legal advice or an attorney-client relationship.</span>
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 'will',
+        pillar: 'Will & Trust Basics',
+        short: 'Will & Trust',
+        question: 'Do you have a signed plan saying who gets what?',
+        sub: 'A basic will or living trust prevents the state from guessing for you.',
+        options: [
+          { label: 'Not yet', pts: 0, tag: '0 pts' },
+          { label: 'Drafted / Outdated', pts: 10, tag: '10 pts' },
+          { label: 'Signed & Current', pts: 20, tag: '20 pts' }
+        ],
+        winLow: 'List your top 3 assets and who you would want to receive them — that 15-minute note is half the work of a will or trust.',
+        winMid: 'Schedule a 20-minute review to sign your draft or update old names, addresses, or new major purchases.'
+      },
+      {
+        id: 'decisions',
+        pillar: 'Medical & Money Helpers',
+        short: 'Decision-Makers',
+        question: 'If you could not speak for yourself, is someone legally named to step in?',
+        sub: 'Think healthcare wishes and paying your bills if you are temporarily sidelined.',
+        options: [
+          { label: 'No one named', pts: 0, tag: '0 pts' },
+          { label: 'Talked, not signed', pts: 10, tag: '10 pts' },
+          { label: 'Signed POA & Health', pts: 20, tag: '20 pts' }
+        ],
+        winLow: 'Pick one primary helper and one backup for medical choices and bill-paying, then ask if they are comfortable saying yes.',
+        winMid: 'Turn that verbal agreement into signed Power of Attorney and Healthcare Proxy forms so hospitals and banks actually recognize them.'
+      },
+      {
+        id: 'beneficiaries',
+        pillar: 'Account Beneficiaries',
+        short: 'Beneficiaries',
+        question: 'Are the beneficiary names on your 401(k), life insurance & bank accounts up to date?',
+        sub: 'Fun fact: beneficiary forms usually override what is written in your will!',
+        options: [
+          { label: 'Never checked', pts: 0, tag: '0 pts' },
+          { label: 'Checked 3+ yrs ago', pts: 10, tag: '10 pts' },
+          { label: 'Updated recently', pts: 20, tag: '20 pts' }
+        ],
+        winLow: 'Log into your retirement account and life insurance portal tonight — confirm a primary and backup beneficiary on each.',
+        winMid: 'Double-check older bank and brokerage accounts so every single one matches your current wishes (no surprise exes!).'
+      },
+      {
+        id: 'homekids',
+        pillar: 'Home & Kids Protection',
+        short: 'Home & Inheritance',
+        question: 'Do you have a plan for your family home, kids, or dependents’ inheritance?',
+        sub: 'Deciding who manages money for loved ones keeps courts out of family business.',
+        options: [
+          { label: 'Not figured out', pts: 0, tag: '0 pts' },
+          { label: 'Partial idea', pts: 10, tag: '10 pts' },
+          { label: 'Clearly protected', pts: 20, tag: '20 pts' }
+        ],
+        winLow: 'Check how your home deed is titled (individual, joint, or trust) and jot down who you trust to manage money for kids or heirs.',
+        winMid: 'Verify whether your deed or trust paperwork lines up with your chosen guardians and inheritance timeline.'
+      },
+      {
+        id: 'findinfo',
+        pillar: 'Family Access Map',
+        short: 'Easy-to-Find Info',
+        question: 'Could your family actually find your accounts, passwords, and key papers?',
+        sub: 'Even a great plan fails if nobody knows which drawer or laptop holds the clues.',
+        options: [
+          { label: 'Only in my head', pts: 0, tag: '0 pts' },
+          { label: 'Scattered notes', pts: 10, tag: '10 pts' },
+          { label: 'One shared guide', pts: 20, tag: '20 pts' }
+        ],
+        winLow: 'Create one single "In Case of Emergency" sheet listing your banks, insurance, attorney/CPA contacts, and phone PIN location.',
+        winMid: 'Put your scattered notes into one folder or encrypted password manager and tell one trusted person how to access it.'
+      }
+    ];
+
+    // Realistic default mid-journey state so the first impression is dynamic & compelling
+    const answers = {
+      will: 10,
+      decisions: 0,
+      beneficiaries: 10,
+      homekids: 0,
+      findinfo: 10
+    };
+
+    const quizListEl = document.getElementById('quizList');
+    const pillarBarsEl = document.getElementById('pillarBars');
+    const quickWinsEl = document.getElementById('quickWins');
+    const scoreNumberEl = document.getElementById('scoreNumber');
+    const scoreArcEl = document.getElementById('scoreArc');
+    const badgeLabelEl = document.getElementById('badgeLabel');
+    const badgeHeadlineEl = document.getElementById('badgeHeadline');
+    const badgeDescEl = document.getElementById('badgeDesc');
+    const progressLabelEl = document.getElementById('progressLabel');
+    const progressFillEl = document.getElementById('progressFill');
+
+    function renderQuiz() {
+      quizListEl.innerHTML = QUESTIONS.map((q, idx) => {
+        const selectedVal = answers[q.id];
+        return `
+          <div class="q-block">
+            <div class="q-header">
+              <div class="q-num">${idx + 1}</div>
+              <div class="q-title-wrap">
+                <div class="q-pillar">${q.pillar}</div>
+                <div class="q-question">${q.question}</div>
+                <div class="q-sub">${q.sub}</div>
+              </div>
+            </div>
+            <div class="opt-grid" role="radiogroup" aria-label="${q.pillar}">
+              ${q.options.map(opt => {
+                const isSel = selectedVal === opt.pts;
+                return `
+                  <button type="button" class="opt-btn ${isSel ? 'selected' : ''}"
+                    role="radio" aria-checked="${isSel}"
+                    data-qid="${q.id}" data-pts="${opt.pts}">
+                    <span>${opt.label}</span>
+                    <span class="opt-pts">${opt.tag}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      quizListEl.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.qid;
+          const pts = Number(btn.dataset.pts);
+          answers[qid] = pts;
+          renderQuiz();
+          updateResults();
+        });
+      });
+    }
+
+    function updateResults() {
+      const answeredCount = QUESTIONS.filter(q => answers[q.id] !== null).length;
+      const total = QUESTIONS.reduce((sum, q) => sum + (answers[q.id] ?? 0), 0);
+
+      progressLabelEl.textContent = `${answeredCount} of ${QUESTIONS.length} answered`;
+      progressFillEl.style.width = `${(answeredCount / QUESTIONS.length) * 100}%`;
+
+      // Animate SVG ring
+      const circumference = 351.86;
+      const offset = circumference - (total / 100) * circumference;
+      scoreArcEl.style.strokeDashoffset = offset.toFixed(2);
+      scoreNumberEl.textContent = total;
+
+      // Badge & narrative
+      badgeLabelEl.className = 'badge-label';
+      let badgeText = 'Starter';
+      let headline = 'Big opportunity — zero panic needed';
+      let desc = 'Most folks start right here. Tackling just 2 or 3 plain-English basics immediately saves your family serious stress.';
+      let ringColor = '#a63d2f';
+
+      if (total >= 85) {
+        badgeText = 'Legacy Locked In';
+        badgeLabelEl.classList.add('locked');
+        headline = 'Look at you — family-first pro!';
+        desc = 'Your core estate foundations are buttoned up. Keep doing a quick annual check after big life updates.';
+        ringColor = '#2f6f4e';
+      } else if (total >= 60) {
+        badgeText = 'Family Ready';
+        badgeLabelEl.classList.add('ready');
+        headline = 'Strong foundation — polish the final details';
+        desc = 'You are ahead of most households. Closing your last one or two gaps takes this from good to rock-solid.';
+        ringColor = '#2f6f4e';
+      } else if (total >= 30) {
+        badgeText = 'In Progress';
+        badgeLabelEl.classList.add('progress');
+        headline = 'Solid momentum — let’s close the sneaky gaps';
+        desc = 'You have a head start, but a couple of missing pieces could still leave your loved ones stuck sorting out paperwork.';
+        ringColor = '#87591f';
+      } else {
+        badgeLabelEl.classList.add('starter');
+      }
+      badgeLabelEl.textContent = badgeText;
+      badgeHeadlineEl.textContent = headline;
+      badgeDescEl.textContent = desc;
+      scoreArcEl.setAttribute('stroke', ringColor);
+
+      // Pillar bars
+      pillarBarsEl.innerHTML = QUESTIONS.map(q => {
+        const val = answers[q.id] ?? 0;
+        const pct = (val / 20) * 100;
+        const status = val === 20 ? 'Solid' : val === 10 ? 'Partial' : 'Gap';
+        const color = val === 20 ? '#2f6f4e' : val === 10 ? '#c28a3d' : '#a63d2f';
+        return `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>${q.short}</span>
+              <span style="color:${color};">${status} · ${val}/20</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%; background:${color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Top 3 Quick Wins prioritized by lowest score
+      const sorted = [...QUESTIONS].sort((a, b) => (answers[a.id] ?? 0) - (answers[b.id] ?? 0));
+      const wins = [];
+      for (const q of sorted) {
+        if (wins.length === 3) break;
+        const val = answers[q.id] ?? 0;
+        if (val === 0) wins.push(q.winLow);
+        else if (val === 10) wins.push(q.winMid);
+      }
+      if (wins.length === 0) {
+        wins.push('Set a yearly calendar reminder to verify beneficiary names and deed titles.');
+        wins.push('Confirm your named decision-makers still know where your key folder lives.');
+        wins.push('Share one plain-English overview call with family so there are zero surprises.');
+      } else if (wins.length < 3) {
+        const extras = [
+          'Do a 10-minute annual check on beneficiaries after any job, home, or family change.',
+          'Keep digital copies of signed documents in a secure folder your backup helper can access.',
+          'Write a short personal note explaining the "why" behind your wishes for extra peace of mind.'
+        ];
+        while (wins.length < 3) wins.push(extras[wins.length - 1] || extras[0]);
+      }
+
+      quickWinsEl.innerHTML = wins.map((text, i) => `
+        <li>
+          <span class="win-dot">${i + 1}</span>
+          <span>${text}</span>
+        </li>
+      `).join('');
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      QUESTIONS.forEach(q => { answers[q.id] = 0; });
+      document.getElementById('gateSuccess').style.display = 'none';
+      document.getElementById('gateError').style.display = 'none';
+      renderQuiz();
+      updateResults();
+    });
+
+    document.getElementById('emailForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('emailInput');
+      const err = document.getElementById('gateError');
+      const ok = document.getElementById('gateSuccess');
+      const okText = document.getElementById('gateSuccessText');
+      const email = input.value.trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+      if (!valid) {
+        err.style.display = 'block';
+        ok.style.display = 'none';
+        input.focus();
+        return;
+      }
+
+      err.style.display = 'none';
+      const total = QUESTIONS.reduce((sum, q) => sum + (answers[q.id] ?? 0), 0);
+      const badge = badgeLabelEl.textContent;
+      okText.textContent = `Prepared for ${email}: Your ${total}/100 (${badge}) Readiness Summary and 3-step weekly action sheet are ready to save.`;
+      ok.style.display = 'block';
+      input.value = '';
+    });
+
+    renderQuiz();
+    updateResults();
+  </script>
+</body>
+</html>

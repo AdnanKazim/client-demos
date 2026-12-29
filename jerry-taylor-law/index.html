@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probate Cost vs. Living Trust Savings Estimator | Jerry Taylor Law</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #153eab;
+      --brand-navy: #124891;
+      --secondary: #6ec1e4;
+      --accent: #16a34a;
+      --accent-soft: #ecfdf3;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --line: #dbe4ef;
+      --surface: #ffffff;
+      --bg: #f8fafc;
+      --radius: 16px;
+      --shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background:
+        radial-gradient(900px 420px at 8% -10%, rgba(110, 193, 228, 0.22), transparent 60%),
+        radial-gradient(760px 380px at 96% 4%, rgba(29, 78, 216, 0.11), transparent 62%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .display-font {
+      font-family: 'Roboto Slab', Georgia, serif;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(219, 228, 239, 0.9);
+      margin-bottom: 18px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--brand-navy);
+      padding: 6px 12px;
+      border-radius: 10px;
+      box-shadow: 0 6px 16px -8px rgba(18, 72, 145, 0.55);
+      max-width: 100%;
+    }
+    .logo-pill img {
+      height: 34px;
+      width: auto;
+      max-width: 180px;
+      display: block;
+    }
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+      background: rgba(29, 78, 216, 0.08);
+      border: 1px solid rgba(29, 78, 216, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .location-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .header-cta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .header-cta:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .hero-copy {
+      flex: 1 1 560px;
+      min-width: 0;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.1vw, 2.25rem);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .hero p {
+      margin: 8px 0 0;
+      font-size: clamp(0.92rem, 1.35vw, 1.01rem);
+      color: var(--ink-muted);
+      max-width: 68ch;
+    }
+    .context-chip {
+      flex: 0 1 310px;
+      min-width: 0;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: #1e3a8a;
+      line-height: 1.4;
+    }
+    .context-chip strong { color: #0f172a; }
+
+    /* Main Split Grid */
+    .app-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .card-header h2 {
+      font-size: 1.12rem;
+      color: var(--ink);
+    }
+    .step-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-dark);
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Sliders */
+    .slider-block {
+      margin-bottom: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .slider-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .slider-hint {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 2px;
+      font-weight: 400;
+    }
+    .slider-value {
+      font-family: 'Roboto Slab', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #dbe4ef;
+      outline: none;
+      cursor: pointer;
+      margin: 8px 0 6px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.35);
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.08); }
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.35);
+      cursor: pointer;
+    }
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Preset Chips */
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary-dark);
+    }
+
+    /* Toggle Rows */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 54px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .toggle-row:hover { border-color: #93c5fd; }
+    .toggle-row.active {
+      border-color: var(--primary);
+      background: #f0f7ff;
+    }
+    .toggle-text { min-width: 0; }
+    .toggle-title {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .toggle-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+    .switch {
+      position: relative;
+      flex: 0 0 46px;
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: background 0.2s;
+    }
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.2);
+      transition: transform 0.2s;
+    }
+    .toggle-row.active .switch { background: var(--primary); }
+    .toggle-row.active .switch::after { transform: translateX(20px); }
+
+    /* Results Card */
+    .results-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #153eab 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .results-hero::after {
+      content: '';
+      position: absolute;
+      right: -30px;
+      top: -40px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(110, 193, 228, 0.32), transparent 70%);
+      pointer-events: none;
+    }
+    .savings-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .savings-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #bfdbfe;
+      font-weight: 700;
+    }
+    .savings-num {
+      font-family: 'Roboto Slab', serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: #ffffff;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .savings-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(22, 163, 74, 0.22);
+      border: 1px solid rgba(97, 206, 112, 0.55);
+      color: #bbf7d0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .kpi-label {
+      font-size: 0.69rem;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .kpi-val {
+      font-family: 'Roboto Slab', serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 0.7rem;
+      color: #93c5fd;
+    }
+
+    /* Chart */
+    .chart-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .chart-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .chart-svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Risk Flags */
+    .flags-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .alert-box {
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      line-height: 1.42;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: #78350f;
+    }
+    .alert-box.danger {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+    .alert-box.safe {
+      border-color: #bbf7d0;
+      background: var(--accent-soft);
+      color: #14532d;
+    }
+    .alert-box strong { display: block; margin-bottom: 2px; font-size: 0.84rem; }
+
+    /* Breakdown mini-table */
+    .breakdown {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .bk-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.79rem;
+    }
+    .bk-item span { color: var(--ink-muted); }
+    .bk-item strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    /* Email Gate */
+    .gate-card {
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .gate-card h3 {
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .gate-card p {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+    }
+    .gate-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gate-input {
+      flex: 1 1 210px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #fff;
+      font-family: inherit;
+    }
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+    .gate-btn {
+      flex: 0 0 auto;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.12s;
+    }
+    .gate-btn:hover { background: #15803d; transform: translateY(-1px); }
+    .gate-error {
+      margin-top: 7px;
+      font-size: 0.78rem;
+      color: var(--danger);
+      font-weight: 500;
+      display: none;
+    }
+    .gate-success {
+      display: none;
+      margin-top: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: #14532d;
+    }
+    .gate-success ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 500; }
+
+    @media (max-width: 900px) {
+      .app-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .page-wrap { padding: 14px 16px 28px; }
+      .card { padding: 16px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .breakdown { grid-template-columns: 1fr; }
+      .gate-btn { width: 100%; }
+      .context-chip { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="logo-pill">
+          <img src="./logo.png" alt="Jerry Taylor Law Logo" />
+        </div>
+        <span class="location-pill"><span class="location-dot"></span>Fairhope, AL · 30+ Years Experience</span>
+      </div>
+      <a class="header-cta" href="tel:251-517-7507">☎ (251) 517-7507 · Gulf Coast Trusts</a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Alabama Estate Planning Calculator</div>
+        <h1>Probate Cost vs. Living Trust Savings Estimator</h1>
+        <p>See what Alabama probate could cost your family in fees, court time, and long-term care exposure—and compare it side by side with a properly funded Living Trust.</p>
+      </div>
+      <div class="context-chip">
+        <strong>From Jerry’s Proven Legacy Podcast:</strong> “My own mom had a will, and probate still took 14 months.” A standard will directs probate—it doesn’t bypass it.
+      </div>
+    </section>
+
+    <main class="app-grid">
+      <!-- Left: Inputs -->
+      <section class="card" aria-label="Estate inputs">
+        <div class="card-header">
+          <h2>1. Your Estate Snapshot</h2>
+          <span class="step-badge">Live Estimate</span>
+        </div>
+
+        <div class="preset-row" aria-label="Quick estate presets">
+          <button type="button" class="preset-btn" data-estate="450000" data-home="250000">Starter Home ($450k)</button>
+          <button type="button" class="preset-btn active" data-estate="950000" data-home="420000">Family Estate ($950k)</button>
+          <button type="button" class="preset-btn" data-estate="2200000" data-home="850000">High Equity ($2.2M)</button>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-top">
+            <label class="slider-label" for="estateSlider">
+              Total Estate Value
+              <span class="slider-hint">Home, savings, investments, retirement &amp; personal assets</span>
+            </label>
+            <span class="slider-value" id="estateVal">$950,000</span>
+          </div>
+          <input type="range" id="estateSlider" min="150000" max="5000000" step="25000" value="950000" />
+          <div class="range-scale"><span>$150k</span><span>$1.5M</span><span>$3M</span><span>$5M</span></div>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-top">
+            <label class="slider-label" for="homeSlider">
+              Real Estate Value / Home Equity
+              <span class="slider-hint">Primary residence, vacation homes &amp; rental property equity</span>
+            </label>
+            <span class="slider-value" id="homeVal">$420,000</span>
+          </div>
+          <input type="range" id="homeSlider" min="0" max="2000000" step="10000" value="420000" />
+          <div class="range-scale"><span>$0</span><span>$500k</span><span>$1.2M</span><span>$2M</span></div>
+        </div>
+
+        <div class="toggle-list" role="group" aria-label="Complexity factors">
+          <button type="button" class="toggle-row" id="togOutState" aria-pressed="false">
+            <span class="toggle-text">
+              <span class="toggle-title">Out-of-State Real Estate</span>
+              <span class="toggle-sub">Triggers ancillary probate in a second state (FL, MS, etc.)</span>
+            </span>
+            <span class="switch" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="toggle-row" id="togMinor" aria-pressed="false">
+            <span class="toggle-text">
+              <span class="toggle-title">Minor or Special Needs Heirs</span>
+              <span class="toggle-sub">May require court conservatorship &amp; ongoing supervision</span>
+            </span>
+            <span class="switch" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="toggle-row active" id="togMedicaid" aria-pressed="true">
+            <span class="toggle-text">
+              <span class="toggle-title">Long-Term Care / Medicaid Risk Concern</span>
+              <span class="toggle-sub">Evaluate Alabama Medicaid estate recovery exposure on your home</span>
+            </span>
+            <span class="switch" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Live Results -->
+      <section class="card" aria-label="Estimated comparison results">
+        <div class="results-hero">
+          <div class="savings-top">
+            <div>
+              <div class="savings-label">Estimated Net Living Trust Savings</div>
+              <div class="savings-num" id="netSavings">$31,200</div>
+            </div>
+            <div class="savings-pill" id="savingsPct">▼ 88% Lower Out-of-Pocket</div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Will + Probate Est.</div>
+              <div class="kpi-val" id="probateTotal">$34,700</div>
+              <div class="kpi-sub" id="probateRange">3%–5% range</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Estimated Delay</div>
+              <div class="kpi-val" id="probateMonths">10–14 mos</div>
+              <div class="kpi-sub">vs. 4–8 wks (Trust)</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Trust Admin Est.</div>
+              <div class="kpi-val" id="trustCost">$3,500</div>
+              <div class="kpi-sub">Private · no court</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-head">
+            <span class="chart-title">Side-by-Side Total Cost Comparison (Est.)</span>
+            <div class="chart-legend">
+              <span><i class="legend-dot" style="background:#1d4ed8"></i>Will + Probate</span>
+              <span><i class="legend-dot" style="background:#16a34a"></i>Living Trust</span>
+            </div>
+          </div>
+          <svg id="compChart" class="chart-svg" viewBox="0 0 540 164" role="img" aria-label="Comparison bar chart of Will and Probate cost versus Living Trust cost"></svg>
+        </div>
+
+        <div class="breakdown">
+          <div class="bk-item"><span>Attorney &amp; Admin (est.)</span><strong id="bkAttorney">$19,000</strong></div>
+          <div class="bk-item"><span>Executor Commission</span><strong id="bkExecutor">$11,400</strong></div>
+          <div class="bk-item"><span>Court, Filing &amp; Notice</span><strong id="bkCourt">$4,300</strong></div>
+          <div class="bk-item"><span>Ancillary / Guardian Add.</span><strong id="bkExtra">$0</strong></div>
+        </div>
+
+        <div class="flags-wrap" id="flagsWrap"></div>
+
+        <div class="gate-card">
+          <h3>Unlock Your Personalized Probate Reduction Brief</h3>
+          <p>Enter your email to see the tailored 3-step Alabama estate &amp; home-protection summary based on your numbers (instant demo preview).</p>
+          <form class="gate-form" id="emailForm" novalidate>
+            <input type="email" id="emailInput" class="gate-input" placeholder="you@example.com" autocomplete="email" aria-label="Email address" />
+            <button type="submit" class="gate-btn">Send My Estimate</button>
+          </form>
+          <div class="gate-error" id="gateError">Please enter a valid email address to unlock your summary.</div>
+          <div class="gate-success" id="gateSuccess">
+            <strong>Demo Unlocked — Report queued for <span id="confirmedEmail"></span></strong>
+            <ul id="unlockedList"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Interactive prototype built for <strong>Jerry Taylor Law</strong> · Fairhope, AL</span>
+      <span>Educational estimate only — actual Alabama probate costs depend on estate structure. Not legal advice.</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+      const estateSlider = document.getElementById('estateSlider');
+      const homeSlider = document.getElementById('homeSlider');
+      const estateVal = document.getElementById('estateVal');
+      const homeVal = document.getElementById('homeVal');
+      const togOutState = document.getElementById('togOutState');
+      const togMinor = document.getElementById('togMinor');
+      const togMedicaid = document.getElementById('togMedicaid');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+
+      const state = {
+        estate: 950000,
+        home: 420000,
+        outState: false,
+        minor: false,
+        medicaid: true
+      };
+
+      function toggleBtn(btn, key) {
+        btn.addEventListener('click', () => {
+          state[key] = !state[key];
+          btn.classList.toggle('active', state[key]);
+          btn.setAttribute('aria-pressed', String(state[key]));
+          render();
+        });
+      }
+      toggleBtn(togOutState, 'outState');
+      toggleBtn(togMinor, 'minor');
+      toggleBtn(togMedicaid, 'medicaid');
+
+      estateSlider.addEventListener('input', () => {
+        state.estate = Number(estateSlider.value);
+        if (state.home > state.estate) {
+          state.home = Math.min(2000000, state.estate);
+          homeSlider.value = state.home;
+        }
+        presetBtns.forEach(b => b.classList.remove('active'));
+        render();
+      });
+
+      homeSlider.addEventListener('input', () => {
+        state.home = Number(homeSlider.value);
+        if (state.home > state.estate) {
+          state.estate = Math.min(5000000, state.home);
+          estateSlider.value = state.estate;
+        }
+        presetBtns.forEach(b => b.classList.remove('active'));
+        render();
+      });
+
+      presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.estate = Number(btn.dataset.estate);
+          state.home = Number(btn.dataset.home);
+          estateSlider.value = state.estate;
+          homeSlider.value = state.home;
+          presetBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          render();
+        });
+      });
+
+      function calculate() {
+        const e = state.estate;
+        // Realistic Alabama probate fee components (educational 3%–5% band + complexity add-ons)
+        const attorney = e * 0.02 + 2500;
+        const executor = e * 0.015;
+        const court = Math.min(8500, 1400 + e * 0.0028);
+        const ancillary = state.outState ? 5200 + state.home * 0.006 : 0;
+        const guardian = state.minor ? 4500 : 0;
+        const extra = ancillary + guardian;
+
+        const probateLow = e * 0.03 + extra * 0.7;
+        const probateHigh = e * 0.055 + extra * 1.1;
+        const probateMid = attorney + executor + court + extra;
+
+        // One-time trust setup/admin equivalent comparison
+        const trustSetup = 3200 + (e > 1500000 ? 1200 : 0) + (state.outState ? 950 : 0) + (state.minor ? 650 : 0);
+        const savings = Math.max(0, probateMid - trustSetup);
+        const pctLower = probateMid > 0 ? Math.round((savings / probateMid) * 100) : 0;
+
+        let minMos = 10, maxMos = 14;
+        if (e >= 1200000) { minMos += 2; maxMos += 2; }
+        if (state.outState) { minMos += 2; maxMos += 4; }
+        if (state.minor) { maxMos += 2; }
+        maxMos = Math.min(20, maxMos);
+
+        return {
+          attorney, executor, court, extra, ancillary, guardian,
+          probateLow, probateHigh, probateMid, trustSetup, savings, pctLower,
+          minMos, maxMos
+        };
+      }
+
+      function drawChart(d) {
+        const svg = document.getElementById('compChart');
+        const maxVal = Math.max(d.probateMid * 1.14, 15000);
+        const trackX = 132, trackW = 310;
+        const probateW = Math.max(8, (d.probateMid / maxVal) * trackW);
+        const trustW = Math.max(8, (d.trustSetup / maxVal) * trackW);
+
+        // Stacked segments inside Will + Probate bar
+        const wAtt = (d.attorney / d.probateMid) * probateW;
+        const wExe = (d.executor / d.probateMid) * probateW;
+        const wCrt = (d.court / d.probateMid) * probateW;
+        const wExt = Math.max(0, probateW - wAtt - wExe - wCrt);
+
+        svg.innerHTML = `
+          <rect x="0" y="0" width="540" height="164" fill="transparent"/>
+          <g font-family="Roboto, sans-serif" font-size="11" fill="#64748b">
+            <line x1="${trackX}" y1="18" x2="${trackX}" y2="122" stroke="#cbd5e1" stroke-width="1"/>
+            <line x1="${trackX + trackW * 0.5}" y1="18" x2="${trackX + trackW * 0.5}" y2="122" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+            <line x1="${trackX + trackW}" y1="18" x2="${trackX + trackW}" y2="122" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+            <text x="${trackX}" y="138" text-anchor="middle">$0</text>
+            <text x="${trackX + trackW * 0.5}" y="138" text-anchor="middle">${fmt(maxVal * 0.5)}</text>
+            <text x="${trackX + trackW}" y="138" text-anchor="middle">${fmt(maxVal)}</text>
+          </g>
+
+          <text x="4" y="47" font-family="Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Will + Probate</text>
+          <text x="4" y="62" font-family="Roboto, sans-serif" font-size="10.5" fill="#64748b">${d.minMos}–${d.maxMos} mos court</text>
+          <rect x="${trackX}" y="30" width="${trackW}" height="34" rx="8" fill="#e2e8f0"/>
+          <rect x="${trackX}" y="30" width="${wAtt}" height="34" rx="6" fill="#1d4ed8"/>
+          <rect x="${trackX + wAtt}" y="30" width="${wExe}" height="34" fill="#3b82f6"/>
+          <rect x="${trackX + wAtt + wExe}" y="30" width="${wCrt}" height="34" fill="#6ec1e4"/>
+          ${wExt > 1 ? `<rect x="${trackX + wAtt + wExe + wCrt}" y="30" width="${wExt}" height="34" rx="4" fill="#0f172a"/>` : ''}
+          <text x="${trackX + trackW + 10}" y="52" font-family="Roboto Slab, serif" font-size="13.5" font-weight="700" fill="#0f172a">${fmt(d.probateMid)}</text>
+
+          <text x="4" y="99" font-family="Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Living Trust</text>
+          <text x="4" y="114" font-family="Roboto, sans-serif" font-size="10.5" fill="#15803d">4–8 wks private</text>
+          <rect x="${trackX}" y="82" width="${trackW}" height="34" rx="8" fill="#e2e8f0"/>
+          <rect x="${trackX}" y="82" width="${trustW}" height="34" rx="8" fill="#16a34a"/>
+          <text x="${trackX + trackW + 10}" y="104" font-family="Roboto Slab, serif" font-size="13.5" font-weight="700" fill="#15803d">${fmt(d.trustSetup)}</text>
+
+          <g font-family="Roboto, sans-serif" font-size="10.2" fill="#475569">
+            <rect x="4" y="149" width="8" height="8" rx="2" fill="#1d4ed8"/><text x="16" y="157">Attorney</text>
+            <rect x="74" y="149" width="8" height="8" rx="2" fill="#3b82f6"/><text x="86" y="157">Executor</text>
+            <rect x="148" y="149" width="8" height="8" rx="2" fill="#6ec1e4"/><text x="160" y="157">Court/Notice</text>
+            <rect x="242" y="149" width="8" height="8" rx="2" fill="#0f172a"/><text x="254" y="157">Ancillary/Conservatorship</text>
+          </g>
+        `;
+      }
+
+      function renderFlags(d) {
+        const wrap = document.getElementById('flagsWrap');
+        const items = [];
+        if (state.medicaid && state.home > 0) {
+          items.push(`
+            <div class="alert-box danger">
+              <strong>⚠ Medicaid Estate Recovery Exposure: ${fmt(state.home)} in Real Estate</strong>
+              Just like the $200,000 family home warning in Jerry’s Medicaid video, a standard will does <em>not</em> shield a home passing through probate from nursing-home Medicaid estate recovery. An irrevocable asset-protection trust planned well ahead of the 5-year lookback can be reviewed.
+            </div>
+          `);
+        }
+        if (state.outState) {
+          items.push(`
+            <div class="alert-box">
+              <strong>Out-of-State Property Flag (+${fmt(d.ancillary)} est.)</strong>
+              Real estate outside Alabama typically triggers a second, separate “ancillary” probate case unless titled into a funded trust.
+            </div>
+          `);
+        }
+        if (!items.length) {
+          items.push(`
+            <div class="alert-box safe">
+              <strong>Lower Complexity Profile</strong>
+              Even single-state Alabama estates still face 10–14+ months of court supervision under a will alone. Confirm beneficiary &amp; deed funding before locking in a plan.
+            </div>
+          `);
+        }
+        wrap.innerHTML = items.join('');
+      }
+
+      function render() {
+        estateVal.textContent = fmt(state.estate);
+        homeVal.textContent = fmt(state.home);
+
+        const d = calculate();
+        document.getElementById('netSavings').textContent = fmt(d.savings);
+        document.getElementById('savingsPct').textContent = `▼ ${d.pctLower}% Lower Out-of-Pocket`;
+        document.getElementById('probateTotal').textContent = fmt(d.probateMid);
+        document.getElementById('probateRange').textContent = `${fmt(d.probateLow)} – ${fmt(d.probateHigh)}`;
+        document.getElementById('probateMonths').textContent = `${d.minMos}–${d.maxMos} mos`;
+        document.getElementById('trustCost').textContent = fmt(d.trustSetup);
+
+        document.getElementById('bkAttorney').textContent = fmt(d.attorney);
+        document.getElementById('bkExecutor').textContent = fmt(d.executor);
+        document.getElementById('bkCourt').textContent = fmt(d.court);
+        document.getElementById('bkExtra').textContent = fmt(d.extra);
+
+        drawChart(d);
+        renderFlags(d);
+        return d;
+      }
+
+      // Email gate (demo mode — zero external requests)
+      const form = document.getElementById('emailForm');
+      const input = document.getElementById('emailInput');
+      const err = document.getElementById('gateError');
+      const ok = document.getElementById('gateSuccess');
+
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const email = input.value.trim();
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+        if (!valid) {
+          err.style.display = 'block';
+          ok.style.display = 'none';
+          input.focus();
+          return;
+        }
+        err.style.display = 'none';
+        const d = calculate();
+        document.getElementById('confirmedEmail').textContent = email;
+        const bullets = [
+          `Estimated savings of <strong>${fmt(d.savings)}</strong> and roughly <strong>${d.minMos}–${d.maxMos} months</strong> of probate time saved.`,
+          state.medicaid && state.home > 0
+            ? `Review irrevocable Medicaid Asset Protection options for your <strong>${fmt(state.home)}</strong> home equity.`
+            : `Confirm revocable living trust funding so Alabama deeds and bank accounts bypass probate.`,
+          state.outState
+            ? `Consolidate out-of-state property into the trust to prevent ancillary probate fees (+${fmt(d.ancillary)} est.).`
+            : `Bring current deeds, beneficiaries, and existing wills to a Fairhope strategy session (251-517-7507).`
+        ];
+        document.getElementById('unlockedList').innerHTML = bullets.map(b => `<li>${b}</li>`).join('');
+        ok.style.display = 'block';
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

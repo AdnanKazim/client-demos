@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Estate &amp; Benefits Protection Planner | Burr Law</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky: #2ea3f2;
+      --sky-deep: #1b87d1;
+      --gold: #bf964e;
+      --gold-soft: #fbf6ec;
+      --navy: #162331;
+      --navy-soft: #233649;
+      --bg: #f5f8fb;
+      --card: #ffffff;
+      --line: #dbe4ee;
+      --ink: #162331;
+      --muted: #526171;
+      --good: #1f7a52;
+      --warn-bg: #fff8eb;
+      --warn-border: #edd39c;
+      --shadow: 0 22px 46px -28px rgba(22, 35, 49, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background:
+        radial-gradient(860px 380px at 88% -8%, rgba(46, 163, 242, 0.14), transparent 60%),
+        radial-gradient(680px 320px at 4% 4%, rgba(191, 150, 78, 0.12), transparent 62%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Abhaya Libre', Georgia, serif;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .logo-pill {
+      background: var(--navy);
+      padding: 8px 16px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 8px 20px -10px rgba(22, 35, 49, 0.55);
+      border: 1px solid rgba(191, 150, 78, 0.45);
+    }
+    .logo-pill img {
+      height: 34px;
+      width: auto;
+      max-width: 160px;
+      display: block;
+    }
+    .loc-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #e8f4fd;
+      border: 1px solid #c6e3fa;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .phone-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .phone-link:hover { border-color: var(--gold); color: #8c6b2f; }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .hero-copy { flex: 1 1 560px; min-width: 0; }
+    .eyebrow {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: #96702f;
+      margin-bottom: 4px;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+      line-height: 1.06;
+      color: var(--navy);
+    }
+    .hero p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: clamp(0.92rem, 1.3vw, 1rem);
+      max-width: 65ch;
+    }
+    .hero-note {
+      flex: 0 1 300px;
+      min-width: 0;
+      background: var(--gold-soft);
+      border: 1px solid #ead8b2;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.79rem;
+      color: #5c461f;
+    }
+    .hero-note strong { color: var(--navy); }
+
+    /* Split Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .group-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sky-deep);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .group-label.spaced { margin-top: 16px; }
+
+    /* Scenario Selector Cards */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .scen-btn {
+      min-height: 74px;
+      padding: 10px 9px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #f9fbfd;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.16s;
+    }
+    .scen-btn:hover { border-color: var(--sky); }
+    .scen-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      box-shadow: 0 10px 20px -12px rgba(22, 35, 49, 0.6);
+    }
+    .scen-icon { font-size: 1.25rem; line-height: 1; }
+    .scen-name { font-size: 0.76rem; font-weight: 700; line-height: 1.2; }
+
+    /* Checkboxes */
+    .check-list { display: flex; flex-direction: column; gap: 8px; }
+    .check-item {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .check-item:hover { border-color: var(--sky); }
+    .check-item.checked {
+      border-color: var(--sky);
+      background: #f1f9fe;
+    }
+    .box {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #b6c4d4;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      transition: all 0.15s;
+    }
+    .check-item.checked .box { background: var(--sky); border-color: var(--sky); }
+    .check-item.checked .box::after { content: '✓'; }
+    .check-text strong { display: block; font-size: 0.85rem; color: var(--navy); }
+    .check-text span { display: block; font-size: 0.73rem; color: var(--muted); }
+
+    /* Urgency Chips */
+    .urgency-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .urg-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .urg-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #78581f;
+      font-weight: 700;
+    }
+
+    /* Right Roadmap */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .progress-header h2 { font-size: 1.45rem; color: var(--navy); line-height: 1.1; }
+    .ready-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #e8f4fd;
+      color: var(--sky-deep);
+    }
+    .pbar-bg {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e6edf4;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .pbar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sky), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    /* Warning Callout */
+    .warn-box {
+      border-radius: 12px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      padding: 11px 14px;
+      font-size: 0.8rem;
+      color: #5b4316;
+      margin-bottom: 14px;
+      line-height: 1.42;
+    }
+    .warn-box strong { color: #7c4d08; display: block; margin-bottom: 2px; }
+
+    /* 4-Stage Roadmap */
+    .roadmap {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .stage {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      background: #fcfdff;
+    }
+    .stage-num {
+      flex: 0 0 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+    .stage.highlight {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .stage.highlight .stage-num { background: var(--gold); color: #fff; }
+    .stage-body { min-width: 0; }
+    .stage-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stage-tag {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e8f4fd;
+      color: var(--sky-deep);
+    }
+    .stage-desc {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* Email Gate */
+    .gate {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .gate h3 { font-size: 1.25rem; color: #f6dfaf; margin-bottom: 2px; }
+    .gate p { margin: 0 0 10px; font-size: 0.79rem; color: #cbd5e1; }
+    .gate-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .gate-input {
+      flex: 1 1 200px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #fff;
+      color: var(--navy);
+      font-size: 0.89rem;
+      font-family: inherit;
+    }
+    .gate-btn {
+      flex: 0 0 auto;
+      min-height: 46px;
+      padding: 10px 17px;
+      border: none;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #162331;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .gate-btn:hover { background: #cfa85f; }
+    .gate-err { display: none; margin-top: 6px; font-size: 0.76rem; color: #fecaca; }
+    .gate-ok {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(46, 163, 242, 0.16);
+      border: 1px solid rgba(191, 150, 78, 0.5);
+      font-size: 0.79rem;
+      color: #eef6fc;
+    }
+
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .wrap { padding: 14px 16px 28px; }
+      .card { padding: 16px; }
+      .scenario-grid { grid-template-columns: 1fr; }
+      .urgency-row { grid-template-columns: 1fr; }
+      .gate-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-pill">
+          <img src="./logo.png" alt="Burr Law Logo" />
+        </div>
+        <span class="loc-chip">Aurora &amp; Denver, CO</span>
+      </div>
+      <a class="phone-link" href="tel:7205002076">☎ (720) 500-2076 · Law Office of Anna L. Burr</a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Interactive Colorado Protection Planner</div>
+        <h1>Family Estate &amp; Benefits Protection Planner</h1>
+        <p>You came here to feel confident about what comes next. Select your family scenario below to generate a tailored 4-stage Colorado protection roadmap in seconds.</p>
+      </div>
+      <div class="hero-note">
+        <strong>Avoid DIY Probate Disputes:</strong> Proper Colorado wills, Special Needs Trusts, and POA safeguards protect both relationships and eligibility.
+      </div>
+    </section>
+
+    <main class="grid">
+      <!-- Left: Controls -->
+      <section class="card" aria-label="Family scenario selector">
+        <div class="group-label">1 · Who are you planning for?</div>
+        <div class="scenario-grid" id="scenarioGrid">
+          <button type="button" class="scen-btn" data-scen="self">
+            <span class="scen-icon">🏡</span>
+            <span class="scen-name">Self or Spouse</span>
+          </button>
+          <button type="button" class="scen-btn" data-scen="parent">
+            <span class="scen-icon">🤝</span>
+            <span class="scen-name">Aging Parent</span>
+          </button>
+          <button type="button" class="scen-btn active" data-scen="special">
+            <span class="scen-icon">🛡️</span>
+            <span class="scen-name">Child w/ Disability<br/>(SSI / Medicaid)</span>
+          </button>
+        </div>
+
+        <div class="group-label spaced">2 · Select your current situation</div>
+        <div class="check-list" id="checkList">
+          <button type="button" class="check-item checked" data-key="home">
+            <span class="box" aria-hidden="true"></span>
+            <span class="check-text">
+              <strong>Own a home or Colorado real estate</strong>
+              <span>Keep title aligned &amp; simplify probate transfer</span>
+            </span>
+          </button>
+          <button type="button" class="check-item checked" data-key="benefits">
+            <span class="box" aria-hidden="true"></span>
+            <span class="check-text">
+              <strong>Loved one receives SSI or Medicaid benefits</strong>
+              <span>Flag direct inheritance disqualification risks</span>
+            </span>
+          </button>
+          <button type="button" class="check-item" data-key="poa">
+            <span class="box" aria-hidden="true"></span>
+            <span class="check-text">
+              <strong>Need POA agent authority &amp; pay rules</strong>
+              <span>Clarify what an agent can/cannot change or charge</span>
+            </span>
+          </button>
+          <button type="button" class="check-item" data-key="existing">
+            <span class="box" aria-hidden="true"></span>
+            <span class="check-text">
+              <strong>Already have an older will or trust</strong>
+              <span>Check for post-divorce &amp; outdated beneficiary traps</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="group-label spaced">3 · Timeline / Urgency</div>
+        <div class="urgency-row" id="urgencyRow">
+          <button type="button" class="urg-btn" data-urg="proactive">Proactive (6–12 mo)</button>
+          <button type="button" class="urg-btn active" data-urg="soon">Soon (1–3 mo)</button>
+          <button type="button" class="urg-btn" data-urg="urgent">Urgent Care / Loss</button>
+        </div>
+      </section>
+
+      <!-- Right: Live 4-Stage Roadmap -->
+      <section class="card" aria-label="Personalized protection roadmap">
+        <div class="progress-header">
+          <h2>Your 4-Stage Protection Roadmap</h2>
+          <span class="ready-pill" id="readyPill">42% Readiness</span>
+        </div>
+        <div class="pbar-bg"><div class="pbar-fill" id="pbarFill" style="width:42%"></div></div>
+
+        <div id="warnArea"></div>
+
+        <div class="roadmap" id="roadmap"></div>
+
+        <div class="gate">
+          <h3>Save Your Customized Burr Law Roadmap</h3>
+          <p>Enter your email to receive this 4-stage Colorado planning checklist and consultation prep notes (demo mode).</p>
+          <form class="gate-form" id="gateForm" novalidate>
+            <input type="email" id="emailInput" class="gate-input" placeholder="you@example.com" autocomplete="email" aria-label="Email address" />
+            <button type="submit" class="gate-btn">Email Roadmap</button>
+          </form>
+          <div class="gate-err" id="gateErr">Please enter a valid email address.</div>
+          <div class="gate-ok" id="gateOk"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Interactive prototype built for <strong>Burr Law · Law Office of Anna L. Burr</strong> · Aurora, CO</span>
+      <span>Educational planner only — Colorado law varies by family circumstance. Not legal advice.</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        scen: 'special',
+        home: true,
+        benefits: true,
+        poa: false,
+        existing: false,
+        urgency: 'soon'
+      };
+
+      document.querySelectorAll('.scen-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scen = btn.dataset.scen;
+          document.querySelectorAll('.scen-btn').forEach(b => b.classList.toggle('active', b === btn));
+          if (state.scen === 'special' && !state.benefits) {
+            state.benefits = true;
+            document.querySelector('[data-key="benefits"]').classList.add('checked');
+          }
+          render();
+        });
+      });
+
+      document.querySelectorAll('.check-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.key;
+          state[k] = !state[k];
+          btn.classList.toggle('checked', state[k]);
+          render();
+        });
+      });
+
+      document.querySelectorAll('.urg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.urgency = btn.dataset.urg;
+          document.querySelectorAll('.urg-btn').forEach(b => b.classList.toggle('active', b === btn));
+          render();
+        });
+      });
+
+      function render() {
+        // Readiness score calculation
+        let score = 26;
+        if (state.existing) score += 28;
+        if (!state.benefits) score += 10;
+        if (state.urgency === 'proactive') score += 16;
+        else if (state.urgency === 'soon') score += 10;
+        if (state.home && state.existing) score += 8;
+        if (!state.poa) score += 6;
+        score = Math.min(88, Math.max(18, score));
+
+        document.getElementById('readyPill').textContent = `${score}% Readiness`;
+        document.getElementById('pbarFill').style.width = `${score}%`;
+
+        // Warning callout tailored to Anna Burr's videos
+        const warns = [];
+        if (state.benefits || state.scen === 'special') {
+          warns.push(`<strong>⚠ SSI / Medicaid Inheritance Protection Alert</strong> Leaving cash or a house directly to a loved one on SSI or Medicaid can immediately disqualify them from vital benefits. Use a properly drafted Colorado <em>Special Needs / Supplemental Needs Trust</em> instead of outright gifts.`);
+        }
+        if (state.poa) {
+          warns.push(`<strong>Power of Attorney Guardrail</strong> In Colorado, a financial POA agent <em>cannot</em> rewrite your will after incapacity—and any agent compensation must be documented as “reasonable pay” to avoid family disputes.`);
+        }
+        if (state.existing && warns.length < 2) {
+          warns.push(`<strong>Outdated Beneficiary Check</strong> Even after divorce, an old retirement or life insurance beneficiary designation can override your will. Audit every account title during your update.`);
+        }
+        if (!warns.length) {
+          warns.push(`<strong>Why Plan Before Crisis Hits</strong> DIY probate paperwork often stalls when deadlines arrive and heirs disagree. Mapping your plan early keeps Colorado families out of court disputes.`);
+        }
+        document.getElementById('warnArea').innerHTML = `<div class="warn-box">${warns[0]}</div>`;
+
+        // 4-Stage Roadmap
+        const urgencyTag = state.urgency === 'urgent' ? 'Do This Week' : state.urgency === 'soon' ? '30–60 Days' : 'Next 6 Months';
+        const stages = [
+          {
+            title: '1. Immediate Safeguards',
+            tag: urgencyTag,
+            highlight: state.urgency === 'urgent',
+            desc: state.scen === 'parent'
+              ? 'Inventory bank accounts, home deed, medications, and existing legal binders before a hospitalization forces emergency guardianship.'
+              : state.scen === 'special'
+              ? 'Pause any direct inheritance designations (life insurance/IRAs) that list your child personally—redirect only after a trust exists.'
+              : 'Clarify your core goals: who handles finances, healthcare, and minor children if something unexpected happens.'
+          },
+          {
+            title: '2. Benefits & Trust Strategy',
+            tag: state.benefits ? 'Special Needs Priority' : state.home ? 'Home Protection' : 'Will / Trust',
+            highlight: state.benefits || state.scen === 'special',
+            desc: state.benefits
+              ? 'Draft a Third-Party Special Needs Trust to receive your estate, home equity, or life insurance without jeopardizing SSI or Medicaid.'
+              : state.home
+              ? 'Structure Colorado real estate inside a funded Revocable Trust or coordinated deed strategy to simplify transfer and curb probate disputes.'
+              : 'Compare a Colorado Will vs. Revocable Living Trust to match privacy, simplicity, and family structure.'
+          },
+          {
+            title: '3. POA & Incapacity Rules',
+            tag: state.poa ? 'Agent Pay Rules' : 'Durable POA',
+            highlight: state.poa,
+            desc: state.poa
+              ? 'Execute durable Financial & Medical POAs specifying record-keeping rules, reasonable agent compensation, and strict limits on modifying beneficiary plans.'
+              : 'Sign current Colorado Durable Financial & Medical Powers of Attorney so trusted family can act immediately without court intervention.'
+          },
+          {
+            title: '4. Ongoing Review & Funding',
+            tag: 'Annual Check',
+            highlight: state.existing,
+            desc: state.existing
+              ? 'Audit every retirement, bank, and insurance beneficiary for divorce/life changes and retitle newly acquired assets into your plan.'
+              : 'Confirm trust funding, store originals safely, and walk your chosen agents through their roles with your Aurora/Denver advisory team.'
+          }
+        ];
+
+        document.getElementById('roadmap').innerHTML = stages.map((st, idx) => `
+          <div class="stage ${st.highlight ? 'highlight' : ''}">
+            <div class="stage-num">${idx + 1}</div>
+            <div class="stage-body">
+              <div class="stage-title">${st.title.replace(/^\d+\.\s*/, '')} <span class="stage-tag">${st.tag}</span></div>
+              <p class="stage-desc">${st.desc}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Gate
+      document.getElementById('gateForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('emailInput').value.trim();
+        const err = document.getElementById('gateErr');
+        const ok = document.getElementById('gateOk');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          err.style.display = 'block'; ok.style.display = 'none'; return;
+        }
+        err.style.display = 'none';
+        const label = state.scen === 'special' ? 'Special Needs / Benefits Protection' : state.scen === 'parent' ? 'Aging Parent Care & Probate' : 'Self & Spouse Estate Plan';
+        ok.innerHTML = `<strong>Demo Unlocked — Roadmap saved for ${email}.</strong><br/>Focus: <em>${label}</em> (${state.urgency === 'urgent' ? 'Urgent timeline' : state.urgency === 'soon' ? '1–3 month timeline' : 'Proactive planning'}). Call Burr Law at (720) 500-2076 to turn this blueprint into signed Colorado documents.`;
+        ok.style.display = 'block';
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

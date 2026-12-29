@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WA Estate Tax &amp; Long-Term Care Gap Check | ELG Estate Planning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #8c0d56;
+      --primary-deep: #6b0841;
+      --secondary: #a1a367;
+      --secondary-soft: #f2f3e8;
+      --ink: #2b2629;
+      --ink-muted: #5a5256;
+      --bg: #f6f1f4;
+      --card: #ffffff;
+      --line: #e4d8df;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --warn: #9a5b08;
+      --warn-bg: #fff8eb;
+      --good: #3d6b2e;
+      --good-bg: #eff7ec;
+      --shadow: 0 20px 44px -26px rgba(140, 13, 86, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background:
+        radial-gradient(840px 380px at 94% -8%, rgba(161, 163, 103, 0.22), transparent 62%),
+        radial-gradient(720px 340px at 4% 2%, rgba(140, 13, 86, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; margin: 0; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 6px 14px;
+      box-shadow: 0 4px 12px -6px rgba(43, 38, 41, 0.14);
+    }
+    .logo-pill img {
+      height: 36px;
+      width: auto;
+      max-width: 140px;
+      display: block;
+    }
+    .region-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--primary);
+      background: rgba(140, 13, 86, 0.07);
+      border: 1px solid rgba(140, 13, 86, 0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .phone-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .hero-main { flex: 1 1 560px; min-width: 0; }
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.1vw, 2.25rem);
+      line-height: 1.16;
+      color: var(--ink);
+    }
+    .hero p {
+      margin: 8px 0 0;
+      color: var(--ink-muted);
+      font-size: clamp(0.92rem, 1.3vw, 1rem);
+      max-width: 66ch;
+    }
+    .stat-ribbon {
+      flex: 0 1 300px;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .stat-chip {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--secondary);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .stat-chip strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .stat-chip span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    /* Stepper */
+    .step-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .step-pill {
+      flex: 1 1 0;
+      min-width: 58px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #faf7f9;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .step-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .step-pill.done:not(.active) {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: #484a22;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #efe6eb;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .q-meta {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .q-title {
+      font-size: clamp(1.18rem, 2vw, 1.38rem);
+      color: var(--ink);
+      line-height: 1.28;
+      margin-bottom: 6px;
+    }
+    .q-hint {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-card {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+    .opt-card:hover {
+      border-color: var(--primary);
+      background: #fdf9fb;
+    }
+    .opt-card.selected {
+      border-color: var(--primary);
+      background: #f9eef4;
+      box-shadow: 0 0 0 2px rgba(140, 13, 86, 0.12);
+    }
+    .opt-title {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .opt-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .opt-radio {
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #cbb7c2;
+      display: grid;
+      place-items: center;
+    }
+    .opt-card.selected .opt-radio {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+    .opt-card.selected .opt-radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #f0e8ec;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-deep); color: #fff; }
+    .edu-note {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--secondary-soft);
+      border-left: 4px solid var(--secondary);
+      font-size: 0.79rem;
+      color: #3f4122;
+      line-height: 1.42;
+    }
+
+    /* Right Scorecard */
+    .gauge-area {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #efe6eb;
+      margin-bottom: 16px;
+    }
+    .ring-wrap {
+      flex: 0 0 132px;
+      width: 132px;
+      max-width: 100%;
+    }
+    .ring-wrap svg { width: 100%; height: auto; display: block; }
+    .score-summary { flex: 1 1 190px; min-width: 0; }
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tier-high { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecdca; }
+    .tier-mid { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
+    .tier-low { background: var(--good-bg); color: var(--good); border: 1px solid #b7dfaa; }
+    .score-summary h3 { font-size: 1.15rem; color: var(--ink); margin-bottom: 4px; }
+    .score-summary p { margin: 0; font-size: 0.83rem; color: var(--ink-muted); }
+
+    .pillar-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .pillars { display: flex; flex-direction: column; gap: 11px; margin-bottom: 16px; }
+    .pillar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .pillar-head span:last-child { font-variant-numeric: tabular-nums; color: var(--primary); }
+    .bar-bg {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #efe6eb;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease, background 0.25s;
+    }
+
+    .callout {
+      border-radius: 12px;
+      border: 1px solid #e4d8df;
+      background: #faf7f9;
+      padding: 12px 14px;
+      font-size: 0.81rem;
+      color: var(--ink);
+      margin-bottom: 15px;
+      line-height: 1.44;
+    }
+    .callout strong { color: var(--primary); }
+
+    /* Email Gate */
+    .gate {
+      border: 1px solid rgba(140, 13, 86, 0.22);
+      background: linear-gradient(180deg, #faf1f6 0%, #ffffff 100%);
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .gate h3 { font-size: 1rem; color: var(--ink); margin-bottom: 3px; }
+    .gate p { margin: 0 0 11px; font-size: 0.81rem; color: var(--ink-muted); }
+    .gate-form { display: flex; gap: 9px; flex-wrap: wrap; }
+    .gate-input {
+      flex: 1 1 200px;
+      width: 100%;
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1px solid #cbb7c2;
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(140, 13, 86, 0.14);
+    }
+    .gate-btn {
+      flex: 0 0 auto;
+      min-height: 46px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .gate-btn:hover { background: var(--primary-deep); }
+    .gate-err { display: none; margin-top: 7px; font-size: 0.78rem; color: var(--danger); }
+    .checklist {
+      display: none;
+      margin-top: 11px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--good-bg);
+      border: 1px solid #b7dfaa;
+      font-size: 0.81rem;
+      color: #203c17;
+    }
+    .checklist ul { margin: 6px 0 0; padding-left: 18px; }
+    .checklist li { margin-bottom: 4px; }
+
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .wrap { padding: 14px 16px 28px; }
+      .card { padding: 16px; }
+      .stat-ribbon { flex: 1 1 100%; }
+      .gate-btn { width: 100%; }
+      .gauge-area { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="logo-pill">
+          <img src="./logo.png" alt="ELG Estate Planning Logo" />
+        </div>
+        <span class="region-tag">Spokane · Tri-Cities · Seattle</span>
+      </div>
+      <a class="phone-pill" href="tel:5094680551">☎ (509) 468-0551 · Elder Law Group</a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">Washington Elder Law &amp; Asset Protection</div>
+        <h1>WA Estate Tax &amp; Long-Term Care Gap Check</h1>
+        <p>Most standard estate plans handle who gets what—but leave open Washington estate tax exposure and long-term care costs. Take this 60-second 5-question check.</p>
+      </div>
+      <div class="stat-ribbon">
+        <div class="stat-chip">
+          <strong>~$2.193M*</strong>
+          <span>Baseline WA tax guide (*verify $3M+ updates)</span>
+        </div>
+        <div class="stat-chip">
+          <strong>$14,759/mo</strong>
+          <span>Avg. WA skilled nursing care cited by ELG</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="grid">
+      <!-- Left: 5-Question Diagnostic -->
+      <section class="card" aria-label="Diagnostic questions">
+        <div class="step-bar" id="stepBar"></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div id="questionArea"></div>
+
+        <div class="nav-row">
+          <button type="button" class="btn" id="prevBtn">← Previous</button>
+          <span style="font-size:0.78rem; color:var(--ink-muted);" id="answeredCount">0 of 5 reviewed</span>
+          <button type="button" class="btn btn-primary" id="nextBtn">Next Question →</button>
+        </div>
+
+        <div class="edu-note" id="eduNote"></div>
+      </section>
+
+      <!-- Right: Live Readiness Dashboard -->
+      <aside class="card" aria-label="Live readiness score">
+        <div class="gauge-area">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 132 132" role="img" aria-label="Readiness score gauge">
+              <circle cx="66" cy="66" r="54" fill="none" stroke="#efe6eb" stroke-width="12" />
+              <circle id="ringArc" cx="66" cy="66" r="54" fill="none" stroke="#8c0d56" stroke-width="12"
+                stroke-linecap="round" transform="rotate(-90 66 66)"
+                stroke-dasharray="339.29" stroke-dashoffset="339.29"
+                style="transition: stroke-dashoffset 0.45s ease, stroke 0.3s ease;" />
+              <text id="ringNum" x="66" y="64" text-anchor="middle" font-family="Playfair Display, serif" font-size="30" font-weight="700" fill="#2b2629">52</text>
+              <text x="66" y="84" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#5a5256" letter-spacing="0.06em">READINESS</text>
+            </svg>
+          </div>
+          <div class="score-summary">
+            <div id="tierBadge" class="tier-badge tier-mid">Gaps Found</div>
+            <h3 id="tierTitle">Standard Plan Exposure</h3>
+            <p id="tierDesc">Scores update live as you select answers across all 5 Washington readiness pillars.</p>
+          </div>
+        </div>
+
+        <div class="pillar-title">WA Estate Tax &amp; LTC Gap Breakdown</div>
+        <div class="pillars" id="pillars"></div>
+
+        <div class="callout" id="taxCallout"></div>
+
+        <div class="gate">
+          <h3>Unlock Your Personalized WA Action Checklist</h3>
+          <p>Enter your email to reveal your tailored Washington Estate Tax, Medicaid &amp; Document Access checklist (demo mode).</p>
+          <form class="gate-form" id="gateForm" novalidate>
+            <input type="email" id="emailInput" class="gate-input" placeholder="you@example.com" autocomplete="email" aria-label="Email address" />
+            <button type="submit" class="gate-btn">Unlock Checklist</button>
+          </form>
+          <div class="gate-err" id="gateErr">Please enter a valid email address.</div>
+          <div class="checklist" id="checklistBox">
+            <strong>Checklist unlocked for <span id="confirmedEmail"></span>:</strong>
+            <ul id="checklistItems"></ul>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Interactive prototype built for <strong>ELG Estate Planning</strong> · Washington Elder Law</span>
+      <span>Educational estimate only — WA estate tax threshold note (~$2.193M historical baseline; verify current statutory exemption). Not legal advice.</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const questions = [
+        {
+          id: 'value',
+          label: 'Q1',
+          pillar: 'WA Estate Tax Shield',
+          title: 'How does your total estate compare to Washington’s estate tax threshold?',
+          hint: 'Include home equity, retirement accounts, life insurance death benefit, and investments.',
+          edu: '<strong>WA Estate vs. Inheritance Tax:</strong> Washington has no inheritance tax, but imposes its own state estate tax (historically referenced around ~$2.193M, with recent legislative updates raising exemptions to $3M+).',
+          options: [
+            { title: 'Under $1.5M total estate', sub: 'Currently below typical WA state estate tax thresholds', score: 20, taxRisk: 'low' },
+            { title: '$1.5M – $2.19M (Approaching threshold)', sub: 'Growth or life insurance could push you over', score: 13, taxRisk: 'watch' },
+            { title: '$2.2M – $3.5M (Threshold exposure zone)', sub: 'Credit-shelter or marital trust planning recommended', score: 7, taxRisk: 'high' },
+            { title: 'Over $3.5M or unsure', sub: 'Immediate WA estate tax modeling advised', score: 4, taxRisk: 'high' }
+          ]
+        },
+        {
+          id: 'plan',
+          label: 'Q2',
+          pillar: 'Asset Protection Plan',
+          title: 'What type of estate plan do you currently have in place?',
+          hint: 'Many families rely on a basic will without realizing it does not protect assets from care costs.',
+          edu: '<strong>ELG Insight:</strong> Standard wills distribute assets after death, but rarely shield a spouse or family home if long-term care strikes first.',
+          options: [
+            { title: 'No formal plan yet', sub: 'Relying on Washington default intestacy rules', score: 2 },
+            { title: 'Basic Will only', sub: 'Goes through probate; limited tax/LTC shielding', score: 8 },
+            { title: 'Revocable Living Trust', sub: 'Avoids probate, may still leave LTC/tax gaps open', score: 14 },
+            { title: 'Asset Protection Trust / Elder Law Plan', sub: 'Built for both WA tax efficiency & care protection', score: 20 }
+          ]
+        },
+        {
+          id: 'ltc',
+          label: 'Q3',
+          pillar: 'Long-Term Care Readiness',
+          title: 'How prepared are you if skilled nursing care is needed ($14,759/mo WA avg)?',
+          hint: 'One 2-year nursing stay in Washington can exceed $350,000.',
+          edu: '<strong>Don’t Plan for Only Half the Risk:</strong> As Managing Partner Lynn St. Louis notes, most plans handle death distribution—not multi-year nursing home costs.',
+          options: [
+            { title: 'No strategy / would pay out of pocket', sub: 'Savings and home equity could deplete rapidly', score: 3 },
+            { title: 'Relying on Medicare / hope it won’t happen', sub: 'Medicare covers only limited short-term rehab', score: 6 },
+            { title: 'Long-term care insurance or partial reserve', sub: 'Good buffer—confirm policy inflation rider', score: 14 },
+            { title: 'Dedicated Medicaid / Asset Protection Strategy', sub: 'Clear funding roadmap for spouse & heirs', score: 20 }
+          ]
+        },
+        {
+          id: 'alignment',
+          label: 'Q4',
+          pillar: 'Deed & Document Access',
+          title: 'Are your deeds, beneficiaries, and original documents aligned and findable?',
+          hint: 'Think: could a loved one locate your estate binder during an ICU emergency?',
+          edu: '<strong>“Don’t Leave Them Guessing”:</strong> In a real ELG story, a friend spent 3 days searching a closet while someone lay on life support because nobody knew where the POA lived.',
+          options: [
+            { title: 'Not sure where originals or passwords live', sub: 'High risk of emergency delays & frozen accounts', score: 3 },
+            { title: 'Documents exist, beneficiaries unreviewed', sub: 'Old accounts may override your will or trust', score: 9 },
+            { title: 'Reviewed in the last 3–5 years', sub: 'Mostly aligned—check property deeds & digital access', score: 15 },
+            { title: 'Fully aligned + accessible emergency binder', sub: 'Family knows exact location & named contacts', score: 20 }
+          ]
+        },
+        {
+          id: 'poa',
+          label: 'Q5',
+          pillar: 'Incapacity & POA',
+          title: 'When were your Financial & Healthcare Powers of Attorney last updated?',
+          hint: 'Banks and hospitals frequently hesitate over stale or vague POA forms.',
+          edu: '<strong>Updated WA Powers of Attorney:</strong> Durable POAs with explicit gifting/Medicaid planning powers prevent costly court guardianship if capacity declines.',
+          options: [
+            { title: 'Do not have POAs signed', sub: 'Family may need court guardianship to step in', score: 2 },
+            { title: 'Signed 6+ years ago (or out of state)', sub: 'Language may miss modern WA care provisions', score: 8 },
+            { title: 'Signed 2–5 years ago', sub: 'Solid baseline—verify backup agents', score: 15 },
+            { title: 'Updated within 2 years with WA elder law terms', sub: 'Ready for financial, tax, and medical care', score: 20 }
+          ]
+        }
+      ];
+
+      // Default selections give an intriguing starting score immediately above the fold
+      const answers = [2, 1, 1, 1, 1];
+      let current = 0;
+
+      const stepBar = document.getElementById('stepBar');
+      const progressFill = document.getElementById('progressFill');
+      const qArea = document.getElementById('questionArea');
+      const eduNote = document.getElementById('eduNote');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      function renderSteps() {
+        stepBar.innerHTML = questions.map((q, i) => `
+          <button type="button" class="step-pill ${i === current ? 'active' : 'done'}" data-step="${i}">
+            ${q.label}
+          </button>
+        `).join('');
+        stepBar.querySelectorAll('.step-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            current = Number(btn.dataset.step);
+            renderQuestion();
+          });
+        });
+      }
+
+      function renderQuestion() {
+        const q = questions[current];
+        const sel = answers[current];
+        progressFill.style.width = `${((current + 1) / questions.length) * 100}%`;
+        renderSteps();
+        qArea.innerHTML = `
+          <div class="q-meta">Question ${current + 1} of ${questions.length} · ${q.pillar}</div>
+          <h2 class="q-title">${q.title}</h2>
+          <p class="q-hint">${q.hint}</p>
+          <div class="options">
+            ${q.options.map((opt, idx) => `
+              <button type="button" class="opt-card ${sel === idx ? 'selected' : ''}" data-opt="${idx}">
+                <span>
+                  <span class="opt-title">${opt.title}</span>
+                  <span class="opt-sub">${opt.sub}</span>
+                </span>
+                <span class="opt-radio" aria-hidden="true"></span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        qArea.querySelectorAll('.opt-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            answers[current] = Number(btn.dataset.opt);
+            renderQuestion();
+            updateScorecard();
+          });
+        });
+        eduNote.innerHTML = q.edu;
+        prevBtn.disabled = current === 0;
+        nextBtn.textContent = current === questions.length - 1 ? 'Review Results ✓' : 'Next Question →';
+        document.getElementById('answeredCount').textContent = `${current + 1} of ${questions.length} step`;
+      }
+
+      prevBtn.addEventListener('click', () => {
+        if (current > 0) { current--; renderQuestion(); }
+      });
+      nextBtn.addEventListener('click', () => {
+        if (current < questions.length - 1) { current++; renderQuestion(); }
+        else { document.getElementById('emailInput').focus(); }
+      });
+
+      function updateScorecard() {
+        const total = questions.reduce((sum, q, i) => sum + q.options[answers[i]].score, 0);
+        const circ = 2 * Math.PI * 54;
+        const offset = circ * (1 - total / 100);
+        const arc = document.getElementById('ringArc');
+        arc.style.strokeDashoffset = offset.toFixed(1);
+        document.getElementById('ringNum').textContent = total;
+
+        const badge = document.getElementById('tierBadge');
+        const title = document.getElementById('tierTitle');
+        const desc = document.getElementById('tierDesc');
+
+        if (total >= 78) {
+          arc.style.stroke = '#3d6b2e';
+          badge.className = 'tier-badge tier-low';
+          badge.textContent = 'Protected';
+          title.textContent = 'Strong Washington Readiness';
+          desc.textContent = 'Your plan covers key tax, care, and access areas. Keep annual updates on file.';
+        } else if (total >= 48) {
+          arc.style.stroke = '#a1a367';
+          badge.className = 'tier-badge tier-mid';
+          badge.textContent = 'Gaps Found';
+          title.textContent = 'Moderate Estate & Care Gaps';
+          desc.textContent = 'A standard plan leaves open exposure to WA estate tax rules or long-term care costs.';
+        } else {
+          arc.style.stroke = '#8c0d56';
+          badge.className = 'tier-badge tier-high';
+          badge.textContent = 'High Exposure';
+          title.textContent = 'Urgent Review Recommended';
+          desc.textContent = 'Multiple critical gaps could force court oversight, tax erosion, or care spend-down.';
+        }
+
+        // Breakdown bars
+        const pillarsEl = document.getElementById('pillars');
+        pillarsEl.innerHTML = questions.map((q, i) => {
+          const pct = Math.round((q.options[answers[i]].score / 20) * 100);
+          const color = pct >= 75 ? '#3d6b2e' : pct >= 45 ? '#a1a367' : '#8c0d56';
+          return `
+            <div>
+              <div class="pillar-head"><span>${q.pillar}</span><span>${pct}%</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${pct}%; background:${color};"></div></div>
+            </div>
+          `;
+        }).join('');
+
+        // Dynamic callout
+        const valOpt = questions[0].options[answers[0]];
+        const taxCallout = document.getElementById('taxCallout');
+        if (valOpt.taxRisk === 'high') {
+          taxCallout.innerHTML = `<strong>WA Estate Tax Alert:</strong> Your estate falls in or above the typical ~$2.193M historical / $3M updated WA exemption range. Without credit-shelter or gifting strategy, state estate taxes can apply on top of care costs.`;
+        } else if (valOpt.taxRisk === 'watch') {
+          taxCallout.innerHTML = `<strong>Watchlist Zone:</strong> Home appreciation and retirement growth could push you across Washington’s estate tax line. Pair your review with long-term care shielding.`;
+        } else {
+          taxCallout.innerHTML = `<strong>Primary Focus — Long-Term Care:</strong> Even below Washington’s estate tax line, nursing home care (~$14,759/mo) can rapidly erode a family home without updated asset protection &amp; POAs.`;
+        }
+      }
+
+      // Email gate (demo mode)
+      const gateForm = document.getElementById('gateForm');
+      const emailInput = document.getElementById('emailInput');
+      const gateErr = document.getElementById('gateErr');
+      const checklistBox = document.getElementById('checklistBox');
+
+      gateForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          gateErr.style.display = 'block';
+          checklistBox.style.display = 'none';
+          emailInput.focus();
+          return;
+        }
+        gateErr.style.display = 'none';
+        document.getElementById('confirmedEmail').textContent = email;
+        const weak = questions
+          .map((q, i) => ({ name: q.pillar, pct: Math.round((q.options[answers[i]].score / 20) * 100) }))
+          .sort((a, b) => a.pct - b.pct);
+        const items = [
+          `Top priority: Strengthen <strong>${weak[0].name}</strong> (${weak[0].pct}% ready).`,
+          `Second focus: Review <strong>${weak[1].name}</strong> (${weak[1].pct}% ready) with a WA elder law attorney.`,
+          `Create a 1-page “Where It Lives” binder (deeds, passwords, POAs, pet & bill instructions) before an emergency.`,
+          `Schedule a Spokane, Tri-Cities, or Seattle consultation with ELG Estate Planning (509-468-0551).`
+        ];
+        document.getElementById('checklistItems').innerHTML = items.map(t => `<li>${t}</li>`).join('');
+        checklistBox.style.display = 'block';
+      });
+
+      renderQuestion();
+      updateScorecard();
+    })();
+  </script>
+</body>
+</html>

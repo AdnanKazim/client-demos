@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Florida Inherited Home Cost &amp; Proceeds Calculator | Carolynn Castillo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #c0104a;
+      --primary-soft: #fdecf2;
+      --secondary: #05b6c5;
+      --secondary-dark: #038a96;
+      --secondary-soft: #e6f8fa;
+      --accent: #ff65c3;
+      --bg: #f8fbfc;
+      --surface: #ffffff;
+      --border: #d8e6ea;
+      --ink: #13222b;
+      --muted: #506673;
+      --shadow-sm: 0 2px 10px rgba(19, 34, 43, 0.05);
+      --shadow-md: 0 12px 32px rgba(19, 34, 43, 0.08);
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Archivo', sans-serif;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 28px);
+      min-width: 0;
+    }
+
+    .accent-stripe {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 45%, var(--secondary) 100%);
+    }
+
+    .site-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 38px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .brand-loc {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary-dark);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--secondary-soft);
+      border: 1px solid #bce8ec;
+      color: var(--secondary-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(20px, 3vw, 30px) 0 18px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink);
+      max-width: 780px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.92rem, 1.25vw, 1.02rem);
+      color: var(--muted);
+      max-width: 740px;
+      margin: 0;
+    }
+
+    /* Main Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+      gap: clamp(18px, 2.4vw, 26px);
+      align-items: start;
+      padding-bottom: 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(18px, 2.2vw, 24px);
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .card-results {
+      box-shadow: var(--shadow-md);
+      border-top: 3px solid var(--secondary);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    /* Sliders */
+    .slider-block {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #edf2f4;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .slider-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .slider-val {
+      font-family: 'Archivo', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .slider-val.teal {
+      color: var(--secondary-dark);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #deeaee;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #deeaee;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      margin-top: -8.5px;
+      box-shadow: 0 2px 8px rgba(192, 16, 74, 0.35);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(192, 16, 74, 0.35);
+    }
+
+    .slider-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: -6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Segmented Probate Pills */
+    .control-label-sm {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f9fcfd;
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      line-height: 1.25;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--secondary);
+    }
+
+    .seg-btn.active {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: var(--secondary-dark);
+      box-shadow: inset 0 0 0 1px rgba(5, 182, 197, 0.25);
+    }
+
+    .heir-toggle {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fbfdfe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      color: var(--ink);
+      transition: all 0.16s ease;
+    }
+
+    .heir-toggle.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .heir-title { font-size: 0.84rem; font-weight: 700; display: block; }
+    .heir-sub { font-size: 0.72rem; color: var(--muted); }
+
+    .switch {
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: #c6d5db;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s ease;
+    }
+
+    .heir-toggle.active .switch { background: var(--primary); }
+    .heir-toggle.active .switch::after { transform: translateX(18px); }
+
+    /* Urgency Banner */
+    .urgency-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(125deg, #fff1f6 0%, #fde6ef 100%);
+      border: 1px solid #f2b7cc;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+    }
+
+    .urgency-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+    }
+
+    .urgency-text {
+      font-size: 0.84rem;
+      color: #4f1227;
+      margin-top: 2px;
+    }
+
+    .urgency-metric {
+      font-family: 'Archivo', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .urgency-metric small {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #872042;
+    }
+
+    /* Comparison Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .path-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+      background: #fbfdfe;
+      position: relative;
+      min-width: 0;
+    }
+
+    .path-card.winner {
+      border-color: var(--secondary);
+      background: #f1fbfc;
+    }
+
+    .winner-pill {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .path-label {
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .path-net {
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(1.5rem, 2.3vw, 1.9rem);
+      font-weight: 800;
+      color: var(--ink);
+      margin: 4px 0 6px;
+      line-height: 1.05;
+    }
+
+    .path-card.winner .path-net { color: var(--secondary-dark); }
+
+    .path-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* KPI Strip */
+    .mini-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mini-kpi {
+      background: #f5f9fb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .mini-kpi-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .mini-kpi-val {
+      font-family: 'Archivo', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .mini-kpi-val.neutral { color: var(--ink); }
+
+    /* Chart */
+    .chart-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chart-title {
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .chart-svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Email Gate */
+    .gate-box {
+      background: linear-gradient(135deg, #f3fbfc 0%, #fff0f6 100%);
+      border: 1px solid #cce6ea;
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+
+    .gate-title {
+      font-family: 'Archivo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+
+    .gate-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0 0 11px;
+    }
+
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gate-input {
+      flex: 1 1 200px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid #c0d6dc;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-family: inherit;
+      min-width: 0;
+    }
+
+    .gate-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #9b0b3a);
+      color: #ffffff;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .gate-error {
+      display: none;
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin: 8px 0 0;
+    }
+
+    .gate-success {
+      display: none;
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid #b5e4e9;
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    .gate-success strong {
+      color: var(--secondary-dark);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 28px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .site-footer p { margin: 4px 0; }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      .compare-grid,
+      .mini-kpis,
+      .seg-group {
+        grid-template-columns: 1fr;
+      }
+      .gate-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="accent-stripe"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="./logo.png" alt="Carolynn Castillo logo" class="brand-logo">
+        <div>
+          <div class="brand-name">Carolynn Castillo</div>
+          <div class="brand-loc">NE Florida Inherited Property Specialist</div>
+        </div>
+      </div>
+      <div class="loc-pill">Jacksonville · St. Augustine · Ponte Vedra</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">Northeast Florida Heir Net Proceeds Planner</div>
+      <h1>Florida Inherited Home <span>Cost &amp; Proceeds</span> Calculator</h1>
+      <p class="hero-sub">See what taxes, insurance, HOA fees, and cleanout delays quietly cost your family each month—and compare selling As-Is versus preparing the home for retail buyers.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="card">
+        <h2 class="card-title">Property &amp; Hold Assumptions</h2>
+        <p class="card-desc">Model realistic Jacksonville / St. Johns County holding costs for an inherited property.</p>
+
+        <div class="slider-block">
+          <div class="slider-top">
+            <label class="slider-label" for="valSlider">Estimated Home Market Value</label>
+            <span class="slider-val teal" id="valDisplay">$425,000</span>
+          </div>
+          <input type="range" id="valSlider" min="150000" max="1200000" step="10000" value="425000">
+          <div class="slider-hint"><span>$150k</span><span>$1.2M</span></div>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-top">
+            <label class="slider-label" for="monthsSlider">Months Held Before Sale</label>
+            <span class="slider-val" id="monthsDisplay">6 months</span>
+          </div>
+          <input type="range" id="monthsSlider" min="1" max="18" step="1" value="6">
+          <div class="slider-hint"><span>1 mo (fast close)</span><span>18 mos (long hold)</span></div>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-top">
+            <label class="slider-label" for="carrySlider">Monthly Carrying Costs (Tax / HOA / Ins / Util)</label>
+            <span class="slider-val" id="carryDisplay">$1,450 / mo</span>
+          </div>
+          <input type="range" id="carrySlider" min="400" max="3500" step="50" value="1450">
+          <div class="slider-hint"><span>$400/mo</span><span>FL vacant insurance often rises</span><span>$3,500/mo</span></div>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-top">
+            <label class="slider-label" for="repairSlider">Cleanout &amp; Light Repairs Budget</label>
+            <span class="slider-val teal" id="repairDisplay">$18,000</span>
+          </div>
+          <input type="range" id="repairSlider" min="0" max="75000" step="1000" value="18000">
+          <div class="slider-hint"><span>$0 (empty/clean)</span><span>$75k (heavy refresh)</span></div>
+        </div>
+
+        <span class="control-label-sm">Florida Probate Status</span>
+        <div class="seg-group" id="probateGroup">
+          <button type="button" class="seg-btn" data-probate="avoided">Avoided Probate<br><small>Trust / Lady Bird</small></button>
+          <button type="button" class="seg-btn active" data-probate="summary">Summary Admin<br><small>Est. 2–4 mos</small></button>
+          <button type="button" class="seg-btn" data-probate="formal">Formal Probate<br><small>Est. 6–12+ mos</small></button>
+        </div>
+
+        <button type="button" class="heir-toggle active" id="outOfStateBtn" aria-pressed="true">
+          <div>
+            <span class="heir-title">Out-of-State Heir / Remote Management</span>
+            <span class="heir-sub">Adds est. $320/mo flights, lawn check-ins &amp; remote coordination</span>
+          </div>
+          <span class="switch"></span>
+        </button>
+      </div>
+
+      <div class="card card-results" aria-live="polite">
+        <div class="urgency-banner">
+          <div>
+            <div class="urgency-kicker">Your Monthly Waiting Cost</div>
+            <div class="urgency-text" id="urgencyText">Every month the property sits costs roughly $59/day in silent drain.</div>
+          </div>
+          <div class="urgency-metric" id="waitingMetric">$1,770 <small>/ mo</small></div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="path-card" id="asIsCard">
+            <span class="winner-pill" id="asIsBadge" style="display:none; background: var(--primary);">Faster / Less Drain</span>
+            <div class="path-label">As-Is Sale (Quick Exit)</div>
+            <div class="path-net" id="asIsNet">$358,400</div>
+            <div class="path-meta">
+              <span id="asIsPrice">Est. sale: $382,500 (~10% discount)</span>
+              <span id="asIsHold">Holding drain: ~$3,540 (2 mos)</span>
+            </div>
+          </div>
+          <div class="path-card winner" id="preppedCard">
+            <span class="winner-pill" id="preppedBadge">Higher Net Proceeds</span>
+            <div class="path-label">Prepped Retail Market Sale</div>
+            <div class="path-net" id="preppedNet">$372,100</div>
+            <div class="path-meta">
+              <span id="preppedPrice">Est. sale: $442,000 (+4% uplift)</span>
+              <span id="preppedHold">Holding drain: ~$10,620 (6 mos)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-kpis">
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">Total Holding Drain</div>
+            <div class="mini-kpi-val" id="kpiDrain">$10,620</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">Closing &amp; Probate Est.</div>
+            <div class="mini-kpi-val neutral" id="kpiClosing">$32,960</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">Prep vs. As-Is Delta</div>
+            <div class="mini-kpi-val neutral" id="kpiDelta">+$13,700</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <span class="chart-title">Gross Value to Net Proceeds Breakdown</span>
+            <div class="chart-legend">
+              <span><span class="dot" style="background:#05b6c5;"></span>Net Proceeds</span>
+              <span><span class="dot" style="background:#c0104a;"></span>Holding Drain</span>
+              <span><span class="dot" style="background:#ff65c3;"></span>Prep/Discount</span>
+              <span><span class="dot" style="background:#8ba1ad;"></span>Closing &amp; Probate</span>
+            </div>
+          </div>
+          <svg id="breakdownChart" class="chart-svg" viewBox="0 0 640 205" role="img" aria-label="Inherited home proceeds breakdown bar chart"></svg>
+        </div>
+
+        <div class="gate-box">
+          <h3 class="gate-title">Email My Florida Proceeds Breakdown</h3>
+          <p class="gate-sub">Get this side-by-side comparison plus our NE Florida Remote-Heir Cleanout &amp; Probate Checklist.</p>
+          <form class="gate-form" id="emailGateForm" novalidate>
+            <input type="email" id="emailInput" class="gate-input" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit" class="gate-btn">Send Breakdown</button>
+          </form>
+          <p class="gate-error" id="gateError">Please enter a valid email address.</p>
+          <div class="gate-success" id="gateSuccess">
+            <strong>Florida proceeds sheet ready for <span id="confirmedEmail"></span></strong>
+            <span id="unlockedDetail"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Interactive prototype built for <strong>Carolynn Castillo</strong></p>
+      <p>Educational estimate only — actual Florida closing costs, title fees, taxes, and probate expenses vary by county and estate complexity. Not legal or tax advice.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const state = {
+        value: 425000,
+        months: 6,
+        carry: 1450,
+        repairs: 18000,
+        probate: 'summary',
+        outOfState: true
+      };
+
+      const probateFees = { avoided: 1200, summary: 3500, formal: 7800 };
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+      const fmtK = (n) => n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : '$' + Math.round(n / 1000) + 'k';
+
+      function calc() {
+        const monthlyDrain = state.carry + (state.outOfState ? 320 : 0);
+        const dailyDrain = monthlyDrain / 30;
+        const probateEst = probateFees[state.probate];
+
+        // As-is quick sale: ~10% discount, faster hold (capped to min(months, 2) if avoided/summary, or 3 for formal)
+        const asIsHoldMonths = Math.max(1, Math.min(state.months, state.probate === 'formal' ? 4 : 2));
+        const asIsSale = state.value * 0.90;
+        const asIsClosing = asIsSale * 0.025 + probateEst; // minimal commission/doc stamps assumption
+        const asIsDrain = monthlyDrain * asIsHoldMonths;
+        const asIsDiscount = state.value - asIsSale;
+        const asIsNet = Math.max(0, asIsSale - asIsClosing - asIsDrain);
+
+        // Prepped retail sale: modest uplift if repairs invested (diminishing returns modeled cleanly)
+        const repairUplift = state.repairs > 0 ? Math.min(state.value * 0.06, state.repairs * 1.15) : 0;
+        const prepSale = state.value + repairUplift;
+        const prepClosing = prepSale * 0.068 + probateEst; // est seller closing + agent + FL doc stamps
+        const prepDrain = monthlyDrain * state.months;
+        const prepNet = Math.max(0, prepSale - prepClosing - prepDrain - state.repairs);
+
+        return {
+          monthlyDrain, dailyDrain, probateEst,
+          asIsHoldMonths, asIsSale, asIsClosing, asIsDrain, asIsDiscount, asIsNet,
+          prepSale, prepClosing, prepDrain, prepNet,
+          delta: prepNet - asIsNet
+        };
+      }
+
+      function renderChart(c) {
+        const svg = document.getElementById('breakdownChart');
+        const W = 640, H = 205;
+        const padL = 112, padR = 64;
+        const barW = W - padL - padR;
+
+        const maxTotal = Math.max(state.value, c.prepSale, c.asIsSale + c.asIsDiscount);
+
+        function row(label, y, segments, netVal) {
+          let x = padL;
+          let bars = '';
+          segments.forEach(s => {
+            const w = Math.max(0, (s.val / maxTotal) * barW);
+            if (w > 1) {
+              bars += `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="32" rx="3" fill="${s.color}"></rect>`;
+              if (w > 48) {
+                bars += `<text x="${(x + w / 2).toFixed(1)}" y="${y + 20}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" font-family="Inter, sans-serif">${fmtK(s.val)}</text>`;
+              }
+            }
+            x += w;
+          });
+          return `
+            <text x="${padL - 10}" y="${y + 20}" text-anchor="end" font-size="12" font-weight="700" fill="#13222b" font-family="Archivo, sans-serif">${label}</text>
+            ${bars}
+            <text x="${(x + 8).toFixed(1)}" y="${y + 20}" font-size="11.5" font-weight="800" fill="#038a96" font-family="Archivo, sans-serif">${fmtK(netVal)}</text>
+          `;
+        }
+
+        // Monthly waiting cost mini strip at bottom
+        const months = [3, 6, 9, 12];
+        const mBarMax = c.monthlyDrain * 12;
+        let waitStrip = `<text x="${padL - 10}" y="160" text-anchor="end" font-size="11" font-weight="700" fill="#c0104a" font-family="Archivo, sans-serif">Waiting Drain</text>`;
+        const cellW = (barW - 24) / 4;
+        months.forEach((m, i) => {
+          const cx = padL + i * (cellW + 8);
+          const cost = c.monthlyDrain * m;
+          const active = m <= state.months;
+          const fillH = Math.max(8, (cost / Math.max(1, mBarMax)) * 30);
+          waitStrip += `
+            <rect x="${cx.toFixed(1)}" y="138" width="${cellW.toFixed(1)}" height="42" rx="6" fill="${active ? '#fdecf2' : '#f3f7f8'}" stroke="${active ? '#c0104a' : '#d8e6ea'}" stroke-width="1"></rect>
+            <rect x="${(cx + 8).toFixed(1)}" y="${(174 - fillH * 0.45).toFixed(1)}" width="${(cellW - 16).toFixed(1)}" height="${(fillH * 0.45).toFixed(1)}" rx="2" fill="${active ? '#c0104a' : '#aec2ca'}"></rect>
+            <text x="${(cx + cellW / 2).toFixed(1)}" y="153" text-anchor="middle" font-size="10.5" font-weight="700" fill="${active ? '#940c39' : '#506673'}" font-family="Inter, sans-serif">${m} mo: ${fmtK(cost)}</text>
+          `;
+        });
+
+        svg.innerHTML =
+          row('As-Is Exit', 20, [
+            { val: c.asIsNet, color: '#05b6c5' },
+            { val: c.asIsDrain, color: '#c0104a' },
+            { val: c.asIsDiscount, color: '#ff65c3' },
+            { val: c.asIsClosing, color: '#8ba1ad' }
+          ], c.asIsNet) +
+          row('Prepped Sale', 72, [
+            { val: c.prepNet, color: '#05b6c5' },
+            { val: c.prepDrain, color: '#c0104a' },
+            { val: state.repairs, color: '#ff65c3' },
+            { val: c.prepClosing, color: '#8ba1ad' }
+          ], c.prepNet) +
+          `<line x1="${padL}" y1="122" x2="${W - 16}" y2="122" stroke="#e4edf0" stroke-width="1"/>` +
+          waitStrip +
+          `<text x="${padL}" y="196" font-size="10" fill="#6b808c" font-family="Inter, sans-serif">Cumulative carry drain highlighted up to your selected ${state.months}-month hold period.</text>`;
+      }
+
+      function update() {
+        document.getElementById('valDisplay').textContent = fmt(state.value);
+        document.getElementById('monthsDisplay').textContent = state.months + (state.months === 1 ? ' month' : ' months');
+        document.getElementById('carryDisplay').textContent = fmt(state.carry) + ' / mo';
+        document.getElementById('repairDisplay').textContent = fmt(state.repairs);
+
+        const c = calc();
+        document.getElementById('waitingMetric').innerHTML = `${fmt(c.monthlyDrain)} <small>/ mo</small>`;
+        document.getElementById('urgencyText').textContent =
+          `Every month waiting costs ~${fmt(c.dailyDrain)}/day${state.outOfState ? ' (incl. remote heir trips & upkeep)' : ''}.`;
+
+        document.getElementById('asIsNet').textContent = fmt(c.asIsNet);
+        document.getElementById('asIsPrice').textContent = `Est. sale: ${fmt(c.asIsSale)} (~10% discount)`;
+        document.getElementById('asIsHold').textContent = `Holding drain: ${fmt(c.asIsDrain)} (${c.asIsHoldMonths} mos)`;
+
+        document.getElementById('preppedNet').textContent = fmt(c.prepNet);
+        document.getElementById('preppedPrice').textContent = `Est. sale: ${fmt(c.prepSale)}${c.prepSale > state.value ? ' (prep uplift)' : ''}`;
+        document.getElementById('preppedHold').textContent = `Holding drain: ${fmt(c.prepDrain)} (${state.months} mos)`;
+
+        const prepWins = c.delta >= 0;
+        document.getElementById('preppedCard').classList.toggle('winner', prepWins);
+        document.getElementById('asIsCard').classList.toggle('winner', !prepWins);
+        document.getElementById('preppedBadge').style.display = prepWins ? 'inline-block' : 'none';
+        document.getElementById('asIsBadge').style.display = !prepWins ? 'inline-block' : 'none';
+
+        document.getElementById('kpiDrain').textContent = fmt(c.prepDrain);
+        document.getElementById('kpiClosing').textContent = fmt(c.prepClosing);
+        document.getElementById('kpiDelta').textContent = (c.delta >= 0 ? '+' : '-') + fmt(Math.abs(c.delta));
+
+        renderChart(c);
+      }
+
+      document.getElementById('valSlider').addEventListener('input', e => { state.value = Number(e.target.value); update(); });
+      document.getElementById('monthsSlider').addEventListener('input', e => { state.months = Number(e.target.value); update(); });
+      document.getElementById('carrySlider').addEventListener('input', e => { state.carry = Number(e.target.value); update(); });
+      document.getElementById('repairSlider').addEventListener('input', e => { state.repairs = Number(e.target.value); update(); });
+
+      document.querySelectorAll('#probateGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.probate = btn.getAttribute('data-probate');
+          document.querySelectorAll('#probateGroup .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+          update();
+        });
+      });
+
+      document.getElementById('outOfStateBtn').addEventListener('click', function () {
+        state.outOfState = !state.outOfState;
+        this.classList.toggle('active', state.outOfState);
+        this.setAttribute('aria-pressed', String(state.outOfState));
+        update();
+      });
+
+      document.getElementById('emailGateForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('emailInput').value.trim();
+        const err = document.getElementById('gateError');
+        const ok = document.getElementById('gateSuccess');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          err.style.display = 'block';
+          ok.style.display = 'none';
+          return;
+        }
+        err.style.display = 'none';
+        const c = calc();
+        document.getElementById('confirmedEmail').textContent = email;
+        document.getElementById('unlockedDetail').textContent =
+          `Saved snapshot: As-Is Net ${fmt(c.asIsNet)} vs. Prepped Net ${fmt(c.prepNet)} · Waiting drain ${fmt(c.monthlyDrain)}/mo. (Interactive demo — no email sent.)`;
+        ok.style.display = 'block';
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

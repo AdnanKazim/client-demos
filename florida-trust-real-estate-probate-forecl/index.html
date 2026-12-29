@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Florida Trust &amp; Probate Risk Check — Weidner Law</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #3858e9;
+      --primary-dark: #2843c4;
+      --primary-soft: #eef2ff;
+      --charcoal: #1f2330;
+      --slate: #4a5165;
+      --muted: #6b7280;
+      --bg: #f5f7fd;
+      --surface: #ffffff;
+      --border: #dde3f0;
+      --low: #15803d;
+      --low-bg: #ecfdf5;
+      --mod: #b45309;
+      --mod-bg: #fffbeb;
+      --high: #b91c1c;
+      --high-bg: #fef2f2;
+      --olive: #5d7c42;
+      --radius: 14px;
+      --shadow-sm: 0 2px 8px rgba(31, 35, 48, 0.05);
+      --shadow-lg: 0 18px 42px rgba(31, 35, 48, 0.09);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--charcoal);
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      margin: 0;
+      color: var(--charcoal);
+    }
+
+    .ui-font {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand img {
+      height: 32px;
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+    }
+
+    .brand-tag {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid rgba(56, 88, 233, 0.18);
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--olive);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 2.7vw, 2.25rem);
+      line-height: 1.2;
+      font-weight: 700;
+      max-width: 780px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 740px;
+      color: var(--slate);
+      font-size: clamp(0.92rem, 1.2vw, 1.02rem);
+    }
+
+    .hero-note {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--primary-dark);
+      background: rgba(56, 88, 233, 0.07);
+      padding: 5px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 24px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Left Panel: 5-Question Diagnostic */
+    .questions-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      min-width: 0;
+    }
+
+    .q-card:hover {
+      border-color: rgba(56, 88, 233, 0.35);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--charcoal);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .q-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin: 0 0 2px;
+      line-height: 1.3;
+    }
+
+    .q-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fafbfe;
+      color: var(--charcoal);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 1px var(--primary) inset;
+    }
+
+    .opt-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .opt-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: #fff;
+    }
+
+    .opt-btn[aria-pressed="true"] .opt-check {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .opt-btn[aria-pressed="true"] .opt-check::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .opt-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    /* Right Panel: Sticky Live Results Card */
+    .results-panel {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .results-top {
+      background: linear-gradient(145deg, #1f2330 0%, #273257 60%, #2843c4 100%);
+      color: #fff;
+      padding: 20px 22px 18px;
+    }
+
+    .results-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .results-kicker {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .risk-badge {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .risk-badge.low { background: #dcfce7; color: #166534; }
+    .risk-badge.mod { background: #fef3c7; color: #92400e; }
+    .risk-badge.high { background: #fee2e2; color: #991b1b; }
+
+    .gauge-wrap {
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .gauge-wrap svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .gauge-caption {
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 2px;
+    }
+
+    .results-body {
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .pillars-svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .priorities-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .priority-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .priority-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.85rem;
+      color: var(--charcoal);
+      line-height: 1.4;
+    }
+
+    .priority-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Email Gate */
+    .gate-box {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .gate-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: var(--charcoal);
+    }
+
+    .gate-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gate-input {
+      flex: 1 1 180px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      background: #fff;
+    }
+
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 88, 233, 0.14);
+    }
+
+    .gate-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.1s ease;
+    }
+
+    .gate-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .gate-btn:active {
+      transform: translateY(1px);
+    }
+
+    .gate-error {
+      font-size: 0.78rem;
+      color: var(--high);
+      margin: 6px 0 0;
+      display: none;
+    }
+
+    .gate-success {
+      display: none;
+      background: var(--low-bg);
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      color: #166534;
+    }
+
+    .gate-success strong {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 3px;
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 28px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .site-footer span {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .results-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 12px 16px;
+      }
+      .brand-divider {
+        display: none;
+      }
+      .hero {
+        padding: 20px 16px 12px;
+      }
+      .workspace {
+        padding: 8px 16px 28px;
+        gap: 16px;
+      }
+      .q-card {
+        padding: 15px 14px;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .results-top, .results-body {
+        padding: 16px;
+      }
+      .gate-btn {
+        width: 100%;
+      }
+      .site-footer {
+        padding: 0 16px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./logo.png" alt="Weidner Law logo" />
+        <div class="brand-divider" aria-hidden="true"></div>
+        <span class="brand-tag">Florida Trust &amp; Probate</span>
+      </div>
+      <div class="header-meta">
+        <span class="pill-badge">St. Petersburg, FL · Attorney Matt Weidner</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> Interactive Estate Diagnostic</div>
+    <h1>Florida Trust &amp; Probate Risk Check</h1>
+    <p>In 60 seconds, pinpoint whether your Florida trust, homestead property, or estate administration is exposed to avoidable probate delays, funding gaps, or beneficiary disputes.</p>
+    <div class="hero-note">Inspired by Matt Weidner’s briefing: <em>“How a Revocable Trust Became a Disaster”</em></div>
+  </section>
+
+  <main class="workspace">
+    <section class="questions-panel" aria-label="Five diagnostic questions">
+      <!-- Q1 -->
+      <article class="q-card" data-q="docStatus">
+        <div class="q-header">
+          <div class="q-num">1</div>
+          <div>
+            <h2 class="q-title">Trust or Will Status &amp; Last Update</h2>
+            <p class="q-sub">Outdated or unsigned plans routinely trigger Florida probate litigation.</p>
+          </div>
+        </div>
+        <div class="options-grid">
+          <button type="button" class="opt-btn" data-val="0" aria-pressed="false">
+            <span class="opt-label">Updated Trust (&lt;5 yrs) <span class="opt-check"></span></span>
+            <span class="opt-hint">FL-attorney drafted &amp; recently reviewed</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="12" aria-pressed="true">
+            <span class="opt-label">Older Trust (5–10+ yrs) <span class="opt-check"></span></span>
+            <span class="opt-hint">Written before move to FL or major life change</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="18" aria-pressed="false">
+            <span class="opt-label">Will Only <span class="opt-check"></span></span>
+            <span class="opt-hint">Requires formal Florida probate to transfer assets</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="25" aria-pressed="false">
+            <span class="opt-label">No Valid Documents <span class="opt-check"></span></span>
+            <span class="opt-hint">Intestate estate — court decides distribution</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="q-card" data-q="homestead">
+        <div class="q-header">
+          <div class="q-num">2</div>
+          <div>
+            <h2 class="q-title">Real Estate Funding &amp; Florida Homestead</h2>
+            <p class="q-sub">Unfunded trusts and mishandled homestead deeds are the #1 trust failure mode.</p>
+          </div>
+        </div>
+        <div class="options-grid">
+          <button type="button" class="opt-btn" data-val="0" aria-pressed="false">
+            <span class="opt-label">Deeds Verified in Trust <span class="opt-check"></span></span>
+            <span class="opt-hint">Homestead restriction reviewed &amp; titled</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="13" aria-pressed="true">
+            <span class="opt-label">Unsure / Partially Funded <span class="opt-check"></span></span>
+            <span class="opt-hint">Refinanced, bought later, or unchecked deed</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="20" aria-pressed="false">
+            <span class="opt-label">Personal Name Only <span class="opt-check"></span></span>
+            <span class="opt-hint">Trust exists on paper, house not retitled</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="24" aria-pressed="false">
+            <span class="opt-label">Multiple Properties / Out-of-State <span class="opt-check"></span></span>
+            <span class="opt-hint">Rentals or second homes with title questions</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="q-card" data-q="family">
+        <div class="q-header">
+          <div class="q-num">3</div>
+          <div>
+            <h2 class="q-title">Family Dynamics &amp; Dispute Likelihood</h2>
+            <p class="q-sub">Blended families, unequal shares, or estrangement sharply elevate contest risk.</p>
+          </div>
+        </div>
+        <div class="options-grid">
+          <button type="button" class="opt-btn" data-val="0" aria-pressed="false">
+            <span class="opt-label">Aligned &amp; Equal <span class="opt-check"></span></span>
+            <span class="opt-hint">All heirs communicate well &amp; share equally</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="10" aria-pressed="false">
+            <span class="opt-label">Blended Family / Stepkids <span class="opt-check"></span></span>
+            <span class="opt-hint">Second marriage or separate inheritance expectations</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="16" aria-pressed="true">
+            <span class="opt-label">Unequal Shares or Friction <span class="opt-check"></span></span>
+            <span class="opt-hint">Sibling tension, caregiver promises, or loans</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="22" aria-pressed="false">
+            <span class="opt-label">Active Conflict / Estranged <span class="opt-check"></span></span>
+            <span class="opt-hint">Undue influence or prior litigation concerns</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="q-card" data-q="trustee">
+        <div class="q-header">
+          <div class="q-num">4</div>
+          <div>
+            <h2 class="q-title">Trustee Transparency &amp; Accounting Readiness</h2>
+            <p class="q-sub">Florida Statute §736 requires notice, records, and statutory trust accountings.</p>
+          </div>
+        </div>
+        <div class="options-grid">
+          <button type="button" class="opt-btn" data-val="0" aria-pressed="false">
+            <span class="opt-label">Organized &amp; Informed <span class="opt-check"></span></span>
+            <span class="opt-hint">Successor knows role, assets &amp; counsel</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="9" aria-pressed="true">
+            <span class="opt-label">Partial Inventory Only <span class="opt-check"></span></span>
+            <span class="opt-hint">Accounts scattered; no formal ledger yet</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="14" aria-pressed="false">
+            <span class="opt-label">No Information Shared <span class="opt-check"></span></span>
+            <span class="opt-hint">Beneficiaries have not seen trust or statements</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="17" aria-pressed="false">
+            <span class="opt-label">Co-Trustees or Self-Dealing Risk <span class="opt-check"></span></span>
+            <span class="opt-hint">Deadlock risk or commingled personal funds</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="q-card" data-q="urgency">
+        <div class="q-header">
+          <div class="q-num">5</div>
+          <div>
+            <h2 class="q-title">Current Situation &amp; Timeline Urgency</h2>
+            <p class="q-sub">Deadlines tighten rapidly once a grantor passes or creditors appear.</p>
+          </div>
+        </div>
+        <div class="options-grid">
+          <button type="button" class="opt-btn" data-val="0" aria-pressed="false">
+            <span class="opt-label">Planning Ahead <span class="opt-check"></span></span>
+            <span class="opt-hint">Healthy &amp; proactive review window</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="6" aria-pressed="true">
+            <span class="opt-label">Health Decline / Aging <span class="opt-check"></span></span>
+            <span class="opt-hint">Incapacity or long-term care transition near</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="10" aria-pressed="false">
+            <span class="opt-label">Recent Death (Probate Open) <span class="opt-check"></span></span>
+            <span class="opt-hint">Active estate or trust administration underway</span>
+          </button>
+          <button type="button" class="opt-btn" data-val="12" aria-pressed="false">
+            <span class="opt-label">Active Dispute / Demand <span class="opt-check"></span></span>
+            <span class="opt-hint">Court filing, foreclosure, or heir demand letter</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <aside class="results-panel" aria-live="polite">
+      <div class="results-top">
+        <div class="results-top-row">
+          <span class="results-kicker">Litigation &amp; Probate Risk Score</span>
+          <span id="riskBadge" class="risk-badge mod">Moderate Risk</span>
+        </div>
+        <div class="gauge-wrap">
+          <svg id="riskGauge" viewBox="0 0 260 150" role="img" aria-label="Risk score meter from 0 to 100">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#22c55e" />
+                <stop offset="50%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#ef4444" />
+              </linearGradient>
+            </defs>
+            <!-- Track -->
+            <path d="M 28 128 A 102 102 0 0 1 232 128" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="18" stroke-linecap="round" />
+            <!-- Active arc -->
+            <path id="gaugeArc" d="M 28 128 A 102 102 0 0 1 232 128" fill="none" stroke="url(#gaugeGrad)" stroke-width="18" stroke-linecap="round" stroke-dasharray="320.4" stroke-dashoffset="140" style="transition: stroke-dashoffset 0.45s cubic-bezier(.22,1,.36,1);" />
+            <!-- Labels -->
+            <text x="28" y="145" fill="rgba(255,255,255,0.62)" font-size="10" font-family="Poppins, sans-serif" text-anchor="middle">0</text>
+            <text x="130" y="18" fill="rgba(255,255,255,0.62)" font-size="10" font-family="Poppins, sans-serif" text-anchor="middle">50</text>
+            <text x="232" y="145" fill="rgba(255,255,255,0.62)" font-size="10" font-family="Poppins, sans-serif" text-anchor="middle">100</text>
+            <!-- Score -->
+            <text id="scoreNumber" x="130" y="102" fill="#ffffff" font-size="44" font-weight="700" font-family="Poppins, sans-serif" text-anchor="middle">56</text>
+            <text id="scoreSub" x="130" y="122" fill="rgba(255,255,255,0.78)" font-size="11" font-weight="500" font-family="Open Sans, sans-serif" text-anchor="middle">Higher score = higher dispute risk</text>
+          </svg>
+        </div>
+        <div class="gauge-caption" id="gaugeCaption">2–3 avoidable gaps detected that commonly trigger Florida court involvement.</div>
+      </div>
+
+      <div class="results-body">
+        <div>
+          <p class="section-label">Risk Pillar Breakdown</p>
+          <svg id="pillarsSvg" class="pillars-svg" viewBox="0 0 360 156" role="img" aria-label="Pillar breakdown bars"></svg>
+        </div>
+
+        <div class="priorities-box">
+          <p class="section-label">Immediate Florida Action Priorities</p>
+          <ul id="priorityList" class="priority-list"></ul>
+        </div>
+
+        <div class="gate-box">
+          <h3 class="gate-title">Unlock Your Custom FL Action Checklist</h3>
+          <p class="gate-desc">Receive a summary covering your risk band, homestead deed checks, and questions to bring to a St. Petersburg review.</p>
+          <form id="gateForm" class="gate-form" novalidate>
+            <input id="gateEmail" type="email" class="gate-input" placeholder="you@example.com" autocomplete="email" aria-label="Email address" />
+            <button type="submit" class="gate-btn">Send My Report</button>
+          </form>
+          <p id="gateError" class="gate-error">Please enter a valid email address to preview your report.</p>
+          <div id="gateSuccess" class="gate-success" role="status">
+            <strong>Demo Report Unlocked</strong>
+            <span id="gateSuccessMsg">Your personalized Florida Trust &amp; Probate Risk Summary is prepared (demo mode — no email sent).</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>Interactive prototype built for Weidner Law · Florida Trust, Real Estate, Probate, &amp; Foreclosure</span>
+    <span>Educational risk estimate only — does not constitute legal advice or create an attorney-client relationship.</span>
+  </footer>
+
+  <script>
+    (function () {
+      const state = {
+        docStatus: 12,
+        homestead: 13,
+        family: 16,
+        trustee: 9,
+        urgency: 6
+      };
+
+      const maxVals = {
+        docStatus: 25,
+        homestead: 24,
+        family: 22,
+        trustee: 17,
+        urgency: 12
+      };
+
+      const arcLen = Math.PI * 102; // ~320.44
+      const gaugeArc = document.getElementById('gaugeArc');
+      const scoreNumber = document.getElementById('scoreNumber');
+      const riskBadge = document.getElementById('riskBadge');
+      const gaugeCaption = document.getElementById('gaugeCaption');
+      const pillarsSvg = document.getElementById('pillarsSvg');
+      const priorityList = document.getElementById('priorityList');
+
+      function colorForPct(pct) {
+        if (pct < 38) return '#15803d';
+        if (pct < 68) return '#d97706';
+        return '#dc2626';
+      }
+
+      function renderPillars() {
+        const rows = [
+          {
+            label: 'Homestead & Funding',
+            pct: Math.round(((state.docStatus + state.homestead) / (maxVals.docStatus + maxVals.homestead)) * 100)
+          },
+          {
+            label: 'Dispute Exposure',
+            pct: Math.round((state.family / maxVals.family) * 100)
+          },
+          {
+            label: 'Trustee Clarity',
+            pct: Math.round((state.trustee / maxVals.trustee) * 100)
+          },
+          {
+            label: 'Timeline Urgency',
+            pct: Math.round((state.urgency / maxVals.urgency) * 100)
+          }
+        ];
+
+        const barX = 148;
+        const barW = 166;
+        let svg = '';
+        rows.forEach((row, i) => {
+          const y = 14 + i * 36;
+          const fillW = Math.max(6, Math.round((row.pct / 100) * barW));
+          const col = colorForPct(row.pct);
+          svg += `
+            <text x="0" y="${y + 13}" fill="#1f2330" font-size="12" font-weight="600" font-family="Poppins, sans-serif">${row.label}</text>
+            <rect x="${barX}" y="${y + 2}" width="${barW}" height="12" rx="6" fill="#e6ecf8"></rect>
+            <rect x="${barX}" y="${y + 2}" width="${fillW}" height="12" rx="6" fill="${col}" style="transition: width 0.35s ease, fill 0.35s ease;"></rect>
+            <text x="358" y="${y + 13}" fill="${col}" font-size="12" font-weight="700" font-family="Poppins, sans-serif" text-anchor="end">${row.pct}%</text>
+          `;
+        });
+        pillarsSvg.innerHTML = svg;
+      }
+
+      function buildPriorities(total) {
+        const items = [];
+        if (state.homestead >= 13) {
+          items.push('Pull current Pinellas/FL county deeds and verify every property — especially homestead — is properly titled in the trust without violating spouse/minor devise limits.');
+        }
+        if (state.docStatus >= 18) {
+          items.push('Confirm whether a revocable trust or Florida-specific Lady Bird deed can keep real property out of costly formal probate administration.');
+        } else if (state.docStatus >= 12) {
+          items.push('Audit legacy trust clauses against current Florida Trust Code rules, beneficiary designations, and successor trustee appointments.');
+        }
+        if (state.family >= 16) {
+          items.push('Document capacity evaluations and neutral witness records early to reduce undue-influence or beneficiary-contest vulnerability.');
+        }
+        if (state.trustee >= 9) {
+          items.push('Assemble a dated asset inventory and separate fiduciary bank ledger to satisfy Florida Statute §736.0813 accounting duties.');
+        }
+        if (state.urgency >= 10) {
+          items.push('Preserve estate records, mortgages, and HOA/tax notices immediately — strict statutory filing and creditor windows may already be running.');
+        }
+        if (items.length === 0) {
+          items.push('Maintain an annual funding checkup whenever you refinance, open accounts, or acquire new Florida real estate.');
+          items.push('Share the location of original signed instruments and deed copies with your named successor trustee.');
+        }
+        if (total >= 68 && items.length < 4) {
+          items.push('Consider scheduling a proactive litigation-prevention review before distributions, sales, or title transfers occur.');
+        }
+        return items.slice(0, 4);
+      }
+
+      function update() {
+        const total = state.docStatus + state.homestead + state.family + state.trustee + state.urgency;
+        const clamped = Math.max(0, Math.min(100, total));
+        const offset = arcLen * (1 - clamped / 100);
+        gaugeArc.style.strokeDashoffset = offset.toFixed(1);
+        scoreNumber.textContent = String(clamped);
+
+        riskBadge.className = 'risk-badge';
+        if (clamped < 35) {
+          riskBadge.classList.add('low');
+          riskBadge.textContent = 'Low Risk';
+          gaugeCaption.textContent = 'Core protections appear solid — focus on annual funding upkeep.';
+        } else if (clamped < 65) {
+          riskBadge.classList.add('mod');
+          riskBadge.textContent = 'Moderate Risk';
+          gaugeCaption.textContent = '2–3 avoidable gaps detected that commonly trigger Florida court involvement.';
+        } else {
+          riskBadge.classList.add('high');
+          riskBadge.textContent = 'Elevated Dispute Risk';
+          gaugeCaption.textContent = 'High exposure to probate delay, homestead error, or trustee litigation.';
+        }
+
+        renderPillars();
+
+        const priorities = buildPriorities(clamped);
+        priorityList.innerHTML = priorities
+          .map(text => `<li class="priority-item"><span class="priority-dot" aria-hidden="true"></span><span>${text}</span></li>`)
+          .join('');
+      }
+
+      document.querySelectorAll('.q-card').forEach(card => {
+        const key = card.getAttribute('data-q');
+        card.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            card.querySelectorAll('.opt-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+            btn.setAttribute('aria-pressed', 'true');
+            state[key] = Number(btn.getAttribute('data-val'));
+            update();
+          });
+        });
+      });
+
+      const gateForm = document.getElementById('gateForm');
+      const gateEmail = document.getElementById('gateEmail');
+      const gateError = document.getElementById('gateError');
+      const gateSuccess = document.getElementById('gateSuccess');
+      const gateSuccessMsg = document.getElementById('gateSuccessMsg');
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      gateForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = gateEmail.value.trim();
+        if (!emailRe.test(email)) {
+          gateError.style.display = 'block';
+          gateSuccess.style.display = 'none';
+          gateEmail.focus();
+          return;
+        }
+        gateError.style.display = 'none';
+        const score = scoreNumber.textContent;
+        const band = riskBadge.textContent;
+        gateSuccessMsg.textContent = `Prepared "${band}" (${score}/100) Florida Trust & Probate Action Summary for ${email}. (Demo mode — no network request sent.)`;
+        gateSuccess.style.display = 'block';
+        gateForm.style.display = 'none';
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

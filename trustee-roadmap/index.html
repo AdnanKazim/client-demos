@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Trustee First-30-Days Action Planner — Trustee Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #004e7a;
+      --primary-light: #0f7ab2;
+      --primary-soft: #e7f3fa;
+      --alert: #de3d1d;
+      --alert-soft: #fff1ee;
+      --bg: #f4f8fb;
+      --surface: #ffffff;
+      --border: #d7e3ec;
+      --text: #163042;
+      --muted: #526a7b;
+      --ok: #15803d;
+      --ok-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .heading {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .header-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid rgba(0, 78, 122, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 24px 14px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--alert);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 2.7vw, 2.2rem);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.18;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: clamp(0.92rem, 1.15vw, 1rem);
+    }
+
+    /* Scenario Picker Strip */
+    .scenario-strip {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 6px 24px 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .picker-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      box-shadow: 0 2px 8px rgba(0, 78, 122, 0.04);
+      min-width: 0;
+    }
+
+    .picker-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+
+    .pill-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 48px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fbfd;
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 78, 122, 0.22);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .timeline-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 78, 122, 0.05);
+      min-width: 0;
+    }
+
+    .phase-head {
+      padding: 13px 18px;
+      background: var(--primary-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .phase-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .phase-chip {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--primary-light);
+      border: 1px solid rgba(15, 122, 178, 0.25);
+    }
+
+    .task-list {
+      padding: 12px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 48px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fafcfe;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .task-row:hover {
+      border-color: var(--primary-light);
+      background: #f0f7fc;
+    }
+
+    .task-row.done {
+      border-color: #bbf7d0;
+      background: var(--ok-soft);
+    }
+
+    .task-row input[type="checkbox"] {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      margin: 1px 0 0;
+      border-radius: 6px;
+      border: 2px solid #9ab0c1;
+      background: #fff;
+      flex-shrink: 0;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .task-row input[type="checkbox"]:checked {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .task-row input[type="checkbox"]:checked::after {
+      content: "✓";
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .task-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .task-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .task-row.done .task-title {
+      text-decoration: line-through;
+      color: #166534;
+    }
+
+    .task-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .urgency-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 7px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+
+    .urgency-high { background: var(--alert-soft); color: var(--alert); }
+    .urgency-std { background: var(--primary-soft); color: var(--primary); }
+
+    /* Right Sticky Panel */
+    .summary-panel {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 18px 36px rgba(0, 78, 122, 0.1);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .authority-banner {
+      padding: 16px 20px;
+      background: var(--primary);
+      color: #fff;
+      transition: background 0.25s ease;
+    }
+
+    .authority-banner.poa { background: #b45309; }
+    .authority-banner.court { background: var(--alert); }
+
+    .banner-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+      margin-bottom: 3px;
+    }
+
+    .banner-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .banner-text {
+      margin: 0;
+      font-size: 0.82rem;
+      opacity: 0.94;
+      line-height: 1.42;
+    }
+
+    .summary-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .progress-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .donut-wrap {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+    }
+
+    .donut-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .progress-meta h3 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .progress-meta p {
+      margin: 0 0 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: #dce6ef;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary-light), var(--primary));
+      transition: width 0.35s ease;
+    }
+
+    .warning-box {
+      background: var(--alert-soft);
+      border: 1px solid rgba(222, 61, 29, 0.22);
+      border-left: 4px solid var(--alert);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .warning-box h3 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--alert);
+      margin-bottom: 5px;
+    }
+
+    .warning-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.8rem;
+      color: #5b2013;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .gate-box {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .gate-box h3 {
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .gate-box p {
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gate-input {
+      flex: 1 1 170px;
+      width: 100%;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      padding: 10px 12px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(15, 122, 178, 0.14);
+    }
+
+    .gate-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gate-btn:hover { background: var(--primary-light); }
+
+    .gate-err {
+      color: var(--alert);
+      font-size: 0.78rem;
+      margin: 6px 0 0;
+      display: none;
+    }
+
+    .gate-ok {
+      display: none;
+      background: var(--ok-soft);
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.8rem;
+    }
+
+    .site-footer {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px 28px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .site-footer span { display: block; }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .summary-panel { position: static; }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner { padding: 12px 16px; }
+      .hero { padding: 20px 16px 12px; }
+      .scenario-strip {
+        padding: 4px 16px 14px;
+        grid-template-columns: 1fr;
+      }
+      .pill-row { grid-template-columns: 1fr; }
+      .workspace { padding: 0 16px 28px; gap: 16px; }
+      .summary-body { padding: 16px; }
+      .gate-btn { width: 100%; }
+      .site-footer { padding: 0 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./logo.png" alt="Trustee Roadmap icon" />
+        <div>
+          <div class="brand-name">Trustee Roadmap</div>
+          <div class="brand-sub">Orange County, CA · Darlynn Morgan</div>
+        </div>
+      </div>
+      <span class="header-tag">Step-by-Step Fiduciary Guide</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Interactive Incapacity &amp; Administration Planner</div>
+    <h1>New Trustee First-30-Days Action Planner</h1>
+    <p>Stepping in during a dementia diagnosis, incapacity dispute, or loss of a parent is overwhelming. Select your current situation below to generate a calm, ordered 30-day roadmap and avoid costly fiduciary mistakes.</p>
+  </section>
+
+  <section class="scenario-strip" aria-label="Parent situation and document authority">
+    <div class="picker-card">
+      <h2 class="picker-title">1. Parent’s Current Situation</h2>
+      <div class="pill-row" id="situationGroup">
+        <button type="button" class="seg-btn" data-val="dementia" aria-pressed="true">Diagnosed Dementia<br />(Still Living)</button>
+        <button type="button" class="seg-btn" data-val="dispute" aria-pressed="false">Incapacity<br />Dispute</button>
+        <button type="button" class="seg-btn" data-val="passed" aria-pressed="false">Recently<br />Passed Away</button>
+      </div>
+    </div>
+    <div class="picker-card">
+      <h2 class="picker-title">2. Document Authority Check</h2>
+      <div class="pill-row" id="authorityGroup">
+        <button type="button" class="seg-btn" data-val="trust" aria-pressed="true">Named Successor<br />Trustee</button>
+        <button type="button" class="seg-btn" data-val="poa" aria-pressed="false">Power of Attorney<br />Only</button>
+        <button type="button" class="seg-btn" data-val="none" aria-pressed="false">No Documents<br />Found Yet</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section class="timeline-col" aria-label="30-day ordered checklist">
+      <!-- Days 1-7 -->
+      <article class="phase-card">
+        <div class="phase-head">
+          <h2 class="phase-title">Days 1–7 · Stabilize &amp; Verify Authority</h2>
+          <span class="phase-chip">Immediate Priority</span>
+        </div>
+        <div class="task-list">
+          <label class="task-row">
+            <input type="checkbox" class="task-cb" data-task="locate" />
+            <div class="task-copy">
+              <div class="task-title">Locate Original Trust, Amendments &amp; POA</div>
+              <div class="task-desc" id="desc-locate">Secure signed originals, restatements, and the Schedule of Assets before contacting banks.</div>
+            </div>
+            <span class="urgency-tag urgency-high">Day 1–3</span>
+          </label>
+          <label class="task-row">
+            <input type="checkbox" class="task-cb" data-task="physician" />
+            <div class="task-copy">
+              <div class="task-title" id="title-physician">Verify Physician Incapacity Letters</div>
+              <div class="task-desc" id="desc-physician">Most California trusts require 1 or 2 physician letters stating inability to manage financial affairs before trustee authority activates.</div>
+            </div>
+            <span class="urgency-tag urgency-high">Critical</span>
+          </label>
+          <label class="task-row">
+            <input type="checkbox" class="task-cb" data-task="freeze" />
+            <div class="task-copy">
+              <div class="task-title">Freeze Joint &amp; Vulnerable Accounts</div>
+              <div class="task-desc">Pause debit cards, monitor unusual transfers, and protect liquid funds from scams or unauthorized withdrawals.</div>
+            </div>
+            <span class="urgency-tag urgency-high">Protect</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- Days 8-14 -->
+      <article class="phase-card">
+        <div class="phase-head">
+          <h2 class="phase-title">Days 8–14 · Notice &amp; Asset Inventory</h2>
+          <span class="phase-chip">Statutory Window</span>
+        </div>
+        <div class="task-list">
+          <label class="task-row">
+            <input type="checkbox" class="task-cb" data-task="notify" />
+            <div class="task-copy">
+              <div class="task-title">Notify Beneficiaries &amp; Key Institutions</div>
+              <div class="task-desc" id="desc-notify">Prepare written updates and review whether formal CA Probate Code §16061.7 notices apply in your situation.</div>
+            </div>
+            <span class="urgency-tag urgency-std">Notice</span>
+          </label>
+          <label class="task-row">
+            <input type="checkbox" class="task-cb" data-task="inventory" />
+            <div class="task-copy">
+              <div class="task-title">Inventory Real Estate, Mortgages &amp; Bills</div>
+              <div class="task-desc">List property taxes, homeowners insurance, utilities, Medicare/LTC policies, and recurring care expenses so nothing lapses.</div>
+            </div>
+            <span class="urgency-tag urgency-std">Audit</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- Days 15-30 -->
+      <article class="phase-card">
+        <div class="phase-head">
+          <h2 class="phase-title">Days 15–30 · Fiduciary Accounting Setup</h2>
+          <span class="phase-chip">Audit Trail</span>
+        </div>
+        <div class="task-list">
+          <label class="task-row">
+            <input type="checkbox" class="task-cb" data-task="track" />
+            <div class="task-copy">
+              <div class="task-title">Track Every Dollar &amp; Fiduciary Expense</div>
+              <div class="task-desc">Open a dedicated ledger keeping parent’s money strictly separate from yours — save every receipt, care invoice, and reimbursement memo.</div>
+            </div>
+            <span class="urgency-tag urgency-std">Compliance</span>
+          </label>
+        </div>
+      </article>
+    </section>
+
+    <aside class="summary-panel" aria-live="polite">
+      <div id="authorityBanner" class="authority-banner">
+        <div class="banner-kicker">Authority Status</div>
+        <h2 id="bannerTitle" class="banner-title">Trust Control Active (Upon Certification)</h2>
+        <p id="bannerText" class="banner-text">As named successor trustee, you can manage trust-titled assets privately without court supervision once incapacity triggers are satisfied.</p>
+      </div>
+
+      <div class="summary-body">
+        <div class="progress-card">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 90 90" role="img" aria-label="Checklist completion progress">
+              <circle cx="45" cy="45" r="36" fill="none" stroke="#dce6ef" stroke-width="9" />
+              <circle id="donutArc" cx="45" cy="45" r="36" fill="none" stroke="#004e7a" stroke-width="9" stroke-linecap="round"
+                stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 45 45)"
+                style="transition: stroke-dashoffset 0.35s ease;" />
+              <text id="donutPct" x="45" y="50" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="18" font-weight="800" fill="#004e7a">0%</text>
+            </svg>
+          </div>
+          <div class="progress-meta">
+            <h3 id="progressLabel">0 of 6 Core Actions Complete</h3>
+            <p id="progressSub">Check off tasks you have already handled to track your First-30-Days readiness.</p>
+            <div class="bar-track"><div id="barFill" class="bar-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="warning-box">
+          <h3>Fiduciary Mistake Warnings</h3>
+          <ul id="warningList" class="warning-list"></ul>
+        </div>
+
+        <div class="gate-box">
+          <h3>Email This First-30-Days Checklist</h3>
+          <p>Save your customized sequence, authority notes, and fiduciary warnings as a printable reference.</p>
+          <form id="planForm" class="gate-form" novalidate>
+            <input id="planEmail" type="email" class="gate-input" placeholder="you@example.com" autocomplete="email" aria-label="Email address" />
+            <button type="submit" class="gate-btn">Save Plan</button>
+          </form>
+          <p id="planErr" class="gate-err">Please enter a valid email address.</p>
+          <div id="planOk" class="gate-ok" role="status"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>Interactive prototype built for Trustee Roadmap · Orange County, CA (Darlynn Morgan)</span>
+    <span>Educational planning checklist only — not legal advice or a substitute for qualified trust administration counsel.</span>
+  </footer>
+
+  <script>
+    (function () {
+      const state = {
+        situation: 'dementia',
+        authority: 'trust'
+      };
+
+      const circ = 2 * Math.PI * 36; // 226.19
+      const checkboxes = Array.from(document.querySelectorAll('.task-cb'));
+      const authorityBanner = document.getElementById('authorityBanner');
+      const bannerTitle = document.getElementById('bannerTitle');
+      const bannerText = document.getElementById('bannerText');
+      const donutArc = document.getElementById('donutArc');
+      const donutPct = document.getElementById('donutPct');
+      const progressLabel = document.getElementById('progressLabel');
+      const progressSub = document.getElementById('progressSub');
+      const barFill = document.getElementById('barFill');
+      const warningList = document.getElementById('warningList');
+
+      function updateScenarioUI() {
+        // Authority banner
+        authorityBanner.className = 'authority-banner';
+        if (state.authority === 'trust') {
+          bannerTitle.textContent = 'Trust Control — Court-Free Path';
+          bannerText.textContent = state.situation === 'passed'
+            ? 'As successor trustee, gather certified death certificates and execute a Certification of Trust to administer assets privately.'
+            : 'Once the trust’s incapacity clause is satisfied, you can manage trust-titled accounts and real estate privately without conservatorship.';
+        } else if (state.authority === 'poa') {
+          authorityBanner.classList.add('poa');
+          bannerTitle.textContent = 'Power of Attorney Only — Limited Scope';
+          bannerText.textContent = state.situation === 'passed'
+            ? 'Critical: A Power of Attorney terminates immediately at death. You cannot act under a POA after passing — consult counsel on trust or probate authority.'
+            : 'A durable POA handles non-trust accounts and bills, but banks scrutinize wording closely and real estate inside a trust still requires trustee authority.';
+        } else {
+          authorityBanner.classList.add('court');
+          bannerTitle.textContent = 'Conservatorship / Probate Court Risk';
+          bannerText.textContent = state.situation === 'passed'
+            ? 'Without an executed trust or valid will, California probate court will appoint an administrator and oversee distribution.'
+            : 'With no signed trust or POA found, family members may face a costly, public California conservatorship petition to pay bills or manage care.';
+        }
+
+        // Dynamic task copy
+        const titlePhys = document.getElementById('title-physician');
+        const descPhys = document.getElementById('desc-physician');
+        const descNotify = document.getElementById('desc-notify');
+
+        if (state.situation === 'passed') {
+          titlePhys.textContent = 'Order 5–8 Certified Death Certificates';
+          descPhys.textContent = 'Required by banks, title companies, insurers, and county recorders to transfer authority to the successor trustee.';
+          descNotify.textContent = 'California Probate Code §16061.7 sets a 60-day statutory notice clock to heirs and beneficiaries after death.';
+        } else if (state.situation === 'dispute') {
+          titlePhys.textContent = 'Document Objective Capacity Evaluations';
+          descPhys.textContent = 'Do not rely on casual notes. Secure formal physician evaluations following the trust’s exact incapacity language to prevent challenges.';
+          descNotify.textContent = 'Communicate in writing only and maintain strict neutrality among siblings while counsel reviews notice obligations.';
+        } else {
+          titlePhys.textContent = 'Verify Physician Incapacity Letters';
+          descPhys.textContent = 'Most California trusts require 1 or 2 physician letters stating inability to manage financial affairs before trustee authority activates.';
+          descNotify.textContent = 'Keep family informed with calm factual updates while protecting your parent’s privacy and avoiding premature distributions.';
+        }
+
+        // Warnings list
+        const warnings = [];
+        if (state.authority === 'poa' && state.situation === 'passed') {
+          warnings.push('Do NOT write checks or sign documents using a Power of Attorney after death — authority ended automatically.');
+        }
+        if (state.situation === 'dementia' || state.situation === 'dispute') {
+          warnings.push('Never add your own name as a joint owner on a parent’s bank account just for convenience — it creates tax, creditor, and sibling-dispute nightmares.');
+        }
+        if (state.authority === 'none') {
+          warnings.push('Do not move or liquidate assets before verifying legal authority; check safe deposit boxes, prior law offices, and county deed records.');
+        }
+        warnings.push('Never commingle personal funds with trust/parent funds — even temporary loans can trigger breach-of-fiduciary-duty claims.');
+        if (state.situation === 'passed') {
+          warnings.push('Avoid distributing inheritances before debts, Medi-Cal/tax filings, and the 120-day contest window are resolved.');
+        } else {
+          warnings.push('Avoid paying family caregivers informally without a written agreement — courts and beneficiaries closely scrutinize undocumented transfers.');
+        }
+
+        warningList.innerHTML = warnings.slice(0, 3).map(w => `<li>${w}</li>`).join('');
+      }
+
+      function updateProgress() {
+        const done = checkboxes.filter(cb => cb.checked).length;
+        const total = checkboxes.length;
+        const pct = Math.round((done / total) * 100);
+        donutArc.style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(1);
+        donutPct.textContent = pct + '%';
+        barFill.style.width = pct + '%';
+        progressLabel.textContent = `${done} of ${total} Core Actions Complete`;
+        progressSub.textContent = done === total
+          ? 'Strong foundation set — review your ledger with your trust attorney before Day 30.'
+          : 'Check off tasks you have already handled to track your First-30-Days readiness.';
+
+        checkboxes.forEach(cb => {
+          cb.closest('.task-row').classList.toggle('done', cb.checked);
+        });
+      }
+
+      document.querySelectorAll('#situationGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#situationGroup .seg-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          state.situation = btn.getAttribute('data-val');
+          updateScenarioUI();
+        });
+      });
+
+      document.querySelectorAll('#authorityGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#authorityGroup .seg-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          state.authority = btn.getAttribute('data-val');
+          updateScenarioUI();
+        });
+      });
+
+      checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+
+      const planForm = document.getElementById('planForm');
+      const planEmail = document.getElementById('planEmail');
+      const planErr = document.getElementById('planErr');
+      const planOk = document.getElementById('planOk');
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      planForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = planEmail.value.trim();
+        if (!re.test(email)) {
+          planErr.style.display = 'block';
+          planEmail.focus();
+          return;
+        }
+        planErr.style.display = 'none';
+        const done = checkboxes.filter(cb => cb.checked).length;
+        planOk.textContent = `Checklist saved for ${email} (${done}/6 tasks checked · "${bannerTitle.textContent}"). Demo mode — no email sent.`;
+        planOk.style.display = 'block';
+        planForm.style.display = 'none';
+      });
+
+      updateScenarioUI();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

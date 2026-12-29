@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Needs Benefits &amp; LOI Readiness Planner | Consolidated Planning Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --plum: #882858;
+      --plum-dark: #6b1e44;
+      --plum-mid: #782848;
+      --plum-soft: #f6ecf1;
+      --plum-border: #dfc2d0;
+      --teal: #2b7a78;
+      --teal-soft: #e9f4f3;
+      --teal-border: #b6d8d6;
+      --bg: #fbf7f9;
+      --surface: #ffffff;
+      --text: #2a2025;
+      --muted: #66555d;
+      --line: #eadce3;
+      --amber: #a85b18;
+      --amber-soft: #fdf3e7;
+      --amber-border: #ecd0a9;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(120, 40, 72, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Lora', Georgia, serif;
+      margin: 0;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    /* Header */
+    .header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .logo-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-tile img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .brand-copy strong {
+      display: block;
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--plum);
+      line-height: 1.1;
+    }
+    .brand-copy span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .trust-pill {
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Main */
+    .main {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 36px;
+    }
+
+    .hero {
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-copy {
+      width: 100%;
+      max-width: 740px;
+      min-width: 0;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--plum);
+      background: var(--plum-soft);
+      border: 1px solid var(--plum-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 9px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.25vw, 1.04rem);
+      color: var(--muted);
+    }
+
+    /* Stage selector bar */
+    .age-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .age-bar-label strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .age-bar-label span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .age-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .age-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--plum-border);
+      background: #fff;
+      color: var(--plum-mid);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .age-btn:hover { background: var(--plum-soft); }
+    .age-btn.active {
+      background: var(--plum);
+      border-color: var(--plum);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(136, 40, 88, 0.22);
+    }
+
+    /* Two-column layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      min-width: 0;
+      width: 100%;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .card-head h2 {
+      font-size: 1.32rem;
+      font-weight: 700;
+    }
+    .count-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Milestone Checklist */
+    .milestone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .milestone {
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: #fff;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 60px;
+    }
+    .milestone:hover { border-color: var(--plum-border); background: #fdfafc; }
+    .milestone.done {
+      border-color: var(--teal-border);
+      background: #f4faf9;
+    }
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--plum-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: #fff;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+    .milestone.done .check-box {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+    .milestone-body { flex: 1; min-width: 0; }
+    .milestone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+    .milestone-top strong {
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+    .horizon-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--plum-soft);
+      color: var(--plum);
+    }
+    .horizon-tag.now { background: #fbeae7; color: #9c3329; }
+    .horizon-tag.six { background: var(--amber-soft); color: var(--amber); }
+    .horizon-tag.prep { background: var(--teal-soft); color: var(--teal); }
+    .milestone-body p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Preservation Toggle */
+    .toggle-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--plum-soft);
+      border: 1px solid var(--plum-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .toggle-box strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--plum-dark);
+    }
+    .toggle-box small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #c9b4bf;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: var(--teal); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    /* Right Panel */
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 16px;
+    }
+    .readiness-hero {
+      background: linear-gradient(135deg, var(--plum) 0%, var(--plum-mid) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .readiness-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .readiness-top small {
+      display: block;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #f0d0e0;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .readiness-pct {
+      font-family: 'Lora', serif;
+      font-size: clamp(2.1rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stage-pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .meter-track {
+      height: 12px;
+      width: 100%;
+      background: rgba(255,255,255,0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #74d3ce, #ffffff);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .readiness-note {
+      font-size: 0.85rem;
+      color: #f7ebf1;
+      margin: 0;
+    }
+
+    /* Alert Card */
+    .alert-card {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 5px solid var(--amber);
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: all 0.25s ease;
+    }
+    .alert-card.safe {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      border-left-color: var(--teal);
+    }
+    .alert-card strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+    .alert-card.safe strong { color: var(--teal); }
+    .alert-card p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* Priority Stage Tracker */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .tracker-col {
+      background: #fbf8fa;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .tracker-col h4 {
+      margin: 0 0 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--plum);
+    }
+    .tracker-col ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+    .tracker-col li {
+      line-height: 1.3;
+      padding-left: 11px;
+      position: relative;
+    }
+    .tracker-col li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 700;
+    }
+    .tracker-empty {
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    /* Email Gate */
+    .gate h3 {
+      font-size: 1.18rem;
+      margin-bottom: 4px;
+    }
+    .gate p {
+      margin: 0 0 11px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gate-input {
+      flex: 1 1 180px;
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 13px;
+      border: 1.5px solid var(--plum-border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--plum);
+    }
+    .gate-btn {
+      appearance: none;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--plum);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .gate-btn:hover { background: var(--plum-dark); }
+    .gate-err { margin-top: 7px; font-size: 0.8rem; color: #a12f2f; display: none; }
+    .gate-ok {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      font-size: 0.83rem;
+      color: #1c5352;
+      display: none;
+    }
+    .gate-note { font-size: 0.72rem; color: var(--muted); margin-top: 7px; }
+
+    .footer {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 20px 30px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .footer strong { color: var(--plum); }
+
+    @media (max-width: 940px) {
+      .workspace { grid-template-columns: 1fr; }
+      .results-stack { position: static; }
+    }
+    @media (max-width: 767px) {
+      .main { padding: 18px 16px 28px; }
+      .header-inner { padding: 12px 16px; }
+      .card, .readiness-hero { padding: 16px; }
+      .tracker-grid { grid-template-columns: 1fr; }
+      .gate-btn { width: 100%; }
+      .footer { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-tile">
+          <img src="./logo.png" alt="Consolidated Planning Group logo">
+        </div>
+        <div class="brand-copy">
+          <strong>Consolidated Planning Group</strong>
+          <span>Special Needs Financial &amp; Benefits Planning</span>
+        </div>
+      </div>
+      <div class="trust-pill">Texas &amp; Nationwide Family Support</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Compassionate Roadmap</span>
+        <h1>Special Needs Benefits &amp; LOI Readiness Planner</h1>
+        <p>Every stage of your loved one’s journey brings different priorities. Select an age group and check off what you already have in place to see your readiness score, Medicaid/SSI protection notes, and a clear next-step timeline.</p>
+      </div>
+    </section>
+
+    <section class="age-bar">
+      <div class="age-bar-label">
+        <strong>1. Choose Your Loved One’s Current Stage</strong>
+        <span id="stageHint">Priorities automatically adjust for school-age, transition, or adult benefit rules.</span>
+      </div>
+      <div class="age-tabs" role="radiogroup" aria-label="Loved one age group">
+        <button type="button" class="age-btn" data-age="under14" role="radio" aria-checked="false">Under 14</button>
+        <button type="button" class="age-btn active" data-age="transition" role="radio" aria-checked="true">Transition 14–18</button>
+        <button type="button" class="age-btn" data-age="adult" role="radio" aria-checked="false">Adult 18+</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <!-- Left: Checklist -->
+      <div class="card">
+        <div class="card-head">
+          <h2>2. Core Milestones Checklist</h2>
+          <span class="count-badge" id="countBadge">2 of 6 Completed</span>
+        </div>
+
+        <div class="milestone-list" id="milestoneList"></div>
+
+        <label class="toggle-box" for="benefitToggle">
+          <div>
+            <strong>Benefit Preservation Review Active</strong>
+            <small>Checking whether wills, life insurance &amp; grandparents' gifts bypass direct $2,000 asset limits</small>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="benefitToggle">
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Right: Results -->
+      <aside class="results-stack" aria-live="polite">
+        <div class="readiness-hero">
+          <div class="readiness-top">
+            <div>
+              <small>Compassionate Readiness Score</small>
+              <div class="readiness-pct" id="pctOut">33%</div>
+            </div>
+            <span class="stage-pill" id="stagePill">Transition 14–18</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="meterFill" style="width:33%;"></div>
+          </div>
+          <p class="readiness-note" id="readinessNote">You’re building a strong foundation. Focus first on the "Now" items so vital waivers and adult benefits stay on track.</p>
+        </div>
+
+        <div class="alert-card" id="alertCard">
+          <strong id="alertTitle">Benefits Protection Alert: Watch the $2,000 Asset Limit</strong>
+          <p id="alertBody">Leaving money, life insurance, or an inheritance directly to a loved one can accidentally disqualify them from SSI and Medicaid waivers. Use a properly drafted Special Needs Trust (SNT) or ABLE account instead — and let grandparents know, too.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="margin-bottom:4px;">
+            <h2>Priority Stage Tracker</h2>
+          </div>
+          <p style="margin:0;font-size:0.8rem;color:var(--muted);">Remaining open milestones sorted by urgency for your selected age group:</p>
+          <div class="tracker-grid" id="trackerGrid"></div>
+        </div>
+
+        <div class="card gate">
+          <h3>Save Your Personalized Roadmap</h3>
+          <p>Unlock a clean family checklist summary and Letter of Intent starter outline tailored to this stage.</p>
+          <form class="gate-form" id="emailForm" novalidate>
+            <input type="email" class="gate-input" id="emailInput" placeholder="parent@familyemail.com" aria-label="Email address" required>
+            <button type="submit" class="gate-btn">Get Roadmap</button>
+          </form>
+          <div class="gate-err" id="gateErr">Please enter a valid email address.</div>
+          <div class="gate-ok" id="gateOk"></div>
+          <div class="gate-note">Demo preview: no information leaves your browser and no email is sent.</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Interactive prototype built for <strong>Consolidated Planning Group</strong></span>
+    <span>Educational planning checklist only — not legal, tax, or government benefit eligibility advice.</span>
+  </footer>
+
+  <script>
+    const STAGE_META = {
+      under14: {
+        label: 'Under 14',
+        hint: 'Early focus: get onto state Medicaid waiver interest lists early (Texas waitlists can span years!) and outline family wishes.',
+        priorities: { medicaid: 'now', snt: 'now', loi: 'six', able: 'six', ssi: 'prep', guardianship: 'prep' }
+      },
+      transition: {
+        label: 'Transition 14–18',
+        hint: 'Critical window: prepare for age-18 legal adulthood, SSI/SSDI timing, guardianship/POA options, and vocational transition.',
+        priorities: { medicaid: 'now', guardianship: 'now', ssi: 'six', loi: 'six', snt: 'six', able: 'prep' }
+      },
+      adult: {
+        label: 'Adult 18+',
+        hint: 'Ongoing protection: safeguard active SSI/SSDI & Medicaid waivers, finalize SNT funding, and keep the Letter of Intent current.',
+        priorities: { ssi: 'now', snt: 'now', guardianship: 'now', medicaid: 'six', loi: 'six', able: 'prep' }
+      }
+    };
+
+    const MILESTONES = [
+      {
+        id: 'medicaid',
+        title: 'Medicaid Waiver Waitlist Status',
+        desc: 'Confirmed placement on state HCBS / waiver interest lists (e.g., Texas CLASS, HCS, TxHmL, or home state equivalents).'
+      },
+      {
+        id: 'ssi',
+        title: 'SSI / SSDI Application Status',
+        desc: 'Documented medical records, income/asset picture, and application timing around age 18 or adult eligibility.'
+      },
+      {
+        id: 'loi',
+        title: 'Letter of Intent (LOI) Drafted',
+        desc: 'Non-legal living guide capturing daily routines, sensory needs, doctors, communication style, and favorite traditions.'
+      },
+      {
+        id: 'snt',
+        title: 'Special Needs Trust (SNT) in Place',
+        desc: 'Properly coordinated trust named on wills and life insurance so gifts never jeopardize means-tested benefits.'
+      },
+      {
+        id: 'guardianship',
+        title: 'Guardianship / Supported Decision / POA Considered',
+        desc: 'Reviewed the least-restrictive legal option so parents or advocates can help with medical and financial choices.'
+      },
+      {
+        id: 'able',
+        title: 'ABLE Account Explored',
+        desc: 'Evaluated tax-advantaged savings for disability-related expenses without violating the federal $2,000 resource limit.'
+      }
+    ];
+
+    let ageGroup = 'transition';
+    const done = new Set(['medicaid', 'able']);
+
+    const milestoneListEl = document.getElementById('milestoneList');
+    const trackerGridEl = document.getElementById('trackerGrid');
+    const countBadgeEl = document.getElementById('countBadge');
+    const pctOutEl = document.getElementById('pctOut');
+    const meterFillEl = document.getElementById('meterFill');
+    const stagePillEl = document.getElementById('stagePill');
+    const stageHintEl = document.getElementById('stageHint');
+    const readinessNoteEl = document.getElementById('readinessNote');
+    const benefitToggleEl = document.getElementById('benefitToggle');
+    const alertCardEl = document.getElementById('alertCard');
+    const alertTitleEl = document.getElementById('alertTitle');
+    const alertBodyEl = document.getElementById('alertBody');
+
+    function tagLabel(key) {
+      if (key === 'now') return 'Now';
+      if (key === 'six') return 'Next 6 Mo';
+      return 'Transition Prep';
+    }
+
+    function render() {
+      const meta = STAGE_META[ageGroup];
+      stagePillEl.textContent = meta.label;
+      stageHintEl.textContent = meta.hint;
+
+      // Render checklist
+      milestoneListEl.innerHTML = MILESTONES.map(m => {
+        const isDone = done.has(m.id);
+        const h = meta.priorities[m.id];
+        return `
+          <div class="milestone ${isDone ? 'done' : ''}" role="checkbox" aria-checked="${isDone}" tabindex="0" data-id="${m.id}">
+            <div class="check-box">${isDone ? '✓' : ''}</div>
+            <div class="milestone-body">
+              <div class="milestone-top">
+                <strong>${m.title}</strong>
+                <span class="horizon-tag ${h}">${isDone ? 'Completed' : tagLabel(h)}</span>
+              </div>
+              <p>${m.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      milestoneListEl.querySelectorAll('.milestone').forEach(el => {
+        const toggle = () => {
+          const id = el.dataset.id;
+          if (done.has(id)) done.delete(id);
+          else done.add(id);
+          render();
+        };
+        el.addEventListener('click', toggle);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); }
+        });
+      });
+
+      // Score
+      const preserveChecked = benefitToggleEl.checked;
+      const totalPts = MILESTONES.length + 1; // 6 milestones + preservation review
+      const donePts = done.size + (preserveChecked ? 1 : 0);
+      const pct = Math.round((donePts / totalPts) * 100);
+
+      countBadgeEl.textContent = `${done.size} of ${MILESTONES.length} Completed`;
+      pctOutEl.textContent = `${pct}%`;
+      meterFillEl.style.width = `${pct}%`;
+
+      if (pct >= 85) {
+        readinessNoteEl.textContent = 'Wonderful progress — your family has strong guardrails in place. Keep reviewing your LOI every year.';
+      } else if (pct >= 50) {
+        readinessNoteEl.textContent = 'Encouraging momentum! Knocking out your remaining "Now" items will bring lasting peace of mind.';
+      } else {
+        readinessNoteEl.textContent = 'You are not behind — every family starts here. Pick one "Now" milestone to tackle this month.';
+      }
+
+      // Benefits Protection Alert
+      const hasSnt = done.has('snt');
+      if (preserveChecked && hasSnt) {
+        alertCardEl.classList.add('safe');
+        alertTitleEl.textContent = 'Benefits Safeguard On Track';
+        alertBodyEl.textContent = 'Great step! With a Special Needs Trust and preservation review active, continue confirming that beneficiary forms on 401(k)s, IRAs, life insurance, and grandparent gifts point to the trust — never directly to your loved one.';
+      } else {
+        alertCardEl.classList.remove('safe');
+        alertTitleEl.textContent = 'Benefits Protection Alert: Never Exceed the $2,000 Asset Limit Directly';
+        alertBodyEl.textContent = 'Leaving a direct inheritance, cash gift, or life insurance payout over $2,000 in a loved one’s name can disrupt SSI and Medicaid waivers. Coordinating a Special Needs Trust (and verifying extended-family wills) keeps lifetime care protected.';
+      }
+
+      // Priority Tracker
+      const buckets = { now: [], six: [], prep: [] };
+      MILESTONES.forEach(m => {
+        if (!done.has(m.id)) {
+          buckets[meta.priorities[m.id]].push(m.title.replace(' Status', '').replace(' Considered', ''));
+        }
+      });
+      const cols = [
+        { key: 'now', label: 'Now' },
+        { key: 'six', label: 'Next 6 Months' },
+        { key: 'prep', label: 'Transition Prep' }
+      ];
+      trackerGridEl.innerHTML = cols.map(c => `
+        <div class="tracker-col">
+          <h4>${c.label}</h4>
+          ${buckets[c.key].length
+            ? `<ul>${buckets[c.key].map(t => `<li>${t}</li>`).join('')}</ul>`
+            : `<span class="tracker-empty">All set ✓</span>`}
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.age-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ageGroup = btn.dataset.age;
+        document.querySelectorAll('.age-btn').forEach(b => {
+          const active = b.dataset.age === ageGroup;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-checked', active);
+        });
+        render();
+      });
+    });
+
+    benefitToggleEl.addEventListener('change', render);
+
+    document.getElementById('emailForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('emailInput');
+      const err = document.getElementById('gateErr');
+      const ok = document.getElementById('gateOk');
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        err.style.display = 'block';
+        ok.style.display = 'none';
+        input.focus();
+        return;
+      }
+      err.style.display = 'none';
+      const remaining = MILESTONES.length - done.size;
+      ok.innerHTML = `<strong>Roadmap ready for ${email} (demo mode):</strong> Stage <strong>${STAGE_META[ageGroup].label}</strong> at <strong>${pctOutEl.textContent}</strong> readiness with ${remaining} prioritized next step${remaining === 1 ? '' : 's'} plus an LOI starter guide.`;
+      ok.style.display = 'block';
+      input.value = '';
+    });
+
+    render();
+  </script>
+</body>
+</html>

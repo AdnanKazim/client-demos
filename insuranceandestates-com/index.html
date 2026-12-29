@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Long-Term Care &amp; Estate Gap Calculator — InsuranceandEstates.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0d1b3d;
+      --secondary: #0066cc;
+      --accent: #0056b3;
+      --secondary-soft: #e8f2fc;
+      --bg: #f5f8fc;
+      --surface: #ffffff;
+      --border: #d7e1ee;
+      --text: #0d1b3d;
+      --muted: #52637d;
+      --green: #16a34a;
+      --green-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand img {
+      height: 36px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .header-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      border: 1px solid rgba(0, 102, 204, 0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 24px 16px;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--primary);
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: clamp(0.94rem, 1.15vw, 1.02rem);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 6px 24px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 6px 20px rgba(13, 27, 61, 0.05);
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Care Type Toggle */
+    .care-toggle {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .care-btn {
+      appearance: none;
+      min-height: 48px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fbff;
+      color: var(--primary);
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+
+    .care-btn span {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .care-btn:hover {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+
+    .care-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .care-btn[aria-pressed="true"] span {
+      color: #bfdbfe;
+    }
+
+    /* Sliders */
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field:last-child { margin-bottom: 0; }
+
+    .field-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .val-pill {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #dbe5f2;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--secondary);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0, 102, 204, 0.35);
+      margin-top: -8.5px;
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #dbe5f2;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--secondary);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0, 102, 204, 0.35);
+    }
+
+    .range-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.71rem;
+      color: var(--muted);
+      margin-top: -9px;
+    }
+
+    /* Right Output Panel */
+    .results-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(13, 27, 61, 0.09);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .kpi-band {
+      background: linear-gradient(135deg, var(--primary) 0%, #15316b 65%, var(--accent) 100%);
+      color: #fff;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 4px;
+    }
+
+    .kpi-num {
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 3px;
+    }
+
+    .results-body {
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mini-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mini-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .mini-stat span {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .mini-stat strong {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-stat.gap strong { color: var(--danger); }
+    .mini-stat.covered strong { color: var(--green); }
+
+    .chart-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 14px 10px;
+      background: #fafcff;
+    }
+
+    .chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .chart-head h3 {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .insight-bar {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--secondary-soft);
+      border-left: 4px solid var(--secondary);
+      color: var(--primary);
+    }
+
+    .gate-box {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .gate-box h3 {
+      margin: 0 0 3px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .gate-box p {
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gate-input {
+      flex: 1 1 170px;
+      width: 100%;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      padding: 10px 12px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.14);
+    }
+
+    .gate-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--secondary);
+      color: #fff;
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gate-btn:hover { background: var(--accent); }
+
+    .gate-err {
+      color: var(--danger);
+      font-size: 0.78rem;
+      margin: 6px 0 0;
+      display: none;
+    }
+
+    .gate-ok {
+      display: none;
+      background: var(--green-soft);
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.81rem;
+    }
+
+    .site-footer {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px 28px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .site-footer span { display: block; }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner { padding: 12px 16px; }
+      .hero { padding: 20px 16px 12px; }
+      .workspace { padding: 4px 16px 28px; gap: 16px; }
+      .card { padding: 16px; }
+      .care-toggle { grid-template-columns: 1fr; }
+      .kpi-band { grid-template-columns: 1fr; padding: 16px; }
+      .results-body { padding: 16px; }
+      .mini-row { grid-template-columns: 1fr; }
+      .gate-btn { width: 100%; }
+      .site-footer { padding: 0 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./logo.png" alt="InsuranceandEstates.com logo" />
+      </div>
+      <span class="header-pill">Phoenix, AZ · Estate &amp; LTC Planning</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Interactive Wealth Protection Calculator</div>
+    <h1>Long-Term Care &amp; Estate Gap Calculator</h1>
+    <p>Compare the real inflation-adjusted cost of future care against your dedicated LTC reserve and family legacy goal — using an illustrative 4% annual growth rate to age 80.</p>
+  </section>
+
+  <main class="workspace">
+    <section class="card" aria-label="Calculator assumptions">
+      <h2 class="card-title">1. Select Care Setting Baseline</h2>
+      <div class="care-toggle" id="careToggle">
+        <button type="button" class="care-btn" data-cost="78000" aria-pressed="false">Home Care<span>~$78k / yr</span></button>
+        <button type="button" class="care-btn" data-cost="105000" aria-pressed="true">Assisted Living<span>~$105k / yr</span></button>
+        <button type="button" class="care-btn" data-cost="132000" aria-pressed="false">Nursing Home<span>~$132k / yr</span></button>
+      </div>
+
+      <h2 class="card-title">2. Adjust Personal Assumptions</h2>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="ageRange">Current Age</label>
+          <span id="ageVal" class="val-pill">58</span>
+        </div>
+        <input id="ageRange" type="range" min="45" max="75" step="1" value="58" />
+        <div class="range-ends"><span>45</span><span>60</span><span>75</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="yearsRange">Projected Years of Care Needed</label>
+          <span id="yearsVal" class="val-pill">3 yrs</span>
+        </div>
+        <input id="yearsRange" type="range" min="1" max="6" step="1" value="3" />
+        <div class="range-ends"><span>1 yr</span><span>3 yrs</span><span>6 yrs</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="costRange">Estimated Annual LTC Cost (Today’s $)</label>
+          <span id="costVal" class="val-pill">$105,000</span>
+        </div>
+        <input id="costRange" type="range" min="60000" max="150000" step="1000" value="105000" />
+        <div class="range-ends"><span>$60k</span><span>$105k</span><span>$150k</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="reserveRange">Dedicated LTC Savings / Annuity</label>
+          <span id="reserveVal" class="val-pill">$125,000</span>
+        </div>
+        <input id="reserveRange" type="range" min="0" max="500000" step="5000" value="125000" />
+        <div class="range-ends"><span>$0</span><span>$250k</span><span>$500k</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="legacyRange">Estate Legacy Goal</label>
+          <span id="legacyVal" class="val-pill">$650,000</span>
+        </div>
+        <input id="legacyRange" type="range" min="100000" max="2000000" step="25000" value="650000" />
+        <div class="range-ends"><span>$100k</span><span>$1M</span><span>$2M</span></div>
+      </div>
+    </section>
+
+    <aside class="results-card" aria-live="polite">
+      <div class="kpi-band">
+        <div>
+          <div class="kpi-label">Inflation-Adjusted LTC Exposure</div>
+          <div id="exposureNum" class="kpi-num">$776,100</div>
+          <div id="exposureSub" class="kpi-sub">3 yrs starting at age 80 (4%/yr growth)</div>
+        </div>
+        <div>
+          <div class="kpi-label">Projected Estate Protected</div>
+          <div id="protectedPct" class="kpi-num">0%</div>
+          <div id="protectedSub" class="kpi-sub">Share of legacy intact after care</div>
+        </div>
+      </div>
+
+      <div class="results-body">
+        <div class="mini-row">
+          <div class="mini-stat covered">
+            <span>Covered by Reserve</span>
+            <strong id="coveredNum">$125,000</strong>
+          </div>
+          <div class="mini-stat gap">
+            <span>Unfunded LTC Gap</span>
+            <strong id="gapNum">$651,100</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Self-Insured Legacy Left</span>
+            <strong id="leftNum">$0</strong>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-head">
+            <h3>Self-Insured Drawdown vs. Protected Legacy Path</h3>
+            <div class="legend">
+              <span><i class="swatch" style="background:#0d1b3d;"></i>Self-Insured Legacy</span>
+              <span><i class="swatch" style="background:#0066cc;"></i>Protected Path (LTC Leverage)</span>
+            </div>
+          </div>
+          <svg id="projChart" viewBox="0 0 420 206" role="img" aria-label="Comparison chart of self-insured drawdown vs protected legacy path"></svg>
+        </div>
+
+        <div id="insightBar" class="insight-bar"></div>
+
+        <div class="gate-box">
+          <h3>Unlock Your LTC Funding Comparison</h3>
+          <p>See illustrative side-by-side options using hybrid LTC annuities, asset-based care, and tax-advantaged cash-value strategies.</p>
+          <form id="ltcForm" class="gate-form" novalidate>
+            <input id="ltcEmail" type="email" class="gate-input" placeholder="you@example.com" autocomplete="email" aria-label="Email address" />
+            <button type="submit" class="gate-btn">Get Comparison</button>
+          </form>
+          <p id="ltcErr" class="gate-err">Please enter a valid email address.</p>
+          <div id="ltcOk" class="gate-ok" role="status"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>Interactive prototype built for InsuranceandEstates.com · Phoenix, AZ (Steve Gibbs, Esq. &amp; Jason Kenyon)</span>
+    <span>Illustrative educational projection assuming 4% annual care-cost inflation to age 80 — not financial, tax, or legal advice.</span>
+  </footer>
+
+  <script>
+    (function () {
+      const ageRange = document.getElementById('ageRange');
+      const yearsRange = document.getElementById('yearsRange');
+      const costRange = document.getElementById('costRange');
+      const reserveRange = document.getElementById('reserveRange');
+      const legacyRange = document.getElementById('legacyRange');
+
+      const ageVal = document.getElementById('ageVal');
+      const yearsVal = document.getElementById('yearsVal');
+      const costVal = document.getElementById('costVal');
+      const reserveVal = document.getElementById('reserveVal');
+      const legacyVal = document.getElementById('legacyVal');
+
+      const exposureNum = document.getElementById('exposureNum');
+      const exposureSub = document.getElementById('exposureSub');
+      const protectedPct = document.getElementById('protectedPct');
+      const protectedSub = document.getElementById('protectedSub');
+      const coveredNum = document.getElementById('coveredNum');
+      const gapNum = document.getElementById('gapNum');
+      const leftNum = document.getElementById('leftNum');
+      const projChart = document.getElementById('projChart');
+      const insightBar = document.getElementById('insightBar');
+
+      function fmt(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function shortFmt(n) {
+        if (n >= 1000000) return '$' + (n / 1000000).toFixed(2) + 'M';
+        if (n >= 1000) return '$' + Math.round(n / 1000) + 'k';
+        return '$' + Math.round(n);
+      }
+
+      function update() {
+        const age = Number(ageRange.value);
+        const years = Number(yearsRange.value);
+        const annualCost = Number(costRange.value);
+        const reserve = Number(reserveRange.value);
+        const legacy = Number(legacyRange.value);
+
+        ageVal.textContent = String(age);
+        yearsVal.textContent = years === 1 ? '1 yr' : `${years} yrs`;
+        costVal.textContent = fmt(annualCost);
+        reserveVal.textContent = fmt(reserve);
+        legacyVal.textContent = fmt(legacy);
+
+        const yearsTo80 = Math.max(5, 80 - age);
+        const inf = 0.04;
+        // Total inflation-adjusted LTC exposure starting at age 80
+        let totalExposure = 0;
+        for (let y = 0; y < years; y++) {
+          totalExposure += annualCost * Math.pow(1 + inf, yearsTo80 + y);
+        }
+
+        const covered = Math.min(reserve, totalExposure);
+        const gap = Math.max(0, totalExposure - reserve);
+        const selfLeft = Math.max(0, legacy - gap);
+        const pctProtected = Math.round((selfLeft / legacy) * 100);
+
+        // Illustrative Protected Path: assumes repurposed reserve leveraged ~2.5x inside LTC-linked product
+        const leveragedCoverage = reserve * 2.5;
+        const protectedGap = Math.max(0, totalExposure - leveragedCoverage);
+        const protectedLegacyLeft = Math.max(0, legacy - protectedGap);
+        const leverageGain = Math.max(0, protectedLegacyLeft - selfLeft);
+
+        exposureNum.textContent = fmt(totalExposure);
+        exposureSub.textContent = `${years} yr${years > 1 ? 's' : ''} starting in ${yearsTo80} yrs (4%/yr growth)`;
+        protectedPct.textContent = `${pctProtected}%`;
+        protectedSub.textContent = gap > 0 ? 'Self-insured legacy left after care' : 'Full legacy preserved by reserve';
+
+        coveredNum.textContent = fmt(covered);
+        gapNum.textContent = fmt(gap);
+        leftNum.textContent = fmt(selfLeft);
+
+        // Render SVG grouped comparison chart (Pre-Care Legacy vs Self-Insured vs Protected Path)
+        const maxY = Math.max(legacy, totalExposure, 200000) * 1.12;
+        const baseY = 172;
+        const maxH = 132;
+
+        const bars = [
+          { label: 'Legacy Goal', sub: 'Target', val: legacy, color: '#94a3b8' },
+          { label: 'LTC Exposure', sub: 'Inflated', val: totalExposure, color: '#dc2626' },
+          { label: 'Self-Insured', sub: 'After Care', val: selfLeft, color: '#0d1b3d' },
+          { label: 'Protected Path', sub: 'Est. 2.5× Leverage', val: protectedLegacyLeft, color: '#0066cc' }
+        ];
+
+        const colW = 72;
+        const gapX = 24;
+        const startX = 26;
+
+        let svg = `<line x1="16" y1="${baseY}" x2="404" y2="${baseY}" stroke="#cbd5e1" stroke-width="1.5" />`;
+        [0.25, 0.5, 0.75, 1].forEach(frac => {
+          const gy = baseY - maxH * frac;
+          svg += `<line x1="16" y1="${gy.toFixed(1)}" x2="404" y2="${gy.toFixed(1)}" stroke="#e6edf5" stroke-dasharray="3 3" stroke-width="1" />`;
+        });
+
+        bars.forEach((b, i) => {
+          const x = startX + i * (colW + gapX);
+          const h = Math.max(4, (b.val / maxY) * maxH);
+          const y = baseY - h;
+          svg += `
+            <rect x="${x}" y="${y.toFixed(1)}" width="${colW}" height="${h.toFixed(1)}" rx="6" fill="${b.color}" style="transition: all 0.35s ease;"></rect>
+            <text x="${x + colW / 2}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="${b.color}" font-family="Figtree, sans-serif">${shortFmt(b.val)}</text>
+            <text x="${x + colW / 2}" y="${baseY + 15}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d1b3d" font-family="Figtree, sans-serif">${b.label}</text>
+            <text x="${x + colW / 2}" y="${baseY + 28}" text-anchor="middle" font-size="9.5" fill="#64748b" font-family="Figtree, sans-serif">${b.sub}</text>
+          `;
+        });
+
+        projChart.innerHTML = svg;
+
+        if (gap === 0) {
+          insightBar.innerHTML = `<strong>Fully Funded Reserve:</strong> Your dedicated LTC reserve covers the projected ${fmt(totalExposure)} exposure with zero drawdown from your ${fmt(legacy)} family legacy goal.`;
+        } else if (leverageGain > 0) {
+          insightBar.innerHTML = `<strong>Illustrative Protection Impact:</strong> Repositioning your ${fmt(reserve)} reserve into a leveraged LTC strategy could preserve up to <strong>${fmt(leverageGain)} more</strong> for heirs compared with self-insuring out of pocket (illustrative 2.5× benefit factor; underwriting applies).`;
+        } else {
+          insightBar.innerHTML = `<strong>Exposure Gap Detected:</strong> Paying ${fmt(gap)} from non-dedicated assets reduces your legacy goal by ${100 - pctProtected}%. Explore pairing dedicated reserves or asset-based LTC coverage.`;
+        }
+      }
+
+      document.querySelectorAll('#careToggle .care-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#careToggle .care-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          costRange.value = btn.getAttribute('data-cost');
+          update();
+        });
+      });
+
+      [ageRange, yearsRange, costRange, reserveRange, legacyRange].forEach(el => {
+        el.addEventListener('input', update);
+      });
+
+      const form = document.getElementById('ltcForm');
+      const emailEl = document.getElementById('ltcEmail');
+      const errEl = document.getElementById('ltcErr');
+      const okEl = document.getElementById('ltcOk');
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = emailEl.value.trim();
+        if (!re.test(email)) {
+          errEl.style.display = 'block';
+          emailEl.focus();
+          return;
+        }
+        errEl.style.display = 'none';
+        okEl.textContent = `Comparison unlocked for ${email}: ${exposureNum.textContent} projected exposure · ${gapNum.textContent} unfunded gap. (Demo mode — no email sent.)`;
+        okEl.style.display = 'block';
+        form.style.display = 'none';
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

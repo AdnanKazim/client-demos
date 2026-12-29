@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NC Homeowner Trust Readiness Scorecard | Thomas &amp; Webber</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #384868;
+      --secondary: #485878;
+      --accent: #283858;
+      --gold: #c59b43;
+      --gold-soft: #faf5e8;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --line: #dbe1ec;
+      --ink: #1e293b;
+      --muted: #526074;
+      --good: #1f734d;
+      --good-bg: #eef8f3;
+      --warn: #996515;
+      --warn-bg: #fff9eb;
+      --risk: #a62626;
+      --risk-bg: #fef2f2;
+      --shadow: 0 22px 46px -26px rgba(40, 56, 88, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background:
+        radial-gradient(840px 380px at 8% -8%, rgba(56, 72, 104, 0.11), transparent 60%),
+        radial-gradient(700px 340px at 94% 6%, rgba(197, 155, 67, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; margin: 0; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; }
+    .avatar-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--gold), var(--primary));
+      flex: 0 0 52px;
+      box-shadow: 0 6px 16px -8px rgba(40, 56, 88, 0.5);
+    }
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border: 2px solid #fff;
+    }
+    .brand-copy strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.18rem;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .brand-copy span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .lake-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: #e9edf5;
+      border: 1px solid #d1d9e8;
+      padding: 7px 13px;
+      border-radius: 999px;
+    }
+    .gold-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .hero-copy { flex: 1 1 560px; min-width: 0; }
+    .eyebrow {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: #9e7724;
+      margin-bottom: 5px;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      line-height: 1.14;
+      color: var(--accent);
+    }
+    .hero p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: clamp(0.91rem, 1.3vw, 0.99rem);
+      max-width: 65ch;
+    }
+    .warn-chip {
+      flex: 0 1 320px;
+      min-width: 0;
+      background: var(--gold-soft);
+      border: 1px solid #e6d1a0;
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.79rem;
+      color: #4f3d16;
+    }
+    .warn-chip strong { color: var(--accent); display: block; margin-bottom: 2px; }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    /* Step Pills */
+    .pills {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pill {
+      flex: 1 1 0;
+      min-width: 58px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #f8f9fc;
+      color: var(--muted);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .pill.done:not(.active) {
+      background: var(--gold-soft);
+      border-color: #dec489;
+      color: #7c5c19;
+    }
+
+    .progress {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #e7ebf3;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    .q-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #9e7724;
+      margin-bottom: 5px;
+    }
+    .q-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.18rem, 2vw, 1.38rem);
+      color: var(--accent);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .q-sub { font-size: 0.84rem; color: var(--muted); margin: 0 0 14px; }
+
+    .opts { display: flex; flex-direction: column; gap: 10px; }
+    .opt {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s;
+    }
+    .opt:hover { border-color: var(--primary); background: #f8fafe; }
+    .opt.active {
+      border-color: var(--accent);
+      background: #f0f3f9;
+      box-shadow: 0 0 0 2px rgba(40, 56, 88, 0.12);
+    }
+    .opt strong { display: block; font-size: 0.9rem; color: var(--accent); }
+    .opt small { display: block; font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+    .check-dot {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #bdc6d6;
+      display: grid;
+      place-items: center;
+    }
+    .opt.active .check-dot {
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+    .opt.active .check-dot::after {
+      content: '✓';
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #edf0f6;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary); }
+
+    .tiffany-note {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: #f4f6fa;
+      border-left: 3px solid var(--gold);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .tiffany-note strong { color: var(--accent); }
+
+    /* Right Scorecard */
+    .top-score {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e9edf5;
+      margin-bottom: 14px;
+    }
+    .ring { flex: 0 0 128px; width: 128px; max-width: 100%; }
+    .ring svg { width: 100%; height: auto; display: block; }
+    .score-copy { flex: 1 1 190px; min-width: 0; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .b-risk { background: var(--risk-bg); color: var(--risk); border: 1px solid #f7c5c5; }
+    .b-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #f2dca4; }
+    .b-good { background: var(--good-bg); color: var(--good); border: 1px solid #b5decb; }
+    .score-copy h3 { font-size: 1.15rem; color: var(--accent); margin-bottom: 3px; }
+    .score-copy p { margin: 0; font-size: 0.81rem; color: var(--muted); }
+
+    .chart-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .breakdown-svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .exposure-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .exp-box {
+      border: 1px solid var(--line);
+      background: #f8f9fc;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .exp-box span { display: block; font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .exp-box strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.02rem; color: var(--accent); margin-top: 2px; }
+
+    /* Gate */
+    .gate {
+      background: linear-gradient(155deg, var(--accent) 0%, var(--primary) 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .gate h3 { font-size: 1.12rem; color: #f4dfac; margin-bottom: 3px; }
+    .gate p { margin: 0 0 10px; font-size: 0.8rem; color: #d8e0ee; }
+    .gate-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .gate-input {
+      flex: 1 1 200px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.89rem;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .gate-btn {
+      flex: 0 0 auto;
+      min-height: 46px;
+      padding: 10px 17px;
+      border: none;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #1a2436;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .gate-btn:hover { background: #d5ab54; }
+    .gate-err { display: none; margin-top: 6px; font-size: 0.77rem; color: #fecaca; }
+    .gate-ok {
+      display: none;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(197, 155, 67, 0.55);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.79rem;
+      color: #f8fafc;
+    }
+    .gate-ok ul { margin: 6px 0 0; padding-left: 17px; }
+
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .wrap { padding: 14px 16px 28px; }
+      .card { padding: 16px; }
+      .warn-chip { flex: 1 1 100%; }
+      .exposure-strip { grid-template-columns: 1fr; }
+      .gate-btn { width: 100%; }
+      .top-score { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="avatar-ring">
+          <img src="./logo.png" alt="Tiffany Webber — Thomas &amp; Webber" />
+        </div>
+        <div class="brand-copy">
+          <strong>Thomas &amp; Webber</strong>
+          <span>Tiffany Webber · The Real Estate Lawyer</span>
+        </div>
+      </div>
+      <span class="lake-pill"><span class="gold-dot"></span>Lake Norman, North Carolina</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">North Carolina Real Estate &amp; Estate Planning</div>
+        <h1>NC Homeowner Trust Readiness Scorecard</h1>
+        <p>Protect your biggest asset—and stop costly deed, easement, and probate mistakes before they happen. Score your North Carolina property plan across 4 core protection pillars.</p>
+      </div>
+      <div class="warn-chip">
+        <strong>Never Sell Your House to Your Kids for $1</strong>
+        Quitclaiming for $1 triggers avoidable tax basis losses, Medicaid risks, and creditor exposure. Check your deed readiness first.
+      </div>
+    </section>
+
+    <main class="grid">
+      <section class="card" aria-label="NC homeowner questions">
+        <div class="pills" id="pillRow"></div>
+        <div class="progress"><span id="progFill" style="width:20%"></span></div>
+        <div id="qBox"></div>
+        <div class="nav">
+          <button type="button" class="btn" id="prevBtn">← Previous</button>
+          <span style="font-size:0.78rem; color:var(--muted);" id="stepLbl">Step 1 of 5</span>
+          <button type="button" class="btn btn-primary" id="nextBtn">Next Step →</button>
+        </div>
+        <div class="tiffany-note" id="noteBox"></div>
+      </section>
+
+      <aside class="card" aria-label="Trust readiness results">
+        <div class="top-score">
+          <div class="ring">
+            <svg viewBox="0 0 128 128" role="img" aria-label="NC Trust Readiness Score">
+              <circle cx="64" cy="64" r="52" fill="none" stroke="#e9edf5" stroke-width="11"/>
+              <circle id="ringArc" cx="64" cy="64" r="52" fill="none" stroke="#c59b43" stroke-width="11"
+                stroke-linecap="round" transform="rotate(-90 64 64)"
+                stroke-dasharray="326.73" stroke-dashoffset="326.73"
+                style="transition: stroke-dashoffset 0.45s ease, stroke 0.25s ease;"/>
+              <text id="ringScore" x="64" y="62" text-anchor="middle" font-family="Playfair Display, serif" font-size="29" font-weight="700" fill="#283858">58</text>
+              <text x="64" y="81" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#526074" letter-spacing="0.08em">TRUST SCORE</text>
+            </svg>
+          </div>
+          <div class="score-copy">
+            <span class="badge b-warn" id="expBadge">Moderate Probate Exposure</span>
+            <h3 id="expHeadline">Deed &amp; Continuity Gaps</h3>
+            <p id="expDesc">Answer all 5 steps to evaluate probate risk, title clarity, and trust readiness for NC property.</p>
+          </div>
+        </div>
+
+        <div class="exposure-strip">
+          <div class="exp-box">
+            <span>Est. Probate Exposure</span>
+            <strong id="probateExp">High (Title Review)</strong>
+          </div>
+          <div class="exp-box">
+            <span>NC Closing / Trust Need</span>
+            <strong id="trustNeed">Strong Candidate</strong>
+          </div>
+        </div>
+
+        <div class="chart-label">4-Pillar NC Protection Breakdown</div>
+        <svg id="bdSvg" class="breakdown-svg" viewBox="0 0 460 154" role="img" aria-label="Breakdown across Deed Protection, Probate Avoidance, Family Continuity, and Title Clarity"></svg>
+
+        <div class="gate">
+          <h3>Unlock Your NC Homeowner Action Checklist</h3>
+          <p>Enter your email to reveal your tailored Lake Norman deed, easement &amp; trust checklist (instant demo preview).</p>
+          <form class="gate-form" id="gateForm" novalidate>
+            <input type="email" id="emailInput" class="gate-input" placeholder="you@example.com" autocomplete="email" aria-label="Email address" />
+            <button type="submit" class="gate-btn">Get Checklist</button>
+          </form>
+          <div class="gate-err" id="gateErr">Please enter a valid email address.</div>
+          <div class="gate-ok" id="gateOk">
+            <strong>NC Checklist unlocked for <span id="confirmedEmail"></span>:</strong>
+            <ul id="okList"></ul>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Interactive prototype built for <strong>The Real Estate Lawyer · Thomas &amp; Webber</strong> · Lake Norman, NC</span>
+      <span>Educational scorecard only — not legal advice. Contact Thomas &amp; Webber for NC closings &amp; estate plans.</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const qs = [
+        {
+          short: 'Property',
+          eyebrow: 'Question 1 of 5 · Portfolio Scope',
+          title: 'How many North Carolina properties do you currently own (or plan to buy)?',
+          sub: 'Multiple properties or out-of-state land magnify probate complexity and liability exposure.',
+          note: '<strong>Closing + Planning Together:</strong> Checking your estate plan right at closing keeps newly purchased NC homes out of probate from day one.',
+          opts: [
+            { t: '1 primary residence', d: 'Core home protection & beneficiary clarity', deed: 14, probate: 12, fam: 14, title: 14 },
+            { t: 'Primary home + 1 vacation/rental', d: 'Higher equity & landlord liability to consider', deed: 10, probate: 9, fam: 12, title: 11 },
+            { t: '3+ homes, lots, or rentals', d: 'LLC / Revocable Trust layering recommended', deed: 6, probate: 6, fam: 9, title: 9 },
+            { t: 'Currently under contract / buying soon', d: 'Ideal window to structure title correctly before closing', deed: 12, probate: 13, fam: 13, title: 15 }
+          ]
+        },
+        {
+          short: 'Deed Title',
+          eyebrow: 'Question 2 of 5 · Deed Protection',
+          title: 'How is your primary property deed currently titled?',
+          sub: 'From “Why Rich People Put Their House In a Trust” — titling dictates whether heirs face court.',
+          note: '<strong>NC Deed Reality:</strong> A will alone does <em>not</em> keep a solely-owned home out of probate. A properly funded trust deed changes how ownership transfers.',
+          opts: [
+            { t: 'Individual name only', d: 'Typically enters NC probate administration', deed: 4, probate: 3, fam: 6, title: 10 },
+            { t: 'Joint / Tenancy by the Entirety', d: 'Protects surviving spouse, not second transfer', deed: 13, probate: 10, fam: 11, title: 14 },
+            { t: 'LLC (investment/rental property)', d: 'Great liability shield—confirm member succession', deed: 17, probate: 13, fam: 13, title: 15 },
+            { t: 'Funded Revocable or Asset Trust', d: 'Strong probate avoidance & streamlined control', deed: 20, probate: 20, fam: 19, title: 18 }
+          ]
+        },
+        {
+          short: 'Title/HOA',
+          eyebrow: 'Question 3 of 5 · Title & Easement Clarity',
+          title: 'Have you reviewed easements, HOA covenants, and boundary/title red flags?',
+          sub: 'Inspired by Tiffany’s easement & homebuyer red-flag videos — surprises surface at resale or transfer.',
+          note: '<strong>4 Easement Traps:</strong> Shared driveways, utility access strips, HOA restrictions, and unrecorded paths can lower value or stall a sale.',
+          opts: [
+            { t: 'Never reviewed / bought years ago', d: 'Unknown liens, easements, or HOA rule changes', deed: 8, probate: 12, fam: 11, title: 4 },
+            { t: 'Glanced at closing, unsure of details', d: 'Worth pulling current survey & covenant notes', deed: 12, probate: 13, fam: 12, title: 10 },
+            { t: 'Reviewed survey & HOA rules recently', d: 'Clear view of restrictions & access rights', deed: 17, probate: 15, fam: 15, title: 17 },
+            { t: 'Attorney-reviewed title + clean owner’s policy', d: 'Strongest title defense for you and your heirs', deed: 20, probate: 16, fam: 16, title: 20 }
+          ]
+        },
+        {
+          short: 'Heirs',
+          eyebrow: 'Question 4 of 5 · Family Continuity',
+          title: 'Do you have out-of-state heirs, minor kids, or a blended family?',
+          sub: 'Mixed family trees or distant heirs increase the risk of disagreements over selling the house.',
+          note: '<strong>Preventing Family Friction:</strong> Clear trust instructions spell out who manages the home, whether to sell or keep it, and how equity is divided.',
+          opts: [
+            { t: 'Blended family / multiple heirs, no plan', d: 'Highest risk of partition or probate disputes', deed: 8, probate: 6, fam: 3, title: 10 },
+            { t: 'Out-of-state adult children or heirs', d: 'Managing local NC probate from afar is slow', deed: 12, probate: 9, fam: 9, title: 12 },
+            { t: 'Simple family tree, adults nearby', d: 'Still needs written instructions for clarity', deed: 15, probate: 13, fam: 14, title: 14 },
+            { t: 'Written trust/buyout plan shared with family', d: 'Clear roadmap for keeping or selling property', deed: 19, probate: 18, fam: 20, title: 16 }
+          ]
+        },
+        {
+          short: 'Estate Sync',
+          eyebrow: 'Question 5 of 5 · Probate Avoidance',
+          title: 'Is your current estate plan synced with your home, mortgage, and accounts?',
+          sub: 'An unfunded trust or outdated beneficiary leaves real estate exposed to probate delays.',
+          note: '<strong>Five Signs It’s Time:</strong> New home, marriage/divorce, growing equity, or an old will over 5 years old are top signs to update now.',
+          opts: [
+            { t: 'No estate plan yet', d: 'NC intestacy statutes control your home', deed: 3, probate: 2, fam: 4, title: 8 },
+            { t: 'Old will only (5+ yrs or from another state)', d: 'May need NC updates & trust evaluation', deed: 9, probate: 7, fam: 9, title: 11 },
+            { t: 'Trust drafted — deed not yet retitled', d: 'Unfunded trust still sends the house to probate', deed: 11, probate: 8, fam: 12, title: 12 },
+            { t: 'Current NC plan + deed & accounts synced', d: 'Coordinated protection across assets', deed: 20, probate: 20, fam: 20, title: 19 }
+          ]
+        }
+      ];
+
+      const picks = [0, 1, 1, 1, 2];
+      let step = 0;
+
+      const pillRow = document.getElementById('pillRow');
+      const qBox = document.getElementById('qBox');
+      const noteBox = document.getElementById('noteBox');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      function renderPills() {
+        pillRow.innerHTML = qs.map((q, i) => `
+          <button type="button" class="pill ${i === step ? 'active' : 'done'}" data-s="${i}">${i + 1}. ${q.short}</button>
+        `).join('');
+        pillRow.querySelectorAll('.pill').forEach(b => {
+          b.addEventListener('click', () => { step = Number(b.dataset.s); renderQ(); });
+        });
+      }
+
+      function renderQ() {
+        const q = qs[step];
+        renderPills();
+        document.getElementById('progFill').style.width = `${((step + 1) / qs.length) * 100}%`;
+        qBox.innerHTML = `
+          <div class="q-eyebrow">${q.eyebrow}</div>
+          <h2 class="q-title">${q.title}</h2>
+          <p class="q-sub">${q.sub}</p>
+          <div class="opts">
+            ${q.opts.map((o, oi) => `
+              <button type="button" class="opt ${picks[step] === oi ? 'active' : ''}" data-o="${oi}">
+                <span>
+                  <strong>${o.t}</strong>
+                  <small>${o.d}</small>
+                </span>
+                <span class="check-dot" aria-hidden="true"></span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        qBox.querySelectorAll('.opt').forEach(b => {
+          b.addEventListener('click', () => {
+            picks[step] = Number(b.dataset.o);
+            renderQ();
+            renderScore();
+          });
+        });
+        noteBox.innerHTML = q.note;
+        prevBtn.disabled = step === 0;
+        nextBtn.textContent = step === qs.length - 1 ? 'Unlock Checklist →' : 'Next Step →';
+        document.getElementById('stepLbl').textContent = `Step ${step + 1} of 5`;
+      }
+
+      prevBtn.addEventListener('click', () => { if (step > 0) { step--; renderQ(); } });
+      nextBtn.addEventListener('click', () => {
+        if (step < qs.length - 1) { step++; renderQ(); }
+        else document.getElementById('emailInput').focus();
+      });
+
+      function calcPillars() {
+        const keys = [
+          { k: 'deed', label: 'Deed Protection' },
+          { k: 'probate', label: 'Probate Avoidance' },
+          { k: 'fam', label: 'Family Continuity' },
+          { k: 'title', label: 'Title Clarity' }
+        ];
+        return keys.map(({ k, label }) => {
+          const sum = qs.reduce((acc, q, i) => acc + q.opts[picks[i]][k], 0);
+          return { label, pct: Math.min(100, Math.round(sum)) };
+        });
+      }
+
+      function renderScore() {
+        const data = calcPillars();
+        const avg = Math.round(data.reduce((a, b) => a + b.pct, 0) / data.length);
+        const circ = 2 * Math.PI * 52;
+        const arc = document.getElementById('ringArc');
+        arc.style.strokeDashoffset = (circ * (1 - avg / 100)).toFixed(1);
+        document.getElementById('ringScore').textContent = avg;
+
+        const badge = document.getElementById('expBadge');
+        const head = document.getElementById('expHeadline');
+        const desc = document.getElementById('expDesc');
+        const probExp = document.getElementById('probateExp');
+        const trustNeed = document.getElementById('trustNeed');
+
+        if (avg >= 78) {
+          arc.style.stroke = '#1f734d';
+          badge.className = 'badge b-good'; badge.textContent = 'Low Probate Exposure';
+          head.textContent = 'Well-Positioned NC Homeowner';
+          desc.textContent = 'Deeds, title clarity, and estate instructions are largely synced. Keep reviewing after refinances or moves.';
+          probExp.textContent = 'Low (Routine Review)';
+          trustNeed.textContent = 'Maintenance Mode';
+        } else if (avg >= 52) {
+          arc.style.stroke = '#c59b43';
+          badge.className = 'badge b-warn'; badge.textContent = 'Moderate Probate Exposure';
+          head.textContent = 'Actionable Deed & Sync Gaps';
+          desc.textContent = 'One unfunded deed, easement issue, or stale beneficiary could push your NC home into probate.';
+          probExp.textContent = 'Moderate (Title Sync)';
+          trustNeed.textContent = 'Strong Candidate';
+        } else {
+          arc.style.stroke = '#a62626';
+          badge.className = 'badge b-risk'; badge.textContent = 'High Probate Exposure';
+          head.textContent = 'Priority NC Review Needed';
+          desc.textContent = 'Your real estate portfolio faces avoidable court oversight, title surprises, or heir disputes.';
+          probExp.textContent = 'High (Court Risk)';
+          trustNeed.textContent = 'High Priority';
+        }
+
+        // Breakdown SVG
+        document.getElementById('bdSvg').innerHTML = data.map((p, i) => {
+          const y = 12 + i * 35;
+          const bw = Math.max(8, (p.pct / 100) * 265);
+          const color = p.pct >= 75 ? '#1f734d' : p.pct >= 50 ? '#c59b43' : '#a62626';
+          return `
+            <text x="2" y="${y + 14}" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#283858">${p.label}</text>
+            <rect x="136" y="${y + 2}" width="265" height="16" rx="8" fill="#e9edf5"/>
+            <rect x="136" y="${y + 2}" width="${bw}" height="16" rx="8" fill="${color}"/>
+            <text x="414" y="${y + 14}" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#384868">${p.pct}%</text>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('gateForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('emailInput').value.trim();
+        const err = document.getElementById('gateErr');
+        const ok = document.getElementById('gateOk');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          err.style.display = 'block'; ok.style.display = 'none'; return;
+        }
+        err.style.display = 'none';
+        document.getElementById('confirmedEmail').textContent = email;
+        const weak = calcPillars().sort((a, b) => a.pct - b.pct);
+        document.getElementById('okList').innerHTML = [
+          `Top priority: Address <strong>${weak[0].label}</strong> (${weak[0].pct}% ready).`,
+          `Verify deed funding &amp; avoid $1 quitclaim transfers before making ownership changes.`,
+          `Pull easements/HOA covenants and pair with Thomas &amp; Webber’s “Five Signs You Need to Update Your Estate Plan” review.`
+        ].map(x => `<li>${x}</li>`).join('');
+        ok.style.display = 'block';
+      });
+
+      renderQ();
+      renderScore();
+    })();
+  </script>
+</body>
+</html>

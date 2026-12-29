@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Georgia Estate Plan Readiness Check | Siedentopf Law</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #001c43;
+      --navy-mid: #0a2d5e;
+      --copper: #c97b44;
+      --amber: #ed8936;
+      --ink: #0f172a;
+      --muted: #4b5563;
+      --bg: #f4f5f7;
+      --line: #d9dee6;
+      --card: #ffffff;
+      --good: #2f855a;
+      --shadow: 0 22px 46px -26px rgba(0, 28, 67, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      background:
+        linear-gradient(180deg, rgba(0, 28, 67, 0.04) 0%, transparent 260px),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .oswald {
+      font-family: 'Oswald', 'Roboto', sans-serif;
+      letter-spacing: 0.01em;
+      margin: 0;
+    }
+
+    .top-stripe {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--copper) 68%, var(--amber) 100%);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px 36px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo-pill {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      padding: 4px;
+      box-shadow: 0 6px 14px -8px rgba(0, 28, 67, 0.25);
+    }
+    .logo-pill img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .wordmark strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.05;
+    }
+    .wordmark span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--copper);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .atl-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #e6ecf5;
+      padding: 7px 12px;
+      border-radius: 999px;
+    }
+    .call-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+    }
+    .call-btn:hover { background: var(--navy); color: #fff; }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .hero-copy { flex: 1 1 560px; min-width: 0; }
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--copper);
+      margin-bottom: 4px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.3vw, 2.5rem);
+      text-transform: uppercase;
+      line-height: 1.08;
+      color: var(--navy);
+    }
+    .hero p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: clamp(0.92rem, 1.3vw, 1rem);
+      max-width: 65ch;
+    }
+    .georgia-fact {
+      flex: 0 1 320px;
+      min-width: 0;
+      border-left: 4px solid var(--copper);
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      box-shadow: 0 6px 18px -12px rgba(0, 28, 67, 0.2);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .georgia-fact strong { color: var(--navy); display: block; margin-bottom: 2px; }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card-light {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .card-navy {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: linear-gradient(155deg, var(--navy) 0%, #052654 100%);
+      color: #fff;
+      border-radius: 16px;
+      box-shadow: 0 24px 48px -22px rgba(0, 28, 67, 0.55);
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Tabs */
+    .tab-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab {
+      flex: 1 1 0;
+      min-width: 58px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      background: #f8f9fb;
+      border-radius: 8px;
+      color: var(--muted);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .tab.checked:not(.active) {
+      border-color: var(--copper);
+      background: #fdf6f0;
+      color: var(--copper);
+    }
+
+    .q-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--copper);
+      margin-bottom: 5px;
+    }
+    .q-head {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .q-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .opt-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s;
+    }
+    .opt:hover { border-color: var(--navy); background: #f8fafd; }
+    .opt.active {
+      border-color: var(--copper);
+      background: #fef8f3;
+      box-shadow: 0 0 0 2px rgba(201, 123, 68, 0.18);
+    }
+    .opt strong { display: block; font-size: 0.91rem; color: var(--navy); }
+    .opt span.desc { display: block; font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+    .opt-mark {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 5px;
+      border: 2px solid #cbd5e1;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .opt.active .opt-mark { background: var(--copper); border-color: var(--copper); }
+    .opt.active .opt-mark::after { content: '✓'; }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #eceff4;
+    }
+    .btn-ghost {
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-solid {
+      min-height: 44px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--copper);
+      color: #fff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-solid:hover { background: #b56a35; }
+
+    .video-tip {
+      margin-top: 14px;
+      background: #f2f5fa;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.79rem;
+      color: #334155;
+      border-left: 3px solid var(--navy);
+    }
+    .video-tip strong { color: var(--navy); }
+
+    /* Dark Navy Scorecard */
+    .score-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 14px;
+    }
+    .score-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #f3c49f;
+      font-weight: 700;
+    }
+    .score-big {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.1rem, 4vw, 2.7rem);
+      line-height: 1;
+      color: #fff;
+      margin-top: 4px;
+    }
+    .score-big small { font-size: 1rem; color: #94a3b8; font-weight: 500; }
+    .tier {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(237, 137, 54, 0.2);
+      border: 1px solid var(--amber);
+      color: #fbd38d;
+    }
+    .tier.high { background: rgba(72, 187, 120, 0.2); border-color: #68d391; color: #c6f6d5; }
+    .tier.low { background: rgba(245, 101, 101, 0.2); border-color: #fc8181; color: #fed7d7; }
+
+    .meter-svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .pillar-svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .priority-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.81rem;
+      color: #e2e8f0;
+    }
+    .priority-box strong { color: #fbd38d; display: block; margin-bottom: 4px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Gate inside navy card */
+    .gate {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .gate h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.08rem;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+    .gate p { margin: 0 0 10px; font-size: 0.8rem; color: var(--muted); }
+    .gate-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .gate-input {
+      flex: 1 1 190px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.89rem;
+      font-family: inherit;
+    }
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--copper);
+      box-shadow: 0 0 0 3px rgba(201, 123, 68, 0.18);
+    }
+    .gate-btn {
+      flex: 0 0 auto;
+      min-height: 46px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--copper);
+      color: #fff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .gate-btn:hover { background: #b56a35; }
+    .gate-err { display: none; margin-top: 6px; font-size: 0.77rem; color: #b91c1c; }
+    .gate-ok {
+      display: none;
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+      color: #14532d;
+      font-size: 0.8rem;
+    }
+    .gate-ok ul { margin: 5px 0 0; padding-left: 17px; }
+
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .wrap { padding: 14px 16px 28px; }
+      .card-light, .card-navy { padding: 16px; }
+      .georgia-fact { flex: 1 1 100%; }
+      .gate-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-stripe"></div>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-pill">
+          <img src="./logo.png" alt="Siedentopf Law Logo" />
+        </div>
+        <div class="wordmark">
+          <strong>Siedentopf Law</strong>
+          <span>Atlanta Estate Planning &amp; Probate · Est. 2012</span>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <span class="atl-badge">Brookhaven &amp; Metro Atlanta, GA</span>
+        <a class="call-btn" href="tel:4047366066">☎ (404) 736-6066</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">5-Pillar Diagnostic Scorecard</div>
+        <h1>Georgia Estate Plan Readiness Check</h1>
+        <p>Built for Atlanta families and business owners. Answer five plain-English questions to spot gaps in your will, business succession, Power of Attorney, real estate deeds, and family communication.</p>
+      </div>
+      <div class="georgia-fact">
+        <strong>Did you know? (Georgia Law)</strong>
+        Without a valid Georgia estate plan, your spouse does not automatically inherit everything—and a judge decides custody of minor children.
+      </div>
+    </section>
+
+    <main class="grid">
+      <section class="card-light" aria-label="Georgia readiness questions">
+        <div class="tab-row" id="tabRow"></div>
+        <div id="qWrap"></div>
+        <div class="nav-row">
+          <button type="button" class="btn-ghost" id="prevBtn">← Back</button>
+          <span style="font-size:0.78rem; color:var(--muted);" id="stepText">Pillar 1 of 5</span>
+          <button type="button" class="btn-solid" id="nextBtn">Next Pillar →</button>
+        </div>
+        <div class="video-tip" id="videoTip"></div>
+      </section>
+
+      <aside class="card-navy" aria-label="Readiness scorecard results">
+        <div class="score-head">
+          <div>
+            <div class="score-kicker">Georgia Readiness Score</div>
+            <div class="score-big"><span id="scoreNum">56</span><small> / 100</small></div>
+          </div>
+          <div class="tier" id="tierBadge">Needs Attention</div>
+        </div>
+
+        <svg id="meterSvg" class="meter-svg" viewBox="0 0 460 28" role="img" aria-label="Horizontal readiness meter"></svg>
+
+        <div class="score-kicker" style="margin-bottom:6px;">5-Pillar Breakdown</div>
+        <svg id="pillarSvg" class="pillar-svg" viewBox="0 0 460 186" role="img" aria-label="5-pillar horizontal bar chart"></svg>
+
+        <div class="priority-box">
+          <strong>Top Georgia Action Priority</strong>
+          <div id="priorityText"></div>
+        </div>
+
+        <div class="gate">
+          <h3>Get Your One-Page Georgia Action Plan</h3>
+          <p>Enter your email to preview the prioritized next steps tailored to your Atlanta family &amp; business profile (demo mode).</p>
+          <form class="gate-form" id="gateForm" novalidate>
+            <input type="email" id="emailInput" class="gate-input" placeholder="you@example.com" autocomplete="email" aria-label="Email address" />
+            <button type="submit" class="gate-btn">Unlock Plan</button>
+          </form>
+          <div class="gate-err" id="gateErr">Please enter a valid email address.</div>
+          <div class="gate-ok" id="gateOk">
+            <strong>Flowchart summary unlocked for <span id="confirmedEmail"></span>:</strong>
+            <ul id="okList"></ul>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Interactive prototype built for <strong>Siedentopf Law</strong> · Atlanta, GA</span>
+      <span>Educational readiness check only — not legal advice. Flat-fee Georgia estate planning &amp; probate.</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const pillars = [
+        {
+          short: 'Will/Trust',
+          cat: 'Pillar 1 · Core Documents',
+          q: 'Which estate planning documents do you currently have signed in Georgia?',
+          sub: 'Out-of-state wills or DIY forms can stall Georgia probate or fail intestacy assumptions.',
+          tip: '<strong>Sarah’s Georgia Tip:</strong> Flat-fee planning with a one-page estate flow chart removes guesswork for both spouses and adult children.',
+          opts: [
+            { t: 'No will or trust yet', d: 'Georgia intestacy law splits estates by formula', s: 2 },
+            { t: 'Online DIY template or out-of-state will', d: 'May miss Georgia self-proving affidavit rules', s: 9 },
+            { t: 'Signed Georgia Will (over 5 yrs old)', d: 'Solid start—review guardians & life changes', s: 14 },
+            { t: 'Current Georgia Will or Funded Living Trust', d: 'Tailored to family, assets & probate goals', s: 20 }
+          ]
+        },
+        {
+          short: 'Business',
+          cat: 'Pillar 2 · Business Succession',
+          q: 'If you own a business (or LLC/rental), does it have a succession plan?',
+          sub: 'From our video “Does your business have an estate plan?” — who keeps operations running tomorrow?',
+          tip: '<strong>Business Estate Plan:</strong> Without an operating agreement transfer clause or buy-sell plan, heirs may inherit frozen accounts or operational gridlock.',
+          opts: [
+            { t: 'Own a business, no succession plan', d: 'High continuity risk if incapacitated or gone', s: 3 },
+            { t: 'Informal family understanding only', d: 'Banks & clients won’t accept verbal plans', s: 9 },
+            { t: 'I do not own a business / W-2 only', d: 'Simple asset transfer focus applies instead', s: 17 },
+            { t: 'Written buy-sell / trust ownership clause', d: 'Clear authority for payroll, clients & equity', s: 20 }
+          ]
+        },
+        {
+          short: 'POA',
+          cat: 'Pillar 3 · Out-of-State POA',
+          q: 'Where does your Power of Attorney agent or executor live?',
+          sub: 'Inspired by “Can You Pick an Out-of-State Power of Attorney?” — distance matters during urgent decisions.',
+          tip: '<strong>Georgia POA Reality:</strong> You <em>can</em> name an out-of-state agent in Georgia—just consider travel logistics, time zones, and naming a local backup.',
+          opts: [
+            { t: 'I have not named a POA agent yet', d: 'Court conservatorship may be needed instead', s: 2 },
+            { t: 'Out-of-state only, no local backup', d: 'Practical delays with banks or hospitals', s: 10 },
+            { t: 'Out-of-state primary + local GA backup', d: 'Smart balance of trust & practicality', s: 17 },
+            { t: 'Trusted Georgia-based agent & backup', d: 'Fast in-person access across metro Atlanta', s: 20 }
+          ]
+        },
+        {
+          short: 'Real Estate',
+          cat: 'Pillar 4 · Real Estate & Deeds',
+          q: 'How are your home and Georgia real estate deeds currently titled?',
+          sub: 'Improper joint titling can unintentionally cut out children or bypass your will.',
+          tip: '<strong>Deed Check:</strong> Georgia deeds should align seamlessly with your estate flow chart—never rely on memory of how closing attorneys titled the home.',
+          opts: [
+            { t: 'Not sure how deeds are titled', d: 'Hidden probate or survivorship surprises', s: 5 },
+            { t: 'Sole name only (no trust or survivorship)', d: 'Property typically enters Georgia probate', s: 9 },
+            { t: 'Joint ownership — not synced to estate plan', d: 'Check tax basis & blended-family risks', s: 14 },
+            { t: 'Reviewed & aligned with Will or Trust deed', d: 'Verified ownership matches your wishes', s: 20 }
+          ]
+        },
+        {
+          short: 'Family Comms',
+          cat: 'Pillar 5 · Family Communication',
+          q: 'Have you told your kids or heirs what to expect—and what to keep private?',
+          sub: 'From “What to Tell Your Kids About Your Will” — clear expectations prevent probate disputes.',
+          tip: '<strong>Private Letter of Instruction:</strong> Share roles and document location now, while keeping sensitive dollar splits private until appropriate.',
+          opts: [
+            { t: 'Haven’t discussed anything yet', d: 'Confusion often sparks sibling friction later', s: 4 },
+            { t: 'Told them “everything is fine” only', d: 'Missing locations, roles & key contacts', s: 10 },
+            { t: 'Named executors know their roles', d: 'Good! Add a private letter for personal wishes', s: 16 },
+            { t: 'Shared roles + private letter of instruction', d: 'Clarity on intent, accounts & personal items', s: 20 }
+          ]
+        }
+      ];
+
+      const picks = [2, 0, 1, 2, 1];
+      let idx = 0;
+
+      const tabRow = document.getElementById('tabRow');
+      const qWrap = document.getElementById('qWrap');
+      const videoTip = document.getElementById('videoTip');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      function renderTabs() {
+        tabRow.innerHTML = pillars.map((p, i) => `
+          <button type="button" class="tab ${i === idx ? 'active' : 'checked'}" data-i="${i}">${i + 1}. ${p.short}</button>
+        `).join('');
+        tabRow.querySelectorAll('.tab').forEach(b => {
+          b.addEventListener('click', () => { idx = Number(b.dataset.i); renderQ(); });
+        });
+      }
+
+      function renderQ() {
+        const p = pillars[idx];
+        renderTabs();
+        qWrap.innerHTML = `
+          <div class="q-cat">${p.cat}</div>
+          <h2 class="q-head">${p.q}</h2>
+          <p class="q-sub">${p.sub}</p>
+          <div class="opt-list">
+            ${p.opts.map((o, oi) => `
+              <button type="button" class="opt ${picks[idx] === oi ? 'active' : ''}" data-o="${oi}">
+                <span>
+                  <strong>${o.t}</strong>
+                  <span class="desc">${o.d}</span>
+                </span>
+                <span class="opt-mark" aria-hidden="true"></span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        qWrap.querySelectorAll('.opt').forEach(b => {
+          b.addEventListener('click', () => {
+            picks[idx] = Number(b.dataset.o);
+            renderQ();
+            renderScore();
+          });
+        });
+        videoTip.innerHTML = p.tip;
+        prevBtn.disabled = idx === 0;
+        nextBtn.textContent = idx === pillars.length - 1 ? 'Unlock Action Plan →' : 'Next Pillar →';
+        document.getElementById('stepText').textContent = `Pillar ${idx + 1} of 5`;
+      }
+
+      prevBtn.addEventListener('click', () => { if (idx > 0) { idx--; renderQ(); } });
+      nextBtn.addEventListener('click', () => {
+        if (idx < pillars.length - 1) { idx++; renderQ(); }
+        else document.getElementById('emailInput').focus();
+      });
+
+      function renderScore() {
+        const total = pillars.reduce((a, p, i) => a + p.opts[picks[i]].s, 0);
+        document.getElementById('scoreNum').textContent = total;
+        const badge = document.getElementById('tierBadge');
+        let fill = '#ed8936';
+        if (total >= 80) {
+          badge.className = 'tier high'; badge.textContent = 'Georgia Ready'; fill = '#48bb78';
+        } else if (total >= 50) {
+          badge.className = 'tier'; badge.textContent = 'Gaps Found'; fill = '#ed8936';
+        } else {
+          badge.className = 'tier low'; badge.textContent = 'High Risk'; fill = '#f56565';
+        }
+
+        // Meter SVG
+        const w = Math.max(8, (total / 100) * 448);
+        document.getElementById('meterSvg').innerHTML = `
+          <rect x="6" y="6" width="448" height="16" rx="8" fill="rgba(255,255,255,0.12)"/>
+          <rect x="6" y="6" width="${w}" height="16" rx="8" fill="${fill}"/>
+          <line x1="230" y1="3" x2="230" y2="25" stroke="rgba(255,255,255,0.28)" stroke-dasharray="2 2"/>
+          <line x1="364" y1="3" x2="364" y2="25" stroke="rgba(255,255,255,0.28)" stroke-dasharray="2 2"/>
+        `;
+
+        // 5-Pillar Horizontal SVG Chart
+        const rows = pillars.map((p, i) => {
+          const pct = Math.round((p.opts[picks[i]].s / 20) * 100);
+          const barW = Math.max(6, (pct / 100) * 280);
+          const color = pct >= 75 ? '#68d391' : pct >= 45 ? '#ed8936' : '#fc8181';
+          const y = 14 + i * 35;
+          return `
+            <text x="2" y="${y + 15}" font-family="Roboto, sans-serif" font-size="12" font-weight="700" fill="#e2e8f0">${p.short}</text>
+            <rect x="116" y="${y + 3}" width="280" height="16" rx="8" fill="rgba(255,255,255,0.11)"/>
+            <rect x="116" y="${y + 3}" width="${barW}" height="16" rx="8" fill="${color}"/>
+            <text x="410" y="${y + 15}" font-family="Oswald, sans-serif" font-size="12.5" fill="#fff">${pct}%</text>
+          `;
+        }).join('');
+        document.getElementById('pillarSvg').innerHTML = rows;
+
+        // Lowest pillar priority
+        const sorted = pillars.map((p, i) => ({
+          short: p.short,
+          pct: Math.round((p.opts[picks[i]].s / 20) * 100),
+          ans: p.opts[picks[i]].t
+        })).sort((a, b) => a.pct - b.pct);
+
+        document.getElementById('priorityText').innerHTML =
+          `Start with <b>${sorted[0].short}</b> (${sorted[0].pct}%): “${sorted[0].ans}” — followed by <b>${sorted[1].short}</b> (${sorted[1].pct}%).`;
+      }
+
+      // Gate
+      document.getElementById('gateForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('emailInput').value.trim();
+        const err = document.getElementById('gateErr');
+        const ok = document.getElementById('gateOk');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          err.style.display = 'block'; ok.style.display = 'none'; return;
+        }
+        err.style.display = 'none';
+        document.getElementById('confirmedEmail').textContent = email;
+        const sorted = pillars.map((p, i) => ({
+          short: p.short,
+          pct: Math.round((p.opts[picks[i]].s / 20) * 100)
+        })).sort((a, b) => a.pct - b.pct);
+        document.getElementById('okList').innerHTML = [
+          `Priority #1: Close the gap in <strong>${sorted[0].short}</strong> (${sorted[0].pct}%).`,
+          `Priority #2: Update <strong>${sorted[1].short}</strong> (${sorted[1].pct}%) with a Georgia-specific clause.`,
+          `Request Siedentopf Law’s complimentary Zoom strategy session &amp; one-page estate flow chart.`
+        ].map(x => `<li>${x}</li>`).join('');
+        ok.style.display = 'block';
+      });
+
+      renderQ();
+      renderScore();
+    })();
+  </script>
+</body>
+</html>

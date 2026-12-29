@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inherited Real Estate Transition Planner | Family Office Insights US</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4a8eff;
+      --primary-hover: #3281ff;
+      --primary-soft: #edf4ff;
+      --secondary: #1e3a5f;
+      --navy-deep: #132640;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --border: #dde4ef;
+      --ink: #142235;
+      --muted: #56687f;
+      --green: #167956;
+      --green-soft: #e7f6f0;
+      --amber: #a3650d;
+      --amber-soft: #fdf4e4;
+      --rose: #b02a46;
+      --rose-soft: #fcecef;
+      --shadow-sm: 0 2px 10px rgba(20, 34, 53, 0.04);
+      --shadow-md: 0 12px 34px rgba(20, 34, 53, 0.08);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Funnel Display', 'Inter', sans-serif;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 28px);
+      min-width: 0;
+    }
+
+    /* Institutional Header */
+    .site-header {
+      background: var(--navy-deep);
+      color: #f4f7fc;
+      border-bottom: 1px solid rgba(74, 142, 255, 0.35);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-wrap {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 34px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: 'Funnel Display', 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8cb8ff;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 142, 255, 0.45);
+      background: rgba(74, 142, 255, 0.14);
+      color: #d6e7ff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    /* Subtle Hero Grid */
+    .hero-band {
+      background:
+        linear-gradient(rgba(74, 142, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 142, 255, 0.04) 1px, transparent 1px),
+        #eef3fa;
+      background-size: 28px 28px;
+      border-bottom: 1px solid var(--border);
+      padding: clamp(20px, 3vw, 30px) 0;
+      margin-bottom: 22px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary-hover);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+      font-weight: 700;
+      color: var(--navy-deep);
+      line-height: 1.1;
+      max-width: 780px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span { color: var(--primary); }
+
+    .hero-sub {
+      font-size: clamp(0.92rem, 1.2vw, 1.01rem);
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0;
+    }
+
+    /* Main Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.22fr);
+      gap: clamp(18px, 2.4vw, 26px);
+      align-items: start;
+      padding-bottom: 40px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(18px, 2.2vw, 24px);
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .panel-results {
+      box-shadow: var(--shadow-md);
+      border-top: 3px solid var(--primary);
+    }
+
+    .panel-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 3px;
+    }
+
+    .panel-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    /* Controls */
+    .ctrl-group {
+      margin-bottom: 18px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #edf1f7;
+    }
+    .ctrl-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .ctrl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .ctrl-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ctrl-val {
+      font-family: 'Funnel Display', 'Inter', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #dce5f2;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #dce5f2;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--secondary);
+      border: 3px solid var(--primary);
+      margin-top: -9px;
+      box-shadow: 0 2px 8px rgba(30, 58, 95, 0.28);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--secondary);
+      border: 3px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(30, 58, 95, 0.28);
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: -6px;
+    }
+
+    .opt-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .choice-card {
+      appearance: none;
+      width: 100%;
+      min-height: 48px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f9fbfe;
+      color: var(--ink);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .choice-card:hover { border-color: var(--primary); }
+    .choice-card.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px rgba(74, 142, 255, 0.2);
+    }
+
+    .choice-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .choice-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Governance Banner */
+    .gov-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #f2f6fc;
+      border: 1px solid #cfdced;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .gov-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+    }
+
+    .gov-note {
+      font-size: 0.82rem;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pill.low { background: var(--green-soft); color: var(--green); }
+    .status-pill.mod { background: var(--primary-soft); color: var(--secondary); }
+    .status-pill.high { background: var(--amber-soft); color: var(--amber); }
+    .status-pill.crit { background: var(--rose-soft); color: var(--rose); }
+
+    /* 3-Path Comparison Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .path-box {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      background: #fbfcfe;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .path-box.selected {
+      border-color: var(--primary);
+      background: #f4f8ff;
+      box-shadow: 0 6px 18px rgba(74, 142, 255, 0.14);
+    }
+
+    .path-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .path-name {
+      font-family: 'Funnel Display', 'Inter', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      line-height: 1.2;
+    }
+
+    .align-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .metric-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .metric-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .metric-lbl strong { color: var(--ink); }
+
+    .mini-bar {
+      height: 6px;
+      background: #e2e9f3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.35s ease;
+    }
+
+    .path-kpi {
+      font-size: 0.74rem;
+      color: var(--muted);
+      border-top: 1px solid #e4ebf4;
+      padding-top: 7px;
+    }
+
+    .path-kpi strong {
+      display: block;
+      font-family: 'Funnel Display', 'Inter', sans-serif;
+      font-size: 1.12rem;
+      color: var(--secondary);
+      line-height: 1.15;
+    }
+
+    /* Step-up Basis Note */
+    .basis-note {
+      background: #edf4ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 0.78rem;
+      color: var(--navy-deep);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    /* Chart */
+    .chart-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chart-title {
+      font-family: 'Funnel Display', 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .chart-svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Checklist */
+    .checklist-box {
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+      margin-bottom: 16px;
+    }
+
+    .checklist-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin: 0 0 10px;
+    }
+
+    .checklist-items {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .checklist-items li {
+      font-size: 0.78rem;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid #e1e8f2;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 1.35;
+    }
+
+    .check-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Email Gate */
+    .gate-box {
+      background: linear-gradient(135deg, #132640 0%, #1e3a5f 100%);
+      border-radius: 12px;
+      padding: 16px;
+      color: #f4f7fc;
+    }
+
+    .gate-title {
+      font-family: 'Funnel Display', 'Inter', sans-serif;
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin: 0 0 3px;
+    }
+
+    .gate-sub {
+      font-size: 0.8rem;
+      color: #c9d9ee;
+      margin: 0 0 12px;
+    }
+
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gate-input {
+      flex: 1 1 200px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      border: 1px solid #48688f;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-family: inherit;
+      min-width: 0;
+    }
+
+    .gate-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .gate-btn:hover { background: var(--primary-hover); }
+
+    .gate-error {
+      display: none;
+      font-size: 0.78rem;
+      color: #ffb3c1;
+      margin: 8px 0 0;
+    }
+
+    .gate-success {
+      display: none;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(140, 184, 255, 0.45);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #eaf2ff;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 28px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .site-footer p { margin: 4px 0; }
+
+    @media (max-width: 1020px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      .matrix-grid,
+      .opt-grid-2,
+      .checklist-items {
+        grid-template-columns: 1fr;
+      }
+      .gate-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo-wrap">
+          <img src="./logo.png" alt="Family Office Insights US logo" class="brand-logo">
+        </div>
+        <div>
+          <div class="brand-title">Family Office Insights US</div>
+          <div class="brand-sub">NYC Peer-to-Peer Community</div>
+        </div>
+      </div>
+      <div class="header-badge">Inherited Real Estate Transition Brief</div>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="container hero">
+      <div class="hero-eyebrow">Interactive Scenario Explorer · Real Estate Governance</div>
+      <h1>Inherited Real Estate <span>Transition Planner</span></h1>
+      <p class="hero-sub">Model liquidity, step-up in basis tax friction, and multi-heir governance complexity across Hold, Rent, and Sell / 1031 pathways for family-owned real estate portfolios.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="workspace">
+      <div class="panel">
+        <h2 class="panel-title">Portfolio &amp; Family Parameters</h2>
+        <p class="panel-desc">Configure estate size, leverage, heir dynamics, and primary transition objective.</p>
+
+        <div class="ctrl-group">
+          <div class="ctrl-top">
+            <label class="ctrl-label" for="portfolioSlider">Inherited Property Portfolio Value</label>
+            <span class="ctrl-val" id="portfolioVal">$3,200,000</span>
+          </div>
+          <input type="range" id="portfolioSlider" min="500000" max="10000000" step="100000" value="3200000">
+          <div class="range-ticks"><span>$500k</span><span>$5M</span><span>$10M</span></div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-top">
+            <label class="ctrl-label" for="heirsSlider">Number of Heirs / Siblings</label>
+            <span class="ctrl-val" id="heirsVal">3 Heirs</span>
+          </div>
+          <input type="range" id="heirsSlider" min="1" max="6" step="1" value="3">
+          <div class="range-ticks"><span>1 Heir</span><span>3 Heirs</span><span>6 Heirs</span></div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-top">
+            <label class="ctrl-label" for="ltvSlider">Existing Debt / Liquidity Ratio (LTV)</label>
+            <span class="ctrl-val" id="ltvVal">20% LTV</span>
+          </div>
+          <input type="range" id="ltvSlider" min="0" max="60" step="5" value="20">
+          <div class="range-ticks"><span>0% (Debt-Free)</span><span>30%</span><span>60% LTV</span></div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">Property Type</span>
+          <div class="opt-grid-2" id="propTypeGroup">
+            <button type="button" class="choice-card" data-val="sfr">
+              <span class="choice-title">Single Family</span>
+              <span class="choice-sub">Legacy residence / SFR</span>
+            </button>
+            <button type="button" class="choice-card active" data-val="multi">
+              <span class="choice-title">Multifamily</span>
+              <span class="choice-sub">Income apartments</span>
+            </button>
+            <button type="button" class="choice-card" data-val="comm">
+              <span class="choice-title">Commercial</span>
+              <span class="choice-sub">NNN / retail / office</span>
+            </button>
+            <button type="button" class="choice-card" data-val="vac">
+              <span class="choice-title">Vacation Home</span>
+              <span class="choice-sub">Emotional trophy asset</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">Primary Heir Goal</span>
+          <div class="opt-grid-2" id="goalGroup">
+            <button type="button" class="choice-card" data-val="keep">
+              <span class="choice-title">Keep in Family</span>
+              <span class="choice-sub">Generational stewardship</span>
+            </button>
+            <button type="button" class="choice-card active" data-val="rent">
+              <span class="choice-title">Rent for Income</span>
+              <span class="choice-sub">Yield &amp; professional mgmt</span>
+            </button>
+            <button type="button" class="choice-card" data-val="sell">
+              <span class="choice-title">Sell &amp; Split</span>
+              <span class="choice-sub">Clean cash equalization</span>
+            </button>
+            <button type="button" class="choice-card" data-val="1031">
+              <span class="choice-title">1031 Exchange</span>
+              <span class="choice-sub">Tax-deferred reposition</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel-results" aria-live="polite">
+        <div class="gov-banner">
+          <div>
+            <div class="gov-title">Sibling &amp; Heir Governance Assessment</div>
+            <div class="gov-note" id="govNote">3 heirs sharing a leveraged multifamily asset warrants a formal LLC operating agreement and buyout clause.</div>
+          </div>
+          <span class="status-pill mod" id="govBadge">Moderate Complexity</span>
+        </div>
+
+        <div class="matrix-grid" id="matrixGrid"></div>
+
+        <div class="basis-note" id="basisNote">
+          <strong>Step-Up in Basis Window:</strong> Inherited US real estate typically receives a federal step-up in tax basis to fair market value at date of death—often creating a rare low-friction window to sell or execute a 1031/DST repositioning before post-inheritance appreciation accrues.
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-head">
+            <span class="chart-title">5-Year Estimated Equity vs. Accessible Cash Liquidity</span>
+            <div class="legend">
+              <span><span class="swatch" style="background:#1e3a5f;"></span>5-Yr Total Equity</span>
+              <span><span class="swatch" style="background:#4a8eff;"></span>Cash Liquidity Available</span>
+            </div>
+          </div>
+          <svg id="foChart" class="chart-svg" viewBox="0 0 640 215" role="img" aria-label="5-year equity and cash liquidity grouped bar comparison"></svg>
+        </div>
+
+        <div class="checklist-box">
+          <h3 class="checklist-title">Tailored Family Transition Checklist</h3>
+          <ul class="checklist-items" id="checklistItems"></ul>
+        </div>
+
+        <div class="gate-box">
+          <h3 class="gate-title">Receive Your Family Office Transition Brief</h3>
+          <p class="gate-sub">Save this 3-path scenario matrix, step-up valuation notes, and sibling governance agenda for your next advisory call.</p>
+          <form class="gate-form" id="emailGateForm" novalidate>
+            <input type="email" id="emailInput" class="gate-input" placeholder="principal@familyoffice.com" aria-label="Email address" required>
+            <button type="submit" class="gate-btn">Unlock Brief</button>
+          </form>
+          <p class="gate-error" id="gateError">Please enter a valid email address.</p>
+          <div class="gate-success" id="gateSuccess"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Interactive prototype built for <strong>Family Office Insights US</strong></p>
+      <p>Educational scenario modeling only — not legal, tax, fiduciary, or investment advice. Consult qualified estate, CPA, and real estate counsel.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const state = {
+        value: 3200000,
+        heirs: 3,
+        ltv: 20,
+        propType: 'multi',
+        goal: 'rent'
+      };
+
+      const yieldByType = { sfr: 0.032, multi: 0.056, comm: 0.062, vac: 0.022 };
+      const apprByType = { sfr: 0.042, multi: 0.045, comm: 0.038, vac: 0.048 };
+      const typeLabel = { sfr: 'Single Family', multi: 'Multifamily', comm: 'Commercial', vac: 'Vacation Home' };
+
+      const fmtM = (n) => n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : '$' + Math.round(n / 1000) + 'k';
+      const fmtExact = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+      function compute() {
+        const equity0 = state.value * (1 - state.ltv / 100);
+        const debt = state.value * (state.ltv / 100);
+        const yld = yieldByType[state.propType];
+        const appr = apprByType[state.propType];
+        const debtService = debt * 0.062;
+
+        // Path 1: Keep & Co-Own (minimal cash flow, family use/hold)
+        const keepEquity5 = state.value * Math.pow(1 + appr, 5) - debt * 0.92;
+        const keepCash5 = Math.max(equity0 * 0.04, (state.value * Math.max(0.008, yld * 0.35) - debtService * 0.5) * 5 + equity0 * 0.05);
+        const keepLiquidity = Math.max(12, Math.round(28 - state.heirs * 2.5 - state.ltv * 0.15));
+
+        // Path 2: Rent for Cash Flow (professional management)
+        const rentEquity5 = state.value * Math.pow(1 + appr, 5) - debt * 0.88;
+        const netAnnualRent = Math.max(0, state.value * yld * 0.72 - debtService);
+        const rentCash5 = Math.max(equity0 * 0.08, netAnnualRent * 5 + equity0 * 0.06);
+        const rentLiquidity = Math.max(25, Math.round(48 - state.ltv * 0.25 + (state.propType === 'multi' || state.propType === 'comm' ? 8 : 0)));
+
+        // Path 3: Sell & Split (or 1031 Exchange)
+        const is1031 = state.goal === '1031';
+        const txnCostPct = is1031 ? 0.065 : 0.06;
+        const netProceeds0 = Math.max(0, equity0 - state.value * txnCostPct);
+        const sellEquity5 = is1031 ? netProceeds0 * Math.pow(1.062, 5) : netProceeds0 * Math.pow(1.045, 5);
+        const sellCash5 = is1031 ? sellEquity5 * 0.28 : sellEquity5; // 1031 reinvests principal, cash flow accessible
+        const sellLiquidity = is1031 ? 52 : 95;
+
+        // Governance complexity
+        let govScore = (state.heirs - 1) * 1.3 + (state.ltv / 20) + (state.propType === 'vac' ? 1.4 : 0) + (state.goal === 'keep' ? 1.2 : 0);
+        let gov = { cls: 'low', label: 'Low Complexity', note: 'Single decision-maker or clean exit path minimizes deadlock risk.' };
+        if (govScore >= 5.5) {
+          gov = { cls: 'crit', label: 'Critical Friction Risk', note: `${state.heirs} heirs on a ${typeLabel[state.propType].toLowerCase()} asset at ${state.ltv}% LTV creates high buy-out & voting tension without formal governance.` };
+        } else if (govScore >= 3.6) {
+          gov = { cls: 'high', label: 'High Complexity', note: `${state.heirs} heirs coordinating ${typeLabel[state.propType].toLowerCase()} decisions warrants an LLC operating agreement, reserve account, and third-party valuation clause.` };
+        } else if (govScore >= 1.8) {
+          gov = { cls: 'mod', label: 'Moderate Complexity', note: `${state.heirs} ${state.heirs === 1 ? 'heir' : 'heirs'} should align on cash-flow expectations, capex reserves, and exit triggers in writing.` };
+        }
+
+        const paths = [
+          {
+            key: 'keep',
+            name: 'Keep & Co-Own',
+            selected: state.goal === 'keep',
+            liquidity: keepLiquidity,
+            taxLabel: 'Low (Deferred)',
+            taxSub: 'Deferred until sale; property tax reset check',
+            equity5: keepEquity5,
+            cash5: Math.min(keepEquity5 * 0.9, keepCash5)
+          },
+          {
+            key: 'rent',
+            name: 'Rent for Income',
+            selected: state.goal === 'rent',
+            liquidity: rentLiquidity,
+            taxLabel: 'Low–Moderate',
+            taxSub: 'Depr. resets on step-up; income taxed annually',
+            equity5: rentEquity5,
+            cash5: Math.min(rentEquity5 * 0.85, rentCash5)
+          },
+          {
+            key: is1031 ? '1031' : 'sell',
+            name: is1031 ? '1031 / Reposition' : 'Sell & Split',
+            selected: state.goal === 'sell' || state.goal === '1031',
+            liquidity: sellLiquidity,
+            taxLabel: is1031 ? 'Minimal (Deferred)' : 'Low Near-Term',
+            taxSub: is1031 ? '45-day ID & 180-day close rules apply' : 'Step-up in basis minimizes cap gains today',
+            equity5: sellEquity5,
+            cash5: sellCash5
+          }
+        ];
+
+        const checklist = [
+          `Commission date-of-death MAI appraisal to lock in step-up basis on the ${fmtM(state.value)} ${typeLabel[state.propType].toLowerCase()}.`,
+          state.heirs > 1
+            ? `Draft LLC / TIC governance charter across all ${state.heirs} heirs with drag-along and buyout valuation formula.`
+            : 'Confirm single-heir entity titling, liability umbrella coverage, and estate succession alignment.',
+          state.ltv > 0
+            ? `Audit loan due-on-sale clauses and refinance terms on existing ${fmtM(debt)} debt (${state.ltv}% LTV).`
+            : 'Maintain adequate hazard/umbrella insurance and establish a 6-month property tax & capex reserve.',
+          state.goal === '1031'
+            ? 'Engage a Qualified Intermediary before listing to protect 45-day ID / 180-day exchange deadlines.'
+            : state.goal === 'rent'
+              ? 'Interview institutional third-party property managers to insulate siblings from day-to-day landlord friction.'
+              : state.goal === 'sell'
+                ? 'Model broker net sheets across all heirs so cash equalization occurs cleanly post-closing.'
+                : 'Establish an annual family usage calendar and capital-call funding schedule signed by every co-owner.'
+        ];
+
+        return { paths, gov, equity0, checklist, perHeirEquity: equity0 / state.heirs };
+      }
+
+      function renderChart(paths) {
+        const svg = document.getElementById('foChart');
+        const W = 640, H = 215;
+        const padL = 62, padR = 20, padT = 22, padB = 38;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const maxV = Math.max(...paths.map(p => Math.max(p.equity5, p.cash5))) * 1.12;
+
+        let grid = '';
+        for (let g = 0; g <= 3; g++) {
+          const val = (maxV * g) / 3;
+          const y = padT + plotH - (val / maxV) * plotH;
+          grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e6ecf5" stroke-width="1"/>`;
+          grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b" font-family="Inter, sans-serif">${fmtM(val)}</text>`;
+        }
+
+        const slotW = plotW / 3;
+        const barW = Math.min(48, slotW * 0.28);
+        let bars = '';
+        paths.forEach((p, idx) => {
+          const cx = padL + slotW * idx + slotW / 2;
+          const eqH = (p.equity5 / maxV) * plotH;
+          const caH = (p.cash5 / maxV) * plotH;
+          const eqY = padT + plotH - eqH;
+          const caY = padT + plotH - caH;
+
+          bars += `
+            <rect x="${(cx - barW - 4).toFixed(1)}" y="${eqY.toFixed(1)}" width="${barW}" height="${eqH.toFixed(1)}" rx="4" fill="#1e3a5f"></rect>
+            <text x="${(cx - barW / 2 - 4).toFixed(1)}" y="${(eqY - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a5f" font-family="Inter, sans-serif">${fmtM(p.equity5)}</text>
+            <rect x="${(cx + 4).toFixed(1)}" y="${caY.toFixed(1)}" width="${barW}" height="${caH.toFixed(1)}" rx="4" fill="#4a8eff"></rect>
+            <text x="${(cx + barW / 2 + 4).toFixed(1)}" y="${(caY - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#3281ff" font-family="Inter, sans-serif">${fmtM(p.cash5)}</text>
+            <text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#142235" font-family="Funnel Display, Inter, sans-serif">${p.name}</text>
+          `;
+        });
+
+        svg.innerHTML = grid + bars;
+      }
+
+      function update() {
+        document.getElementById('portfolioVal').textContent = fmtExact(state.value);
+        document.getElementById('heirsVal').textContent = state.heirs + (state.heirs === 1 ? ' Heir' : ' Heirs');
+        document.getElementById('ltvVal').textContent = state.ltv + '% LTV';
+
+        const r = compute();
+        const badge = document.getElementById('govBadge');
+        badge.className = 'status-pill ' + r.gov.cls;
+        badge.textContent = r.gov.label;
+        document.getElementById('govNote').textContent = r.gov.note;
+
+        document.getElementById('basisNote').innerHTML =
+          `<strong>Step-Up in Basis Note (${fmtM(r.perHeirEquity)} equity / heir today):</strong> Inherited US real property typically receives a federal step-up in basis to date-of-death market value—making this a strategic window to evaluate <strong>Sell &amp; Split</strong> or <strong>1031 repositioning</strong> before future appreciation rebuilds embedded tax gain.`;
+
+        document.getElementById('matrixGrid').innerHTML = r.paths.map(p => `
+          <div class="path-box ${p.selected ? 'selected' : ''}">
+            <div class="path-head">
+              <div class="path-name">${p.name}</div>
+              ${p.selected ? '<span class="align-badge">Goal</span>' : ''}
+            </div>
+            <div class="metric-row">
+              <div class="metric-lbl"><span>Liquidity Score</span><strong>${p.liquidity}/100</strong></div>
+              <div class="mini-bar"><div class="mini-bar-fill" style="width:${p.liquidity}%;"></div></div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-lbl"><span>Tax Friction</span><strong>${p.taxLabel}</strong></div>
+              <span style="font-size:0.69rem;color:#56687f;line-height:1.3;">${p.taxSub}</span>
+            </div>
+            <div class="path-kpi">
+              <span>5-Yr Projected Equity</span>
+              <strong>${fmtM(p.equity5)}</strong>
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('checklistItems').innerHTML = r.checklist.map(item => `
+          <li><span class="check-dot">✓</span><span>${item}</span></li>
+        `).join('');
+
+        renderChart(r.paths);
+      }
+
+      document.getElementById('portfolioSlider').addEventListener('input', e => { state.value = Number(e.target.value); update(); });
+      document.getElementById('heirsSlider').addEventListener('input', e => { state.heirs = Number(e.target.value); update(); });
+      document.getElementById('ltvSlider').addEventListener('input', e => { state.ltv = Number(e.target.value); update(); });
+
+      document.querySelectorAll('#propTypeGroup .choice-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.propType = btn.getAttribute('data-val');
+          document.querySelectorAll('#propTypeGroup .choice-card').forEach(b => b.classList.toggle('active', b === btn));
+          update();
+        });
+      });
+
+      document.querySelectorAll('#goalGroup .choice-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.goal = btn.getAttribute('data-val');
+          document.querySelectorAll('#goalGroup .choice-card').forEach(b => b.classList.toggle('active', b === btn));
+          update();
+        });
+      });
+
+      document.getElementById('emailGateForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('emailInput').value.trim();
+        const err = document.getElementById('gateError');
+        const ok = document.getElementById('gateSuccess');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          err.style.display = 'block';
+          ok.style.display = 'none';
+          return;
+        }
+        err.style.display = 'none';
+        const r = compute();
+        ok.innerHTML = `<strong>Boardroom Brief unlocked for ${email}</strong><br>Snapshot: ${fmtM(state.value)} ${typeLabel[state.propType]} · ${state.heirs} heirs · Governance: ${r.gov.label}. (Interactive demo — no email sent.)`;
+        ok.style.display = 'block';
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

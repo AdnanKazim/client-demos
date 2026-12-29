@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asset Protection Stress Test — Bradley Legal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #3858e9;
+      --primary-hover: #2e49d9;
+      --soft: #e6eaf4;
+      --slate: #0f172a;
+      --slate-2: #1e293b;
+      --slate-3: #334155;
+      --text-muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #d8e0ed;
+      --grade-a: #10b981;
+      --grade-b: #38bdf8;
+      --grade-c: #f59e0b;
+      --grade-d: #ef4444;
+      --radius: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--slate);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Dark Executive Header to showcase cream/gold logo cleanly */
+    .exec-header {
+      background: var(--slate);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand img {
+      height: 36px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .license-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-dark {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      white-space: nowrap;
+    }
+
+    .badge-accent {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--primary);
+      padding: 5px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 26px 24px 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+    }
+
+    .kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--slate);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: clamp(0.92rem, 1.15vw, 1rem);
+      color: var(--slate-3);
+    }
+
+    .video-ref {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 4px;
+      max-width: 340px;
+    }
+
+    /* Main Grid */
+    .grid {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 8px 24px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.94fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .inputs-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--slate);
+      letter-spacing: -0.01em;
+    }
+
+    .step-idx {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      margin-right: 6px;
+    }
+
+    .step-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .opt-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .opt-row.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .choice {
+      appearance: none;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 11px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--slate);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .choice:hover {
+      border-color: var(--primary);
+      background: #f1f5ff;
+    }
+
+    .choice[aria-pressed="true"] {
+      background: var(--slate);
+      border-color: var(--slate);
+      color: #ffffff;
+    }
+
+    .choice-top {
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .choice-key {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--soft);
+      color: var(--slate-2);
+    }
+
+    .choice[aria-pressed="true"] .choice-key {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .choice-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .choice[aria-pressed="true"] .choice-sub {
+      color: #cbd5e1;
+    }
+
+    /* Right Dark Institutional Readout */
+    .readout {
+      position: sticky;
+      top: 76px;
+      background: var(--slate);
+      color: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid #1e293b;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .readout-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .readout-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .readout-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--grade-c);
+    }
+
+    .score-hero {
+      padding: 18px 22px 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .gauge-container {
+      width: 100%;
+      max-width: 240px;
+    }
+
+    .gauge-container svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .grade-tile {
+      width: 96px;
+      min-width: 96px;
+      height: 96px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grade-caption {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .grade-letter {
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--grade-c);
+    }
+
+    .readout-body {
+      padding: 6px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pillars-svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .warning-panel {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 3px solid var(--grade-c);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .warning-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 4px;
+      color: #fff;
+    }
+
+    .warning-text {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    /* Email gate inside dark panel */
+    .gate {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 14px;
+    }
+
+    .gate-head {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 3px;
+    }
+
+    .gate-sub {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin: 0 0 10px;
+    }
+
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gate-input {
+      flex: 1 1 170px;
+      width: 100%;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.65);
+      color: #fff;
+      padding: 10px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .gate-input::placeholder {
+      color: #64748b;
+    }
+
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 88, 233, 0.28);
+    }
+
+    .gate-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 6px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .gate-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .gate-err {
+      margin: 6px 0 0;
+      font-size: 0.77rem;
+      color: #fca5a5;
+      display: none;
+    }
+
+    .gate-ok {
+      display: none;
+      margin-top: 4px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #d1fae5;
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-size: 0.8rem;
+    }
+
+    .site-footer {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px 28px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer span {
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .readout {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner { padding: 12px 16px; }
+      .hero { padding: 20px 16px 12px; }
+      .grid { padding: 8px 16px 28px; gap: 14px; }
+      .step-card { padding: 14px; }
+      .opt-row, .opt-row.four { grid-template-columns: 1fr; }
+      .score-hero { grid-template-columns: 1fr; justify-items: center; }
+      .grade-tile { width: 100%; height: 68px; flex-direction: row; gap: 12px; }
+      .readout-head, .score-hero, .readout-body { padding-left: 16px; padding-right: 16px; }
+      .gate-btn { width: 100%; }
+      .site-footer { padding: 0 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="exec-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./logo.png" alt="Bradley Legal Corp logo" />
+      </div>
+      <div class="license-strip">
+        <span class="badge-dark">Wilsonville, OR · Licensed CA / OR / WA</span>
+        <span class="badge-accent">Ex-Plaintiff Litigator</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker">Litigation-Grade Structure Diagnostic</div>
+      <h1>Asset Protection Stress Test</h1>
+      <p>Pressure-test your current entities, charging-order exposure, and fraudulent-transfer timing against how real plaintiff attorneys target high-equity balance sheets.</p>
+    </div>
+    <div class="video-ref">
+      Modelled on Brian Bradley’s briefings:<br />
+      <em>“Your LLC Is a Speed Bump, Not a Wall”</em> &amp; <em>“$43M Ordered Home From Offshore Trusts”</em>
+    </div>
+  </section>
+
+  <main class="grid">
+    <section class="inputs-col" aria-label="Stress test inputs">
+      <!-- 1. Net Worth -->
+      <article class="step-card" data-key="equity">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-idx">01</span>Net Worth &amp; Exposed Equity Tier</h2>
+          <span class="step-tag">Target Profile</span>
+        </div>
+        <div class="opt-row">
+          <button type="button" class="choice" data-val="12" aria-pressed="false">
+            <span class="choice-top"><span class="choice-key">A</span>Under $1M</span>
+            <span class="choice-sub">Early equity &amp; retirement accounts</span>
+          </button>
+          <button type="button" class="choice" data-val="22" aria-pressed="true">
+            <span class="choice-top"><span class="choice-key">B</span>$1M – $3M</span>
+            <span class="choice-sub">Primary home + brokerage or rentals</span>
+          </button>
+          <button type="button" class="choice" data-val="30" aria-pressed="false">
+            <span class="choice-top"><span class="choice-key">C</span>$3M – $10M</span>
+            <span class="choice-sub">High-value target for contingency firms</span>
+          </button>
+          <button type="button" class="choice" data-val="36" aria-pressed="false">
+            <span class="choice-top"><span class="choice-key">D</span>$10M+</span>
+            <span class="choice-sub">Multi-asset, business &amp; real estate holdings</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 2. Structure -->
+      <article class="step-card" data-key="entity">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-idx">02</span>Current Entity &amp; Trust Architecture</h2>
+          <span class="step-tag">Structural Wall</span>
+        </div>
+        <div class="opt-row">
+          <button type="button" class="choice" data-val="36" aria-pressed="false">
+            <span class="choice-top"><span class="choice-key">A</span>Personal Name</span>
+            <span class="choice-sub">No LLC or asset protection trust layer</span>
+          </button>
+          <button type="button" class="choice" data-val="24" aria-pressed="true">
+            <span class="choice-top"><span class="choice-key">B</span>Single-Member LLC</span>
+            <span class="choice-sub">Often treated as a speed bump under challenge</span>
+          </button>
+          <button type="button" class="choice" data-val="12" aria-pressed="false">
+            <span class="choice-top"><span class="choice-key">C</span>Multi-Entity + Holding Co.</span>
+            <span class="choice-sub">Separated ops &amp; assets in strong jurisdictions</span>
+          </button>
+          <button type="button" class="choice" data-val="4" aria-pressed="false">
+            <span class="choice-top"><span class="choice-key">D</span>Domestic or Hybrid/Offshore Trust</span>
+            <span class="choice-sub">Bridge or self-settled APT integrated layer</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 3. Liability Profile -->
+      <article class="step-card" data-key="profession">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-idx">03</span>Profession &amp; Liability Risk Profile</h2>
+          <span class="step-tag">Claim Frequency</span>
+        </div>
+        <div class="opt-row">
+          <button type="button" class="choice" data-val="6" aria-pressed="false">
+            <span class="choice-top"><span class="choice-key">A</span>W-2 / Low Exposure</span>
+            <span class="choice-sub">Limited public interaction or contracts</span>
+          </button>
+          <button type="button" class="choice" data-val="14" aria-pressed="true">
+            <span class="choice-top"><span class="choice-key">B</span>Landlord / RE Investor</span>
+            <span class="choice-sub">Tenant, contractor, &amp; premises liability</span>
+          </button>
+          <button type="button" class="choice" data-val="20" aria-pressed="false">
+            <span class="choice-top"><span class="choice-key">C</span>Business Owner / GP</span>
+            <span class="choice-sub">Employees, personal guarantees, partnerships</span>
+          </button>
+          <button type="button" class="choice" data-val="24" aria-pressed="false">
+            <span class="choice-top"><span class="choice-key">D</span>Physician / Surgeon / High-Risk</span>
+            <span class="choice-sub">Personal malpractice above policy limits</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 4. State Residence -->
+      <article class="step-card" data-key="state">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-idx">04</span>State Residence &amp; Charging-Order Exposure</h2>
+          <span class="step-tag">Jurisdiction</span>
+        </div>
+        <div class="opt-row four">
+          <button type="button" class="choice" data-val="18" aria-pressed="true">
+            <span class="choice-top">CA</span>
+            <span class="choice-sub">Weak SMLLC shield</span>
+          </button>
+          <button type="button" class="choice" data-val="15" aria-pressed="false">
+            <span class="choice-top">OR</span>
+            <span class="choice-sub">Limited exemptions</span>
+          </button>
+          <button type="button" class="choice" data-val="14" aria-pressed="false">
+            <span class="choice-top">WA</span>
+            <span class="choice-sub">Community prop.</span>
+          </button>
+          <button type="button" class="choice" data-val="8" aria-pressed="false">
+            <span class="choice-top">Other</span>
+            <span class="choice-sub">Varies by statute</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 5. Timing -->
+      <article class="step-card" data-key="timing">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-idx">05</span>Timing — Clean Waters vs. Pending Claim</h2>
+          <span class="step-tag">UVTA Check</span>
+        </div>
+        <div class="opt-row">
+          <button type="button" class="choice" data-val="0" aria-pressed="true">
+            <span class="choice-top"><span class="choice-key">A</span>Clean Waters</span>
+            <span class="choice-sub">No known claims, threats, or pending suits</span>
+          </button>
+          <button type="button" class="choice" data-val="26" aria-pressed="false">
+            <span class="choice-top"><span class="choice-key">B</span>Pending Claim / Demand</span>
+            <span class="choice-sub">Active dispute, audit, or threatened suit</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <aside class="readout" aria-live="polite">
+      <div class="readout-head">
+        <span class="readout-label">Structural Vulnerability Meter</span>
+        <span class="readout-status"><span id="statusDot" class="status-dot"></span><span id="statusText">Moderate Exposure</span></span>
+      </div>
+
+      <div class="score-hero">
+        <div class="gauge-container">
+          <svg viewBox="0 0 240 140" role="img" aria-label="Vulnerability radial gauge">
+            <path d="M 24 120 A 96 96 0 0 1 216 120" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="14" stroke-linecap="butt" />
+            <path id="vulnArc" d="M 24 120 A 96 96 0 0 1 216 120" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="butt" stroke-dasharray="301.6" stroke-dashoffset="120" style="transition: stroke-dashoffset 0.4s cubic-bezier(.22,1,.36,1), stroke 0.3s ease;" />
+            <text id="vulnScore" x="120" y="96" fill="#ffffff" font-size="40" font-weight="800" font-family="Inter, sans-serif" text-anchor="middle">62</text>
+            <text x="120" y="116" fill="#94a3b8" font-size="10" font-weight="600" letter-spacing="1" font-family="Inter, sans-serif" text-anchor="middle">EXPOSURE INDEX / 100</text>
+          </svg>
+        </div>
+        <div class="grade-tile">
+          <span class="grade-caption">Fortress Grade</span>
+          <span id="gradeLetter" class="grade-letter">C</span>
+        </div>
+      </div>
+
+      <div class="readout-body">
+        <div>
+          <div class="readout-label" style="margin-bottom:8px;">Defense Pillar Strength</div>
+          <svg id="pillarSvg" class="pillars-svg" viewBox="0 0 360 154" role="img" aria-label="Four defense pillars"></svg>
+        </div>
+
+        <div id="warningPanel" class="warning-panel">
+          <h3 id="warningTitle" class="warning-title">Speed-Bump Alert: Piercing &amp; Charging-Order Risk</h3>
+          <p id="warningText" class="warning-text"></p>
+        </div>
+
+        <div class="gate">
+          <p class="gate-head">Request Your Structural Stress-Test Memo</p>
+          <p class="gate-sub">Get the breakdown of your weak pillar and whether a multi-layer trust fits your state.</p>
+          <form id="memoForm" class="gate-form" novalidate>
+            <input id="memoEmail" type="email" class="gate-input" placeholder="name@company.com" autocomplete="email" aria-label="Work email" />
+            <button type="submit" class="gate-btn">Unlock Memo</button>
+          </form>
+          <p id="memoErr" class="gate-err">Enter a valid email address to unlock your memo.</p>
+          <div id="memoOk" class="gate-ok" role="status"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>Interactive prototype built for Bradley Legal · Wilsonville, OR (Licensed CA, OR, WA)</span>
+    <span>Educational simulation only — not legal advice, tax advice, or a guarantee of creditor immunity.</span>
+  </footer>
+
+  <script>
+    (function () {
+      const state = {
+        equity: 22,
+        entity: 24,
+        profession: 14,
+        state: 18,
+        timing: 0
+      };
+
+      const arcLen = Math.PI * 96; // 301.59
+      const vulnArc = document.getElementById('vulnArc');
+      const vulnScore = document.getElementById('vulnScore');
+      const gradeLetter = document.getElementById('gradeLetter');
+      const statusDot = document.getElementById('statusDot');
+      const statusText = document.getElementById('statusText');
+      const pillarSvg = document.getElementById('pillarSvg');
+      const warningPanel = document.getElementById('warningPanel');
+      const warningTitle = document.getElementById('warningTitle');
+      const warningText = document.getElementById('warningText');
+
+      function clamp(n, min, max) {
+        return Math.max(min, Math.min(max, n));
+      }
+
+      function barColor(strength) {
+        if (strength >= 75) return '#10b981';
+        if (strength >= 52) return '#38bdf8';
+        if (strength >= 32) return '#f59e0b';
+        return '#ef4444';
+      }
+
+      function render() {
+        // Raw max ~ 36 + 36 + 24 + 18 + 26 = 140 -> normalized 0-100 vulnerability
+        const raw = state.equity * 0.65 + state.entity * 1.15 + state.profession * 0.72 + state.state * 0.75 + state.timing * 0.95;
+        const vuln = clamp(Math.round(raw), 8, 98);
+
+        let grade = 'A-';
+        let color = '#10b981';
+        let label = 'Strong Posture';
+        if (vuln >= 72) { grade = 'D'; color = '#ef4444'; label = 'Critical Vulnerability'; }
+        else if (vuln >= 50) { grade = 'C'; color = '#f59e0b'; label = 'Speed-Bump Exposure'; }
+        else if (vuln >= 30) { grade = 'B'; color = '#38bdf8'; label = 'Partial Fortress'; }
+
+        vulnArc.style.strokeDashoffset = (arcLen * (1 - vuln / 100)).toFixed(1);
+        vulnArc.style.stroke = color;
+        vulnScore.textContent = String(vuln);
+        gradeLetter.textContent = grade;
+        gradeLetter.style.color = color;
+        statusDot.style.background = color;
+        statusText.textContent = label;
+        warningPanel.style.borderLeftColor = color;
+
+        // Defense pillar strength (higher = stronger shield)
+        const chargingOrder = clamp(Math.round(100 - (state.entity * 1.5 + state.state * 1.8)), 10, 95);
+        const veilIntegrity = clamp(Math.round(100 - (state.entity * 1.7 + state.profession * 0.85)), 12, 95);
+        const equitySep = clamp(Math.round(100 - (state.entity * 1.45 + state.equity * 0.95)), 10, 95);
+        const timingDefense = state.timing > 0 ? 18 : clamp(Math.round(96 - state.profession * 0.4), 76, 96);
+
+        const rows = [
+          { name: 'Charging-Order Defense', val: chargingOrder },
+          { name: 'Veil Integrity', val: veilIntegrity },
+          { name: 'Equity Separation', val: equitySep },
+          { name: 'Fraudulent-Transfer Timing', val: timingDefense }
+        ];
+
+        const bx = 174;
+        const bw = 140;
+        pillarSvg.innerHTML = rows.map((r, i) => {
+          const y = 14 + i * 35;
+          const fw = Math.max(8, Math.round((r.val / 100) * bw));
+          const c = barColor(r.val);
+          return `
+            <text x="0" y="${y + 12}" fill="#e2e8f0" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">${r.name}</text>
+            <rect x="${bx}" y="${y + 1}" width="${bw}" height="12" rx="3" fill="rgba(255,255,255,0.1)"></rect>
+            <rect x="${bx}" y="${y + 1}" width="${fw}" height="12" rx="3" fill="${c}" style="transition: width 0.35s ease, fill 0.3s ease;"></rect>
+            <text x="358" y="${y + 12}" fill="${c}" font-size="11.5" font-weight="700" font-family="Inter, sans-serif" text-anchor="end">${r.val}%</text>
+          `;
+        }).join('');
+
+        // Contextual warning note
+        if (state.timing > 0) {
+          warningTitle.textContent = 'UVTA / Fraudulent-Transfer Warning';
+          warningText.textContent = 'With a pending claim or demand, transferring assets now can trigger voidable-transfer clawbacks and judicial repatriation orders — similar to the $43M offshore trust ruling. Shift immediately to litigation defense & exemption audit.';
+        } else if (state.entity >= 24) {
+          warningTitle.textContent = 'Speed-Bump Alert: Single-Layer Exposure';
+          warningText.textContent = 'A standalone LLC (especially in CA/OR/WA) or personal titling leaves significant equity reachable via veil-piercing or personal judgment liens. Add statutory charging-order separation before any claim arises.';
+        } else if (state.entity === 12) {
+          warningTitle.textContent = 'Solid Operating Layer — Review Trust Integration';
+          warningText.textContent = 'Multi-entity isolation separates risk cleanly, though domestic charging-order LLCs alone can still be pressured in high-value settlements. Confirm how equity exits to an asset protection trust.';
+        } else {
+          warningTitle.textContent = 'Clean-Waters Maintenance Protocol';
+          warningText.textContent = 'Trust architecture scores well. Maintain strict formality, independent trustees, zero commingling, and periodic stress-testing against state-specific case law.';
+        }
+      }
+
+      document.querySelectorAll('.step-card').forEach(card => {
+        const key = card.getAttribute('data-key');
+        card.querySelectorAll('.choice').forEach(btn => {
+          btn.addEventListener('click', () => {
+            card.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', 'false'));
+            btn.setAttribute('aria-pressed', 'true');
+            state[key] = Number(btn.getAttribute('data-val'));
+            render();
+          });
+        });
+      });
+
+      const form = document.getElementById('memoForm');
+      const emailInput = document.getElementById('memoEmail');
+      const err = document.getElementById('memoErr');
+      const ok = document.getElementById('memoOk');
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        if (!re.test(email)) {
+          err.style.display = 'block';
+          emailInput.focus();
+          return;
+        }
+        err.style.display = 'none';
+        ok.textContent = `Stress-Test Memo unlocked for ${email}: Grade ${gradeLetter.textContent} (${vulnScore.textContent}/100 Exposure Index). Demo mode — no email dispatched.`;
+        ok.style.display = 'block';
+        form.style.display = 'none';
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Know Before You Need To — Preparedness Score | Laila France</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #b76e79;
+      --primary-light: #e8ccd0;
+      --primary-soft: #f9eff0;
+      --secondary: #98515d;
+      --accent: #81444f;
+      --bg: #fcf8f8;
+      --surface: #ffffff;
+      --border: #ecdde0;
+      --ink: #342124;
+      --muted: #6f575b;
+      --pillar-emotional: #b76e79;
+      --pillar-financial: #98515d;
+      --pillar-practical: #81444f;
+      --shadow-sm: 0 2px 10px rgba(129, 68, 79, 0.05);
+      --shadow-md: 0 12px 32px rgba(129, 68, 79, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 65% 45% at 8% 0%, rgba(183, 110, 121, 0.10), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 95% 12%, rgba(152, 81, 93, 0.08), transparent 60%);
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin: 0;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 28px);
+      min-width: 0;
+    }
+
+    /* Header */
+    .site-header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      min-height: 36px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-light);
+      border-radius: var(--radius-pill);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .header-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(22px, 3vw, 34px) 0 clamp(14px, 2vw, 22px);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.15;
+      color: var(--ink);
+      max-width: 760px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 em {
+      color: var(--secondary);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 1.3vw, 1.06rem);
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0;
+    }
+
+    .episode-note {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Main Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+      gap: clamp(18px, 2.5vw, 28px);
+      align-items: start;
+      padding-bottom: 40px;
+    }
+
+    /* Left: Scorecard Questions */
+    .questions-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .progress-bar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .progress-label strong {
+      color: var(--accent);
+    }
+
+    .progress-track {
+      flex: 1 1 180px;
+      height: 8px;
+      background: var(--primary-soft);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      min-width: 100px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: var(--radius-pill);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      min-width: 0;
+    }
+
+    .q-card:hover {
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow-md);
+    }
+
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .q-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .q-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--accent);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border: 1px solid var(--primary-light);
+    }
+
+    .q-title {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+      margin: 0 0 2px;
+    }
+
+    .q-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .pillar-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pillar-tag.practical {
+      background: #f5eaec;
+      color: var(--accent);
+      border-color: #e4cbd0;
+    }
+    .pillar-tag.financial {
+      background: #f8eff1;
+      color: var(--secondary);
+      border-color: #e8d0d4;
+    }
+    .pillar-tag.emotional {
+      background: #fcf1f2;
+      color: #9e5460;
+      border-color: #efd4d8;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 46px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fdfafb;
+      color: var(--ink);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .opt-btn span.opt-sub {
+      font-weight: 400;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .opt-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .opt-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-color: var(--secondary);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(152, 81, 93, 0.22);
+    }
+
+    .opt-btn.active span.opt-sub {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Right: Results Sticky Panel */
+    .results-card {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(20px, 2.4vw, 26px);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ring-wrap {
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .ring-svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      transform: rotate(-90deg);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .score-number {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .score-denom {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .score-summary {
+      flex: 1 1 170px;
+      min-width: 0;
+    }
+
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-light);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+
+    .stage-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+
+    .stage-copy {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.48;
+    }
+
+    /* Pillars */
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+      margin: 0 0 10px;
+    }
+
+    .pillars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .pillar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pillar-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .pillar-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pillar-score {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.82rem;
+    }
+
+    .pillar-bar-track {
+      width: 100%;
+      height: 9px;
+      background: #f5eaec;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .pillar-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* First Steps */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .step-item {
+      background: #fdf9fa;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+
+    .step-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .step-item-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .step-item-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    /* Email Gate */
+    .gate-card {
+      background: linear-gradient(160deg, #fcf4f5 0%, #f6e7ea 100%);
+      border: 1px solid var(--primary-light);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .gate-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .gate-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .gate-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gate-input {
+      flex: 1 1 180px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #d9bfc4;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      min-width: 0;
+    }
+
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.18);
+    }
+
+    .gate-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--secondary), var(--accent));
+      color: #ffffff;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .gate-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(129, 68, 79, 0.25);
+    }
+
+    .gate-error {
+      font-size: 0.78rem;
+      color: #a62639;
+      margin: 8px 0 0;
+      display: none;
+    }
+
+    .gate-success {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--primary-light);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .gate-success strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .reset-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: none;
+      color: var(--secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      min-height: 44px;
+      padding: 8px 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 28px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .site-footer p {
+      margin: 4px 0;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .results-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .header-inner {
+        padding: 10px 0;
+      }
+      .gate-btn {
+        width: 100%;
+      }
+      .score-hero {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo-wrap">
+          <img src="./logo.png" alt="Laila France logo" class="brand-logo">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Laila France</span>
+          <span class="brand-tag">Know Before You Need To</span>
+        </div>
+      </div>
+      <div class="header-pill">
+        <span class="header-pill-dot"></span>
+        Three Pillars Assessment
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">Women's Preparedness Advocate &amp; Podcast Guide</div>
+      <h1>Know Before You Need To <em>Preparedness Score</em></h1>
+      <p class="hero-subtitle">A gentle, judgment-free 5-question check-in built around the Three Pillars of Preparedness—<strong>Emotional</strong>, <strong>Financial</strong>, and <strong>Practical</strong>—so the people you love feel calm, clear, and supported.</p>
+      <div class="episode-note">
+        <span>Inspired by the episode:</span>
+        <strong>“Can your family access your will?”</strong>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="questions-column">
+        <div class="progress-bar-card">
+          <span class="progress-label">Check-in progress: <strong id="answeredCount">5 of 5</strong> reflections complete</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div id="questionsContainer"></div>
+
+        <div class="reset-row">
+          <button type="button" class="reset-btn" id="resetBtn">Reset scorecard to starting baseline</button>
+        </div>
+      </div>
+
+      <aside class="results-card" aria-live="polite">
+        <div class="score-hero">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 140 140" role="img" aria-label="Preparedness Score Ring">
+              <defs>
+                <linearGradient id="roseRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#c9848f"></stop>
+                  <stop offset="55%" stop-color="#b76e79"></stop>
+                  <stop offset="100%" stop-color="#81444f"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="70" cy="70" r="58" fill="none" stroke="#f3e5e7" stroke-width="11"></circle>
+              <circle id="scoreRingCircle" cx="70" cy="70" r="58" fill="none" stroke="url(#roseRingGrad)" stroke-width="11" stroke-linecap="round" stroke-dasharray="364.42" stroke-dashoffset="160" style="transition: stroke-dashoffset 0.55s cubic-bezier(0.22,1,0.36,1);"></circle>
+            </svg>
+            <div class="ring-center">
+              <div class="score-number" id="scoreNumber">58</div>
+              <div class="score-denom">out of 100</div>
+            </div>
+          </div>
+
+          <div class="score-summary">
+            <div class="stage-badge" id="stageBadge">Building Steady Clarity</div>
+            <h2 class="stage-headline" id="stageHeadline">You have meaningful roots in place</h2>
+            <p class="stage-copy" id="stageCopy">Taking one thoughtful step at a time turns overwhelm into quiet confidence for you and your family.</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-eyebrow">Your Three Pillars of Preparedness</p>
+          <div class="pillars-list">
+            <div class="pillar-row">
+              <div class="pillar-row-top">
+                <span class="pillar-name">Emotional Readiness</span>
+                <span class="pillar-score" id="scoreEmotional">0%</span>
+              </div>
+              <div class="pillar-bar-track">
+                <div class="pillar-bar-fill" id="barEmotional" style="width:0%; background: var(--pillar-emotional);"></div>
+              </div>
+            </div>
+            <div class="pillar-row">
+              <div class="pillar-row-top">
+                <span class="pillar-name">Financial Clarity</span>
+                <span class="pillar-score" id="scoreFinancial">0%</span>
+              </div>
+              <div class="pillar-bar-track">
+                <div class="pillar-bar-fill" id="barFinancial" style="width:0%; background: var(--pillar-financial);"></div>
+              </div>
+            </div>
+            <div class="pillar-row">
+              <div class="pillar-row-top">
+                <span class="pillar-name">Practical Access</span>
+                <span class="pillar-score" id="scorePractical">0%</span>
+              </div>
+              <div class="pillar-bar-track">
+                <div class="pillar-bar-fill" id="barPractical" style="width:0%; background: var(--pillar-practical);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-eyebrow">Your Compassionate First Steps</p>
+          <div class="steps-list" id="firstStepsList"></div>
+        </div>
+
+        <div class="gate-card">
+          <h3 class="gate-title">Receive Your Gentle Action Checklist</h3>
+          <p class="gate-sub">Unlock a personalized PDF-ready summary matched to your pillar scores and next calm conversation starter.</p>
+          <form class="gate-form" id="emailGateForm" novalidate>
+            <input type="email" id="emailInput" class="gate-input" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit" class="gate-btn">Unlock Guide</button>
+          </form>
+          <p class="gate-error" id="gateError">Please enter a valid email address to unlock your summary.</p>
+          <div class="gate-success" id="gateSuccess">
+            <strong>Checklist unlocked for <span id="confirmedEmail"></span></strong>
+            <span id="unlockedSummaryText">Your personalized Three Pillars Family Readiness Plan is ready below (demo preview — no email is sent).</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Interactive prototype built for <strong>Laila France</strong></p>
+      <p>Educational self-reflection tool only — not legal, financial, or estate-planning advice. Please consult qualified professionals for formal documents.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const QUESTIONS = [
+        {
+          id: 'q1',
+          num: 1,
+          pillar: 'practical',
+          pillarLabel: 'Practical',
+          title: 'Can your family access your will, trust & key legal documents?',
+          hint: 'Think physical safe, digital vault, and whether someone knows where to look.',
+          defaultVal: 35,
+          options: [
+            { label: 'Not yet created', sub: 'Still on my list', val: 0 },
+            { label: 'Drafted / tucked away', sub: 'Hard to locate', val: 35 },
+            { label: 'Stored safely', sub: 'Partial access', val: 70 },
+            { label: 'Fully accessible', sub: 'Family briefed', val: 100 }
+          ],
+          actionTitle: 'Create a “Start Here” Document Map',
+          actionText: 'Write a single calm page noting where your original will, healthcare directive, and IDs live—and tell one trusted person.'
+        },
+        {
+          id: 'q2',
+          num: 2,
+          pillar: 'financial',
+          pillarLabel: 'Financial',
+          title: 'How visible are your household finances, bills & key accounts?',
+          hint: 'Checking, investments, mortgage/utilities, subscriptions, and login recovery.',
+          defaultVal: 70,
+          options: [
+            { label: 'Mostly in my head', sub: 'Only I manage it', val: 0 },
+            { label: 'Scattered files', sub: 'Needs one list', val: 35 },
+            { label: 'Organized list', sub: 'Needs annual check', val: 70 },
+            { label: 'Clear master map', sub: 'Trusted access set', val: 100 }
+          ],
+          actionTitle: 'Build a Simple Account Directory',
+          actionText: 'List institution names, bill due dates, and password-manager recovery instructions—no raw passwords on loose paper.'
+        },
+        {
+          id: 'q3',
+          num: 3,
+          pillar: 'financial',
+          pillarLabel: 'Financial',
+          title: 'Are beneficiaries, insurance policies & property titles aligned?',
+          hint: 'Retirement accounts, life insurance, bank PODs, and home deeds supersede a will.',
+          defaultVal: 35,
+          options: [
+            { label: 'Haven’t checked', sub: 'Over 5 yrs / never', val: 0 },
+            { label: 'Some outdated', sub: 'Life changes happened', val: 35 },
+            { label: 'Mostly current', sub: '1–2 items to verify', val: 70 },
+            { label: 'Reviewed & aligned', sub: 'Checked this year', val: 100 }
+          ],
+          actionTitle: 'Do a 20-Minute Beneficiary Audit',
+          actionText: 'Confirm primary and contingent beneficiaries on your top 3 accounts match your current wishes and named guardians.'
+        },
+        {
+          id: 'q4',
+          num: 4,
+          pillar: 'practical',
+          pillarLabel: 'Practical',
+          title: 'Are emergency contacts & trusted decision-makers chosen?',
+          hint: 'Healthcare proxy, power of attorney, attorney/CPA contact, and backup helpers.',
+          defaultVal: 70,
+          options: [
+            { label: 'Not decided yet', sub: 'Unsure who to ask', val: 0 },
+            { label: 'Mentally chosen', sub: 'Not formally asked', val: 35 },
+            { label: 'Asked & agreed', sub: 'Forms in progress', val: 70 },
+            { label: 'Named & shared', sub: 'Everyone has copies', val: 100 }
+          ],
+          actionTitle: 'Share Your Inner-Circle Contact Card',
+          actionText: 'Save your doctor, attorney, financial contact, and chosen decision-makers in one shared note your closest loved ones can reach.'
+        },
+        {
+          id: 'q5',
+          num: 5,
+          pillar: 'emotional',
+          pillarLabel: 'Emotional',
+          title: 'Have you set up a support circle & calm written wishes?',
+          hint: 'A loving note explaining values, memorial preferences, and who can lean on whom.',
+          defaultVal: 35,
+          options: [
+            { label: 'Feels overwhelming', sub: 'Hard to start yet', val: 0 },
+            { label: 'Quiet thoughts only', sub: 'Nothing written yet', val: 35 },
+            { label: 'Partial notes', sub: 'Key talks started', val: 70 },
+            { label: 'Warmly documented', sub: 'Feel peace about it', val: 100 }
+          ],
+          actionTitle: 'Write a 5-Sentence “Love & Wishes” Note',
+          actionText: 'Before tackling legal jargon, jot down what matters most—your tone, favorite people to call first, and any comforting routines.'
+        }
+      ];
+
+      const state = {};
+      QUESTIONS.forEach(q => { state[q.id] = q.defaultVal; });
+
+      const questionsContainer = document.getElementById('questionsContainer');
+      const circumference = 2 * Math.PI * 58;
+
+      function renderQuestions() {
+        questionsContainer.innerHTML = '';
+        QUESTIONS.forEach(q => {
+          const card = document.createElement('article');
+          card.className = 'q-card';
+
+          const optsHtml = q.options.map(opt => {
+            const active = state[q.id] === opt.val ? 'active' : '';
+            return `<button type="button" class="opt-btn ${active}" data-qid="${q.id}" data-val="${opt.val}" aria-pressed="${state[q.id] === opt.val}">
+              <span>${opt.label}</span>
+              <span class="opt-sub">${opt.sub}</span>
+            </button>`;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="q-head">
+              <div class="q-title-group">
+                <span class="q-num">${q.num}</span>
+                <div>
+                  <h3 class="q-title">${q.title}</h3>
+                  <p class="q-hint">${q.hint}</p>
+                </div>
+              </div>
+              <span class="pillar-tag ${q.pillar}">${q.pillarLabel} Pillar</span>
+            </div>
+            <div class="options-grid">${optsHtml}</div>
+          `;
+          questionsContainer.appendChild(card);
+        });
+
+        questionsContainer.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qid = btn.getAttribute('data-qid');
+            const val = Number(btn.getAttribute('data-val'));
+            state[qid] = val;
+            const group = btn.parentElement.querySelectorAll('.opt-btn');
+            group.forEach(b => {
+              const isSelected = Number(b.getAttribute('data-val')) === val;
+              b.classList.toggle('active', isSelected);
+              b.setAttribute('aria-pressed', String(isSelected));
+            });
+            updateResults();
+          });
+        });
+      }
+
+      function getStage(score) {
+        if (score < 35) {
+          return {
+            badge: 'Gently Beginning',
+            headline: 'Showing up here is already a brave first step',
+            copy: 'Most women put these conversations off because they care deeply. Start with one gentle 15-minute win—no perfection required.'
+          };
+        }
+        if (score < 60) {
+          return {
+            badge: 'Building Steady Clarity',
+            headline: 'You have meaningful roots in place',
+            copy: 'You’ve started thoughtful groundwork. Closing 1–2 small visibility gaps now will lift a quiet weight from your shoulders.'
+          };
+        }
+        if (score < 85) {
+          return {
+            badge: 'Thoughtfully Prepared',
+            headline: 'Your family already has strong shelter',
+            copy: 'Your essentials are taking clear shape. A light annual review and one calm sharing conversation will bring everything together.'
+          };
+        }
+        return {
+          badge: 'Deeply Grounded & Ready',
+          headline: 'You’ve turned love into lasting peace of mind',
+          copy: 'Your Three Pillars are beautifully aligned. Keep your map updated once a year and celebrate the gift of clarity you’ve created.'
+        };
+      }
+
+      function updateResults() {
+        const vals = QUESTIONS.map(q => state[q.id]);
+        const total = Math.round(vals.reduce((a, b) => a + b, 0) / QUESTIONS.length);
+
+        const practical = Math.round((state.q1 + state.q4) / 2);
+        const financial = Math.round((state.q2 + state.q3) / 2);
+        const emotional = state.q5;
+
+        document.getElementById('scoreNumber').textContent = total;
+        const offset = circumference * (1 - total / 100);
+        document.getElementById('scoreRingCircle').style.strokeDashoffset = offset.toFixed(2);
+
+        const stage = getStage(total);
+        document.getElementById('stageBadge').textContent = stage.badge;
+        document.getElementById('stageHeadline').textContent = stage.headline;
+        document.getElementById('stageCopy').textContent = stage.copy;
+
+        document.getElementById('scoreEmotional').textContent = emotional + '%';
+        document.getElementById('barEmotional').style.width = emotional + '%';
+        document.getElementById('scoreFinancial').textContent = financial + '%';
+        document.getElementById('barFinancial').style.width = financial + '%';
+        document.getElementById('scorePractical').textContent = practical + '%';
+        document.getElementById('barPractical').style.width = practical + '%';
+
+        // Prioritize lowest-scoring 3 questions for gentle First Steps
+        const sorted = [...QUESTIONS].sort((a, b) => state[a.id] - state[b.id]);
+        const topSteps = sorted.slice(0, 3);
+        const stepsList = document.getElementById('firstStepsList');
+        if (total === 100) {
+          stepsList.innerHTML = `
+            <div class="step-item">
+              <div class="step-item-head">
+                <span class="step-item-title">Schedule an Annual “Tea &amp; Check-In”</span>
+                <span class="step-item-tag">Maintain</span>
+              </div>
+              <p>Pick one memorable date each year to confirm beneficiaries, contacts, and passwords stayed current.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-item-head">
+                <span class="step-item-title">Model Calm Preparedness for a Loved One</span>
+                <span class="step-item-tag">Share</span>
+              </div>
+              <p>Your steady example makes it far easier for a sister, daughter, or friend to start her own gentle plan.</p>
+            </div>
+          `;
+        } else {
+          stepsList.innerHTML = topSteps.map(item => `
+            <div class="step-item">
+              <div class="step-item-head">
+                <span class="step-item-title">${item.actionTitle}</span>
+                <span class="step-item-tag">${item.pillarLabel}</span>
+              </div>
+              <p>${item.actionText}</p>
+            </div>
+          `).join('');
+        }
+      }
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        QUESTIONS.forEach(q => { state[q.id] = q.defaultVal; });
+        renderQuestions();
+        updateResults();
+      });
+
+      const emailForm = document.getElementById('emailGateForm');
+      const emailInput = document.getElementById('emailInput');
+      const gateError = document.getElementById('gateError');
+      const gateSuccess = document.getElementById('gateSuccess');
+
+      emailForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+        if (!valid) {
+          gateError.style.display = 'block';
+          gateSuccess.style.display = 'none';
+          emailInput.focus();
+          return;
+        }
+        gateError.style.display = 'none';
+        const score = document.getElementById('scoreNumber').textContent;
+        const stage = document.getElementById('stageBadge').textContent;
+        document.getElementById('confirmedEmail').textContent = email;
+        document.getElementById('unlockedSummaryText').textContent =
+          `Saved snapshot: ${score}/100 (“${stage}”) with your top 3 gentle first steps and “Can your family access your will?” worksheet preview. (Interactive demo — no message transmitted.)`;
+        gateSuccess.style.display = 'block';
+      });
+
+      renderQuestions();
+      updateResults();
+    })();
+  </script>
+</body>
+</html>
