@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Vancouver Rent-vs-Buy &amp; Neighbourhood Reality Check — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Prata&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f3f7f9; color: #1f2933; font-family: 'Lato', sans-serif; }
+  :root { --cyan: #25abd1; --orange: #f84808; --ink: #1f2933; --border: #d7e3e9; --muted: #526270; }
+  .concept-bar { background: var(--ink); color: #eef5f8; font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid var(--cyan); line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand img { height: 42px; width: auto; display: block; }
+  .brand strong { font-size: 15px; display: block; }
+  .brand small { font-size: 11px; color: var(--muted); }
+  .pill { font-size: 11px; font-weight: 700; color: #0c627b; background: #e3f5fb; border: 1px solid #9fdced; padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 26px 0 18px; }
+  h1 { margin: 0 0 8px; font-family: 'Prata', Georgia, serif; font-size: clamp(27px, 4vw, 40px); font-weight: 400; line-height: 1.15; }
+  h1 span { color: var(--cyan); }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.5; }
+  .hoods { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+  .h-btn { min-height: 40px; padding: 0 13px; border-radius: 9px; border: 1.5px solid var(--border); background: #fff; color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .h-btn.active { background: var(--cyan); border-color: var(--cyan); color: #fff; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; padding-bottom: 36px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; min-width: 0; box-shadow: 0 8px 24px rgba(31,41,51,0.05); }
+  .card h2 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); font-weight: 900; }
+  .ctrl { margin-bottom: 15px; }
+  .ctrl-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; gap: 10px; }
+  .ctrl-top span:last-child { color: var(--orange); }
+  input[type="range"] { width: 100%; accent-color: var(--cyan); min-height: 30px; cursor: pointer; }
+  .hood-desc { background: #f2f9fc; border-left: 3px solid var(--cyan); padding: 10px 12px; font-size: 13px; color: var(--muted); border-radius: 0 8px 8px 0; }
+  .side { background: var(--ink); color: #fff; border: none; }
+  .side h2 { color: #67d4f2; }
+  .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .box { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 11px; padding: 14px; min-width: 0; }
+  .box span { display: block; font-size: 11px; color: #b9c7d4; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .box strong { font-size: clamp(20px, 2.8vw, 26px); }
+  .box.buy strong { color: #67d4f2; }
+  .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px; gap: 10px; }
+  .row strong { color: #ffd0bc; }
+  .note { font-size: 12px; color: #cad5e0; line-height: 1.5; margin: 12px 0; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate input { flex: 1 1 170px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); background: #2d3b48; color: #fff; font-family: inherit; font-size: 14px; }
+  .gate button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: var(--orange); color: #fff; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 8px; font-size: 12px; color: #67d4f2; font-weight: 700; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid, .compare { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate { flex-direction: column; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for LIVING IN VANCOUVER BC — not affiliated with or endorsed by LIVING IN VANCOUVER BC.</div>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="Living in Vancouver BC logo (concept reference)">
+      <div><strong>Living in Vancouver BC</strong><small>Neighbourhood &amp; Rent-vs-Buy Concept</small></div>
+    </div>
+    <span class="pill">Vancouver Planner · Demo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Greater Vancouver <span>Rent vs. Buy</span> Reality Check</h1>
+    <p>Compare typical CAD monthly rent against ownership costs across key Vancouver neighbourhoods to see where flexibility beats buying—or where equity wins.</p>
+  </section>
+
+  <div class="hoods" id="hood-btns">
+    <button type="button" class="h-btn active" data-p="890000" data-r="3200" data-s="520" data-d="Kitsilano mixes beach lifestyle, older wood-frame suites, and resilient Westside demand.">Kitsilano</button>
+    <button type="button" class="h-btn" data-p="790000" data-r="2950" data-s="490" data-d="Mount Pleasant offers walkable transit, breweries, and strong rental liquidity for young families.">Mount Pleasant</button>
+    <button type="button" class="h-btn" data-p="1280000" data-r="3800" data-s="640" data-d="North Vancouver trades bridge/SeaBus commutes for mountain access and larger family layouts.">North Vancouver</button>
+    <button type="button" class="h-btn" data-p="730000" data-r="2850" data-s="580" data-d="Downtown condos keep car costs low with higher strata fees and intense investor supply.">Downtown</button>
+    <button type="button" class="h-btn" data-p="1050000" data-r="3450" data-s="510" data-d="Cambie corridor balances Canada Line access with townhome and newer mid-rise stock.">Cambie</button>
+  </div>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Assumptions (CAD)</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Purchase Price</span><span id="v-p">$890,000</span></div>
+        <input type="range" id="price" min="550000" max="2200000" step="25000" value="890000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Comparable Monthly Rent</span><span id="v-r">$3,200 / mo</span></div>
+        <input type="range" id="rent" min="2000" max="6500" step="100" value="3200">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Down Payment %</span><span id="v-d">20%</span></div>
+        <input type="range" id="down" min="5" max="40" step="1" value="20">
+      </div>
+      <div class="hood-desc" id="hood-desc">Kitsilano mixes beach lifestyle, older wood-frame suites, and resilient Westside demand.</div>
+    </div>
+
+    <aside class="card side">
+      <h2>Monthly Reality (CAD)</h2>
+      <div class="compare">
+        <div class="box"><span>Rent / Month</span><strong id="out-rent">$3,200</strong></div>
+        <div class="box buy"><span>Own All-In / Month</span><strong id="out-own">$4,980</strong></div>
+      </div>
+      <div class="row"><span>Monthly Gap (Own − Rent)</span><strong id="out-gap">$1,780 / mo</strong></div>
+      <div class="row"><span>Est. Monthly Principal Built (Yr 1)</span><strong id="out-prin">$1,090 / mo</strong></div>
+      <div class="row"><span>Strata + Property Tax (est.)</span><strong id="out-st">$730 / mo</strong></div>
+      <p class="note" id="verdict"></p>
+      <form id="gate-form">
+        <div style="font-size:12px;font-weight:700;margin-bottom:7px;">Email this neighbourhood snapshot (demo only)</div>
+        <div class="gate">
+          <input type="email" id="email" placeholder="you@email.com" required>
+          <button type="submit">Send Check</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for LIVING IN VANCOUVER BC — not affiliated with or endorsed by LIVING IN VANCOUVER BC.</footer>
+
+<script>
+let strata = 520;
+const fmt = n => '$' + Math.round(n).toLocaleString('en-CA');
+
+function update() {
+  const price = +document.getElementById('price').value;
+  const rent = +document.getElementById('rent').value;
+  const down = +document.getElementById('down').value;
+
+  document.getElementById('v-p').textContent = fmt(price);
+  document.getElementById('v-r').textContent = fmt(rent) + ' / mo';
+  document.getElementById('v-d').textContent = down + '%';
+
+  const loan = price * (1 - down / 100);
+  const r = 0.049 / 12;
+  const pi = loan * (r * Math.pow(1 + r, 300)) / (Math.pow(1 + r, 300) - 1);
+  const interestYr1 = loan * (0.049 / 12);
+  const prinMo = Math.max(0, pi - interestYr1);
+  const taxMo = (price * 0.0029) / 12;
+  const ownMo = pi + strata + taxMo;
+  const gap = ownMo - rent;
+
+  document.getElementById('out-rent').textContent = fmt(rent);
+  document.getElementById('out-own').textContent = fmt(ownMo);
+  document.getElementById('out-gap').textContent = (gap >= 0 ? '+' : '-') + fmt(Math.abs(gap)) + ' / mo';
+  document.getElementById('out-prin').textContent = fmt(prinMo) + ' / mo';
+  document.getElementById('out-st').textContent = fmt(strata + taxMo) + ' / mo';
+  document.getElementById('verdict').textContent =
+    gap > prinMo
+      ? `Renting saves ${fmt(gap - prinMo)}/mo in unrecoverable cost today (illustrative 4.9% / 25-yr BC mortgage), giving you room to invest the difference while watching the market split.`
+      : `Owning builds enough early principal to nearly offset the monthly gap, making a 5+ year hold more competitive in this neighbourhood.`;
+}
+
+document.querySelectorAll('#hood-btns .h-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#hood-btns .h-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('price').value = b.dataset.p;
+  document.getElementById('rent').value = b.dataset.r;
+  strata = +b.dataset.s;
+  document.getElementById('hood-desc').textContent = b.dataset.d;
+  update();
+}));
+['price', 'rent', 'down'].forEach(id => document.getElementById(id).addEventListener('input', update));
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const m = document.getElementById('gate-msg');
+  m.style.display = 'block';
+  m.textContent = `Demo mode only: no email sent or stored for ${em}.`;
+});
+update();
+</script>
+</body>
+</html>

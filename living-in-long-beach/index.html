@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Long Beach Keep-vs-Sell &amp; Prop 19 Check — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f6f7f9; color: #1d2432; font-family: 'Open Sans', sans-serif; }
+  :root { --navy: #1d2432; --gold: #e6c300; --gold-bright: #f8d818; --border: #dfe3ea; --muted: #586274; }
+  .concept-bar { background: var(--navy); color: #f6f7f9; font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid var(--gold-bright); line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .head img { height: 32px; width: auto; max-width: 210px; display: block; }
+  .pill { font-size: 11px; font-weight: 700; color: var(--navy); background: #fff7c2; border: 1px solid var(--gold); padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 26px 0 18px; }
+  h1 { margin: 0 0 8px; font-family: 'Raleway', sans-serif; font-size: clamp(27px, 4vw, 40px); font-weight: 800; line-height: 1.12; }
+  h1 span { box-shadow: inset 0 -0.28em 0 var(--gold-bright); }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.5; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+  .tab { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer; }
+  .tab.active { background: var(--navy); color: var(--gold-bright); border-color: var(--navy); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; padding-bottom: 36px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; min-width: 0; box-shadow: 0 8px 24px rgba(29,36,50,0.05); }
+  .card h2 { margin: 0 0 14px; font-family: 'Raleway', sans-serif; font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .ctrl { margin-bottom: 16px; }
+  .ctrl-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; gap: 10px; }
+  .ctrl-top span:last-child { color: #8c7600; }
+  input[type="range"] { width: 100%; accent-color: #d4b400; min-height: 30px; cursor: pointer; }
+  .side { background: var(--navy); color: #fff; border: none; }
+  .side h2 { color: var(--gold-bright); }
+  .kpi { background: rgba(248,216,24,0.12); border: 1px solid rgba(248,216,24,0.45); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .kpi span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #f6e784; font-weight: 700; display: block; margin-bottom: 4px; }
+  .kpi strong { font-size: clamp(26px, 3.8vw, 34px); font-weight: 800; }
+  .row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px; gap: 10px; }
+  .row strong { color: var(--gold-bright); }
+  .note { font-size: 12px; color: #cfd5e0; line-height: 1.5; margin: 12px 0; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate input { flex: 1 1 170px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); background: #2b3446; color: #fff; font-family: inherit; font-size: 14px; }
+  .gate button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: var(--gold-bright); color: var(--navy); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 8px; font-size: 12px; color: var(--gold-bright); font-weight: 600; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate { flex-direction: column; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for Living in Long Beach — not affiliated with or endorsed by Living in Long Beach.</div>
+<header>
+  <div class="wrap head">
+    <img src="./logo.png" alt="INTI Realty logo (concept reference)">
+    <span class="pill">Keep-vs-Sell &amp; Prop 19 · Demo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Long Beach <span>Keep vs. Sell</span> Decision Check</h1>
+    <p>Quickly test whether keeping a Long Beach home after divorce or inheriting under California Prop 19 fits comfortably inside a single monthly budget.</p>
+  </section>
+
+  <div class="tabs">
+    <button type="button" class="tab active" data-mode="divorce">Divorce Affordability Check</button>
+    <button type="button" class="tab" data-mode="prop19">Prop 19 Inheritance Tax Impact</button>
+  </div>
+
+  <section class="grid">
+    <div class="card">
+      <h2 id="panel-title">Single-Owner Housing Inputs</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Current Home Value</span><span id="v-val">$950,000</span></div>
+        <input type="range" id="val" min="500000" max="2200000" step="25000" value="950000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span id="lbl-2">Solo Monthly Take-Home Income</span><span id="v-inc">$9,500 / mo</span></div>
+        <input type="range" id="inc" min="4000" max="22000" step="250" value="9500">
+      </div>
+      <div class="ctrl" style="margin-bottom:0;">
+        <div class="ctrl-top"><span id="lbl-3">Mortgage Balance + Buyout Debt</span><span id="v-debt">$520,000</span></div>
+        <input type="range" id="debt" min="0" max="1500000" step="20000" value="520000">
+      </div>
+    </div>
+
+    <aside class="card side">
+      <h2 id="res-title">Budget Stress Result</h2>
+      <div class="kpi">
+        <span id="kpi-lbl">Housing Share of Net Income</span>
+        <strong id="out-main">46%</strong>
+      </div>
+      <div class="row"><span id="r1-l">Est. Monthly Payment + Tax + Ins</span><strong id="r1-v">$4,370 / mo</strong></div>
+      <div class="row"><span id="r2-l">Est. Equity If Sold (less ~6% costs)</span><strong id="r2-v">$373,000</strong></div>
+      <p class="note" id="note"></p>
+      <form id="gate-form">
+        <div style="font-size:12px;font-weight:700;margin-bottom:7px;">Email this planning snapshot (demo only)</div>
+        <div class="gate">
+          <input type="email" id="email" placeholder="you@email.com" required>
+          <button type="submit">Send Check</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for Living in Long Beach — not affiliated with or endorsed by Living in Long Beach.</footer>
+
+<script>
+let mode = 'divorce';
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+function update() {
+  const val = +document.getElementById('val').value;
+  const inc = +document.getElementById('inc').value;
+  const debt = +document.getElementById('debt').value;
+
+  document.getElementById('v-val').textContent = fmt(val);
+
+  if (mode === 'divorce') {
+    document.getElementById('panel-title').textContent = 'Single-Owner Housing Inputs';
+    document.getElementById('lbl-2').textContent = 'Solo Monthly Take-Home Income';
+    document.getElementById('lbl-3').textContent = 'Mortgage Balance + Buyout Debt';
+    document.getElementById('v-inc').textContent = fmt(inc) + ' / mo';
+    document.getElementById('v-debt').textContent = fmt(debt);
+
+    const r = 0.0625 / 12;
+    const pi = debt > 0 ? debt * (r * Math.pow(1 + r, 360)) / (Math.pow(1 + r, 360) - 1) : 0;
+    const taxIns = (val * 0.012 / 12) + 210;
+    const totalMo = pi + taxIns;
+    const ratio = Math.round((totalMo / inc) * 100);
+    const equity = Math.max(0, val * 0.94 - debt);
+
+    document.getElementById('res-title').textContent = 'Budget Stress Result';
+    document.getElementById('kpi-lbl').textContent = 'Housing Share of Take-Home';
+    document.getElementById('out-main').textContent = ratio + '%';
+    document.getElementById('r1-l').textContent = 'Est. P&I + Tax + Insurance';
+    document.getElementById('r1-v').textContent = fmt(totalMo) + ' / mo';
+    document.getElementById('r2-l').textContent = 'Est. Equity If Sold (less ~6%)';
+    document.getElementById('r2-v').textContent = fmt(equity);
+    document.getElementById('note').textContent = ratio > 42
+      ? 'Stretched budget: keeping the house solo leaves tight room for maintenance and savings. Confirm mortgage release rules separately from title.'
+      : 'Manageable range: keeping the home appears within typical comfort bands, assuming refinancing/buyout terms qualify cleanly.';
+  } else {
+    document.getElementById('panel-title').textContent = 'Inherited Property Inputs';
+    document.getElementById('lbl-2').textContent = 'Parent Assessed Tax Base (Slider x100)';
+    document.getElementById('lbl-3').textContent = 'Prop 19 Exclusion Buffer (illustrative)';
+    const oldBase = Math.min(val, inc * 35);
+    const newTaxable = Math.max(0, val - Math.min(val, oldBase + 1022600));
+    document.getElementById('v-inc').textContent = fmt(oldBase);
+    document.getElementById('v-debt').textContent = '~$1.02M exclusion';
+
+    const oldTax = oldBase * 0.012;
+    const newTax = (oldBase + newTaxable) * 0.012;
+    const jump = Math.max(0, newTax - oldTax);
+
+    document.getElementById('res-title').textContent = 'Illustrative Prop 19 Reset';
+    document.getElementById('kpi-lbl').textContent = 'Est. Annual Tax Jump (If Non-Exempt)';
+    document.getElementById('out-main').textContent = '+' + fmt(val * 0.012 - oldTax) + '/yr';
+    document.getElementById('r1-l').textContent = 'Current Tax Bill (~1.2%)';
+    document.getElementById('r1-v').textContent = fmt(oldTax) + ' / yr';
+    document.getElementById('r2-l').textContent = 'If Primary Residence Claimed';
+    document.getElementById('r2-v').textContent = fmt(newTax) + ' / yr';
+    document.getElementById('note').textContent = `Illustrative estimate only (jump is ${fmt(jump)}/yr with primary-residence filing vs. full reassessment if kept as a rental). Consult a CA tax/estate advisor.`;
+  }
+}
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  mode = t.dataset.mode;
+  update();
+}));
+['val', 'inc', 'debt'].forEach(id => document.getElementById(id).addEventListener('input', update));
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const m = document.getElementById('gate-msg');
+  m.style.display = 'block';
+  m.textContent = `Demo mode only: no email sent or stored for ${em}.`;
+});
+update();
+</script>
+</body>
+</html>

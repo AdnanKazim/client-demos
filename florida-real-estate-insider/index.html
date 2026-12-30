@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Florida Downsizing Net-Proceeds Calculator — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f2f5f9; color: #0c0f24; font-family: 'Manrope', 'Roboto', sans-serif; }
+  :root { --navy: #0c0f24; --blue: #0878b9; --deep: #082f49; --border: #d8e1ea; --muted: #526275; }
+  .concept-bar { background: var(--navy); color: #eef4f8; font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid var(--blue); line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { height: 40px; width: auto; max-width: 110px; border-radius: 6px; object-fit: cover; display: block; border: 1px solid var(--border); }
+  .brand strong { display: block; font-size: 15px; }
+  .brand small { font-size: 11px; color: var(--muted); }
+  .pill { font-size: 11px; font-weight: 700; color: var(--deep); background: #e0f2fe; border: 1px solid #bae6fd; padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 26px 0 18px; }
+  h1 { margin: 0 0 8px; font-size: clamp(27px, 4vw, 40px); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
+  h1 span { color: var(--blue); }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; padding-bottom: 36px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; min-width: 0; box-shadow: 0 8px 24px rgba(12,15,36,0.06); }
+  .card h2 { margin: 0 0 14px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--deep); font-weight: 800; }
+  .ctrl { margin-bottom: 15px; }
+  .ctrl-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; gap: 10px; }
+  .ctrl-top span:last-child { color: var(--blue); }
+  input[type="range"] { width: 100%; accent-color: var(--blue); min-height: 30px; cursor: pointer; }
+  .side { background: linear-gradient(155deg, var(--navy) 0%, var(--deep) 100%); color: #fff; border: none; }
+  .side h2 { color: #7dd3fc; }
+  .hero-out { background: rgba(8,120,185,0.22); border: 1px solid rgba(125,211,252,0.4); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .hero-out span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #bae6fd; font-weight: 700; display: block; margin-bottom: 4px; }
+  .hero-out strong { font-size: clamp(28px, 4vw, 38px); font-weight: 800; }
+  .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px; gap: 10px; }
+  .row strong { color: #e0f2fe; }
+  .warn-box { margin: 12px 0; padding: 11px 13px; border-radius: 10px; background: rgba(255,255,255,0.08); font-size: 12px; color: #dbeafe; line-height: 1.45; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .gate input { flex: 1 1 170px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff; font-family: inherit; font-size: 14px; }
+  .gate button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: #38bdf8; color: var(--navy); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 8px; font-size: 12px; color: #7dd3fc; font-weight: 600; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate { flex-direction: column; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for Florida Real Estate Insider — not affiliated with or endorsed by Florida Real Estate Insider.</div>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="Florida Real Estate Insider (concept reference)">
+      <div><strong>Florida Real Estate Insider</strong><small>Downsizing Walk-Away Concept</small></div>
+    </div>
+    <span class="pill">Net-Proceeds Calculator · Demo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>What Is <span>Actually Left Over</span> After Downsizing in Florida?</h1>
+    <p>Plug in your current home sale price, payoff, selling costs, and next purchase to avoid closing-day surprises on cash left in the bank.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Downsizing Numbers</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Current Home Sale Price</span><span id="v-sale">$800,000</span></div>
+        <input type="range" id="sale" min="300000" max="2000000" step="25000" value="800000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Remaining Mortgage Payoff</span><span id="v-loan">$140,000</span></div>
+        <input type="range" id="loan" min="0" max="900000" step="10000" value="140000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Selling Costs (Comm. + Title + Stamps)</span><span id="v-cost">7.2%</span></div>
+        <input type="range" id="cost" min="4.0" max="10.0" step="0.2" value="7.2">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Downsized Home Price (Cash)</span><span id="v-next">$475,000</span></div>
+        <input type="range" id="next" min="200000" max="1200000" step="15000" value="475000">
+      </div>
+      <div class="ctrl" style="margin-bottom:0;">
+        <div class="ctrl-top"><span>Prep, Moving &amp; Closing Buffer</span><span id="v-buf">$24,000</span></div>
+        <input type="range" id="buf" min="5000" max="75000" step="1000" value="24000">
+      </div>
+    </div>
+
+    <aside class="card side">
+      <h2>Closing-Day Snapshot</h2>
+      <div class="hero-out">
+        <span>Cash Remaining After Move</span>
+        <strong id="out-left">$103,400</strong>
+      </div>
+      <div class="row"><span>Gross Equity (Sale − Payoff)</span><strong id="out-gross">$660,000</strong></div>
+      <div class="row"><span>Selling Costs + Doc Stamps</span><strong id="out-sell">-$57,600</strong></div>
+      <div class="row"><span>Replacement Purchase + Buffer</span><strong id="out-rep">-$499,000</strong></div>
+      <div class="warn-box" id="insight"></div>
+      <form id="gate-form">
+        <div style="font-size:12px;font-weight:700;">Email my downsizing worksheet (demo only)</div>
+        <div class="gate">
+          <input type="email" id="email" placeholder="name@email.com" required>
+          <button type="submit">Send Sheet</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for Florida Real Estate Insider — not affiliated with or endorsed by Florida Real Estate Insider.</footer>
+
+<script>
+const fmt = n => (n < 0 ? '-' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
+
+function update() {
+  const sale = +document.getElementById('sale').value;
+  const loan = +document.getElementById('loan').value;
+  const costPct = +document.getElementById('cost').value;
+  const next = +document.getElementById('next').value;
+  const buf = +document.getElementById('buf').value;
+
+  document.getElementById('v-sale').textContent = fmt(sale);
+  document.getElementById('v-loan').textContent = fmt(loan);
+  document.getElementById('v-cost').textContent = costPct.toFixed(1) + '%';
+  document.getElementById('v-next').textContent = fmt(next);
+  document.getElementById('v-buf').textContent = fmt(buf);
+
+  const gross = sale - loan;
+  const sellCost = sale * (costPct / 100);
+  const left = gross - sellCost - next - buf;
+
+  document.getElementById('out-left').textContent = fmt(left);
+  document.getElementById('out-gross').textContent = fmt(gross);
+  document.getElementById('out-sell').textContent = fmt(-sellCost);
+  document.getElementById('out-rep').textContent = fmt(-(next + buf));
+
+  const insight = document.getElementById('insight');
+  if (left < 0) {
+    insight.textContent = `Heads up: this move leaves a ${fmt(Math.abs(left))} gap unless you adjust the replacement price or finance part of the purchase.`;
+  } else if (left < 60000) {
+    insight.textContent = `Tight cushion: remember to reserve funds for Florida insurance deductibles, HOA initiation fees, and tax resets before committing.`;
+  } else {
+    insight.textContent = `Healthy liquidity: at 4% yield, ${fmt(left)} could generate roughly ${fmt(left * 0.04 / 12)}/mo toward insurance, taxes, and HOA dues.`;
+  }
+}
+
+['sale', 'loan', 'cost', 'next', 'buf'].forEach(id => document.getElementById(id).addEventListener('input', update));
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const m = document.getElementById('gate-msg');
+  m.style.display = 'block';
+  m.textContent = `Demo mode only: no email sent or stored for ${em}.`;
+});
+update();
+</script>
+</body>
+</html>

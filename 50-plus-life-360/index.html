@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>55+ Tiny Home &amp; Downsizing Monthly Budget Calculator — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f4f8f4; color: #16241a; font-family: 'Plus Jakarta Sans', sans-serif; }
+  :root { --green: #088828; --pine: #16241a; --red: #c8332b; --border: #cfe0d2; --muted: #4b6150; }
+  .concept-bar { background: var(--pine); color: #eef5ef; font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid var(--green); line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; display: block; border: 2px solid var(--green); }
+  .brand strong { font-size: 15px; display: block; }
+  .brand small { font-size: 11px; color: var(--muted); }
+  .pill { font-size: 11px; font-weight: 700; color: #05611c; background: #e3f5e7; border: 1px solid #9bd8a9; padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 26px 0 18px; }
+  h1 { margin: 0 0 8px; font-size: clamp(27px, 4vw, 40px); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
+  h1 span { color: var(--green); }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.5; }
+  .models { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+  .m-btn { min-height: 40px; padding: 0 13px; border-radius: 9px; border: 1.5px solid var(--border); background: #fff; color: var(--pine); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .m-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; padding-bottom: 36px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; min-width: 0; box-shadow: 0 8px 24px rgba(22,36,26,0.06); }
+  .card h2 { margin: 0 0 14px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); font-weight: 800; }
+  .ctrl { margin-bottom: 15px; }
+  .ctrl-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; gap: 10px; }
+  .ctrl-top span:last-child { color: var(--green); }
+  input[type="range"] { width: 100%; accent-color: var(--green); min-height: 30px; cursor: pointer; }
+  .side { background: var(--pine); color: #fff; border: none; }
+  .side h2 { color: #86efac; }
+  .kpi { background: rgba(8,136,40,0.22); border: 1px solid rgba(134,239,172,0.45); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .kpi span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #bbf7d0; display: block; margin-bottom: 4px; }
+  .kpi strong { font-size: clamp(28px, 4vw, 36px); font-weight: 800; }
+  .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px; gap: 10px; }
+  .row strong { color: #bbf7d0; }
+  .note { font-size: 12px; color: #c9d9cc; line-height: 1.45; margin: 12px 0; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate input { flex: 1 1 170px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); background: #223828; color: #fff; font-family: inherit; font-size: 14px; }
+  .gate button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: #22c55e; color: var(--pine); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 8px; font-size: 12px; color: #86efac; font-weight: 700; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate { flex-direction: column; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for 50 Plus Life 360 — not affiliated with or endorsed by 50 Plus Life 360.</div>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="50 Plus Life 360 logo (concept reference)">
+      <div><strong>50 Plus Life 360 Concept</strong><small>Downsizing Budget Planner</small></div>
+    </div>
+    <span class="pill">Tiny Home Calculator · Demo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>55+ Tiny Home &amp; <span>Downsizing Budget</span> Calculator</h1>
+    <p>Estimate total move-in cost—including setup, lot lease, utilities, and monthly savings compared to your current home—across park models, HUD homes, and pre-owned units.</p>
+  </section>
+
+  <div class="models" id="model-btns">
+    <button type="button" class="m-btn active" data-p="76000" data-s="12000">Custom Park Model ($76K)</button>
+    <button type="button" class="m-btn" data-p="59000" data-s="10000">Base Model (&lt;$60K)</button>
+    <button type="button" class="m-btn" data-p="98000" data-s="14000">HUD Manufactured (1–2BR)</button>
+    <button type="button" class="m-btn" data-p="68000" data-s="2500">Pre-Owned (On Lot)</button>
+  </div>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Tiny Living Numbers</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Home Purchase Price</span><span id="v-p">$76,000</span></div>
+        <input type="range" id="price" min="35000" max="175000" step="1000" value="76000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Delivery, Skirting &amp; Hookups</span><span id="v-s">$12,000</span></div>
+        <input type="range" id="setup" min="0" max="35000" step="500" value="12000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Monthly Lot Rent / HOA Fee</span><span id="v-lot">$550 / mo</span></div>
+        <input type="range" id="lot" min="200" max="1200" step="25" value="550">
+      </div>
+      <div class="ctrl" style="margin-bottom:0;">
+        <div class="ctrl-top"><span>Your Current Monthly Housing Cost</span><span id="v-cur">$2,150 / mo</span></div>
+        <input type="range" id="cur" min="800" max="4500" step="50" value="2150">
+      </div>
+    </div>
+
+    <aside class="card side">
+      <h2>Monthly Downsizing Snapshot</h2>
+      <div class="kpi">
+        <span>Estimated Monthly Savings (Paid Cash)</span>
+        <strong id="out-save">$1,330 / mo</strong>
+      </div>
+      <div class="row"><span>All-In Move-In Cash Needed</span><strong id="r-allin">$88,000</strong></div>
+      <div class="row"><span>Tiny Monthly Cost (Lot + Util. + Ins)</span><strong id="r-mo">$820 / mo</strong></div>
+      <div class="row"><span>Estimated Annual Cash Freed Up</span><strong id="r-yr">$15,960 / yr</strong></div>
+      <p class="note">Assumes cash purchase after selling/downsizing plus ~$270/mo est. utilities &amp; insurance. Confirm exact community rules, lease terms, and setup bids.</p>
+      <form id="gate-form">
+        <div style="font-size:12px;font-weight:700;margin-bottom:7px;">Email this downsizing plan (demo only)</div>
+        <div class="gate">
+          <input type="email" id="email" placeholder="you@email.com" required>
+          <button type="submit">Send Plan</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for 50 Plus Life 360 — not affiliated with or endorsed by 50 Plus Life 360.</footer>
+
+<script>
+const fmt = n => (n < 0 ? '-' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
+
+function update() {
+  const price = +document.getElementById('price').value;
+  const setup = +document.getElementById('setup').value;
+  const lot = +document.getElementById('lot').value;
+  const cur = +document.getElementById('cur').value;
+
+  document.getElementById('v-p').textContent = fmt(price);
+  document.getElementById('v-s').textContent = fmt(setup);
+  document.getElementById('v-lot').textContent = fmt(lot) + ' / mo';
+  document.getElementById('v-cur').textContent = fmt(cur) + ' / mo';
+
+  const tinyMo = lot + 270;
+  const saveMo = cur - tinyMo;
+  document.getElementById('out-save').textContent = fmt(saveMo) + ' / mo';
+  document.getElementById('r-allin').textContent = fmt(price + setup);
+  document.getElementById('r-mo').textContent = fmt(tinyMo) + ' / mo';
+  document.getElementById('r-yr').textContent = fmt(saveMo * 12) + ' / yr';
+}
+
+document.querySelectorAll('#model-btns .m-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#model-btns .m-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('price').value = b.dataset.p;
+  document.getElementById('setup').value = b.dataset.s;
+  update();
+}));
+['price', 'setup', 'lot', 'cur'].forEach(id => document.getElementById(id).addEventListener('input', update));
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const m = document.getElementById('gate-msg');
+  m.style.display = 'block';
+  m.textContent = `Demo mode only: no email sent or stored for ${em}.`;
+});
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Phoenix 55+ Community Side-by-Side Comparison Tool — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f7f6f2; color: #182848; font-family: 'Plus Jakarta Sans', sans-serif; }
+  :root { --navy: #182848; --gold: #9c7d3c; --border: #e1ddd2; --muted: #586070; }
+  .concept-bar { background: var(--navy); color: #f7f6f2; font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid var(--gold); line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; display: block; border: 2px solid var(--gold); }
+  .brand strong { font-size: 15px; display: block; }
+  .brand small { font-size: 11px; color: var(--muted); }
+  .pill { font-size: 11px; font-weight: 700; color: var(--navy); background: #f2ebdb; border: 1px solid #d9c79b; padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 26px 0 18px; }
+  h1 { margin: 0 0 8px; font-size: clamp(27px, 4vw, 40px); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
+  h1 span { color: var(--gold); }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.5; }
+  .pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .pick { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .pick label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+  .pick select { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1.5px solid var(--border); font-family: inherit; font-size: 14px; font-weight: 700; color: var(--navy); background: #faf9f6; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .cc { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 20px; min-width: 0; box-shadow: 0 8px 24px rgba(24,40,72,0.05); }
+  .cc.alt { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .cc h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
+  .cc .sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .cc.alt .sub { color: #b9c5dc; }
+  .row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; gap: 10px; }
+  .cc.alt .row { border-bottom-color: rgba(255,255,255,0.14); }
+  .row strong { font-weight: 800; }
+  .cc.alt .row strong { color: #e8cfa0; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .tag { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #f2ebdb; color: var(--navy); }
+  .cc.alt .tag { background: rgba(232,207,160,0.18); color: #f2e2c2; }
+  .gate-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; flex: 1 1 320px; min-width: 0; }
+  .gate input { flex: 1 1 180px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1.5px solid var(--border); font-family: inherit; font-size: 14px; }
+  .gate button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: var(--navy); color: #fff; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .gate-msg { width: 100%; display: none; font-size: 12px; color: var(--gold); font-weight: 700; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .pickers, .cols { grid-template-columns: 1fr; }
+    .gate { flex-direction: column; width: 100%; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for Arizona Living — not affiliated with or endorsed by Arizona Living.</div>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="Arizona Living logo (concept reference)">
+      <div><strong>Arizona Living Concept</strong><small>Phoenix 55+ Comparison Planner</small></div>
+    </div>
+    <span class="pill">Side-by-Side Tool · Demo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Compare Phoenix <span>55+ Communities</span> Side by Side</h1>
+    <p>Weigh typical home prices, HOA dues, lifestyle vibe, and East vs. West Valley tradeoffs across top Phoenix active-adult communities.</p>
+  </section>
+
+  <section class="pickers">
+    <div class="pick"><label for="sel-a">Community A</label><select id="sel-a"></select></div>
+    <div class="pick"><label for="sel-b">Community B</label><select id="sel-b"></select></div>
+  </section>
+
+  <section class="cols" id="cols"></section>
+
+  <section class="gate-card">
+    <div>
+      <strong style="font-size:15px;display:block;">Email my side-by-side comparison (demo only)</strong>
+      <span style="font-size:12px;color:var(--muted);">Illustrative community ranges for planning before touring.</span>
+    </div>
+    <form id="gate-form" class="gate">
+      <input type="email" id="email" placeholder="you@email.com" required>
+      <button type="submit">Send Sheet</button>
+      <div class="gate-msg" id="gate-msg"></div>
+    </form>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for Arizona Living — not affiliated with or endorsed by Arizona Living.</footer>
+
+<script>
+const COMMS = [
+  { name: 'Victory at Verrado', side: 'West Valley (Buckeye)', price: '$540K – $850K', hoa: '~$360 / mo', airport: '40–45 min', vibe: 'Elevated desert golf, resort club, newer homes', tags: ['White Tank Views', 'Golf', 'Newer Club'] },
+  { name: 'Trilogy at Verde River', side: 'Northeast Valley (Rio Verde)', price: '$675K – $1.3M+', hoa: '~$420 / mo', airport: '45–50 min', vibe: 'Luxury boutique resort with dramatic mountain backdrop', tags: ['Boutique Resort', 'Dining', 'Views'] },
+  { name: 'Sun City West', side: 'West Valley', price: '$320K – $560K', hoa: '~$140 / mo*', airport: '35–40 min', vibe: 'Classic value, vast recreation centers, established trees', tags: ['Value', 'Rec Centers', 'Golf'] },
+  { name: 'Trilogy at Encanterra', side: 'East Valley (San Tan)', price: '$510K – $820K', hoa: '~$385 / mo', airport: '40 min', vibe: 'Social East Valley resort feel with dining & spa', tags: ['Social Club', 'All-Ages Mix', 'East Valley'] },
+  { name: 'PebbleCreek', side: 'West Valley (Goodyear)', price: '$450K – $780K', hoa: '~$260 / mo', airport: '30 min', vibe: 'Active pickleball, arts, and convenient I-10 access', tags: ['Pickleball', 'Near Airport', 'Established'] }
+];
+
+const selA = document.getElementById('sel-a');
+const selB = document.getElementById('sel-b');
+COMMS.forEach((c, i) => {
+  selA.innerHTML += `<option value="${i}" ${i===0?'selected':''}>${c.name}</option>`;
+  selB.innerHTML += `<option value="${i}" ${i===1?'selected':''}>${c.name}</option>`;
+});
+
+function render() {
+  const a = COMMS[+selA.value], b = COMMS[+selB.value];
+  const card = (c, cls) => `
+    <div class="cc ${cls}">
+      <h2>${c.name}</h2>
+      <div class="sub">${c.side}</div>
+      <div class="row"><span>Typical Price Range</span><strong>${c.price}</strong></div>
+      <div class="row"><span>Est. Monthly HOA / Dues</span><strong>${c.hoa}</strong></div>
+      <div class="row"><span>Sky Harbor Drive</span><strong>${c.airport}</strong></div>
+      <div class="row" style="border:none;"><span>Community Vibe</span><strong style="text-align:right;max-width:58%;">${c.vibe}</strong></div>
+      <div class="tags">${c.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    </div>`;
+  document.getElementById('cols').innerHTML = card(a, '') + card(b, 'alt');
+}
+selA.addEventListener('change', render);
+selB.addEventListener('change', render);
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const m = document.getElementById('gate-msg');
+  m.style.display = 'block';
+  m.textContent = `Demo mode only: no email sent or stored for ${em}.`;
+});
+render();
+</script>
+</body>
+</html>

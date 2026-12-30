@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>St. Augustine Neighborhood Budget Matcher — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f2f7fa; color: #14263b; font-family: 'Open Sans', sans-serif; }
+  :root { --navy: #14263b; --blue: #2ea3f2; --teal: #13a48e; --red: #d22f25; --border: #d5e2ec; --muted: #506276; }
+  .concept-bar { background: #0e1a29; color: #edf4f8; font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid var(--teal); line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { background: var(--navy); padding: 12px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 11px; color: #fff; }
+  .brand img { height: 42px; width: auto; display: block; border-radius: 6px; }
+  .brand strong { font-family: 'Poppins', sans-serif; font-size: 15px; display: block; }
+  .brand small { font-size: 11px; color: #b7cede; }
+  .pill { font-size: 11px; font-weight: 700; color: #fff; background: rgba(19,164,142,0.28); border: 1px solid #13a48e; padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 26px 0 18px; }
+  h1 { margin: 0 0 8px; font-family: 'Poppins', sans-serif; font-size: clamp(27px, 4vw, 40px); font-weight: 800; line-height: 1.12; }
+  h1 span { color: var(--blue); }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.5; }
+  .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 20px; box-shadow: 0 8px 22px rgba(20,38,59,0.05); }
+  .ctrl-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; gap: 8px; }
+  .ctrl-top span:last-child { color: var(--blue); }
+  input[type="range"] { width: 100%; accent-color: var(--blue); min-height: 30px; cursor: pointer; }
+  .chips { display: flex; gap: 7px; flex-wrap: wrap; }
+  .chip { min-height: 40px; padding: 0 12px; border-radius: 9px; border: 1.5px solid var(--border); background: #f8fbfd; color: var(--navy); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .nc { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 18px; min-width: 0; }
+  .nc.top { border-color: var(--blue); box-shadow: 0 10px 26px rgba(46,163,242,0.14); }
+  .badge { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; margin-bottom: 8px; }
+  .nc.top .badge { background: var(--blue); color: #fff; }
+  .nc h3 { margin: 0 0 4px; font-family: 'Poppins', sans-serif; font-size: 17px; }
+  .nc .price { font-size: 20px; font-weight: 800; color: var(--teal); margin-bottom: 8px; }
+  .nc p { margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .meta { font-size: 12px; color: var(--navy); font-weight: 600; display: flex; justify-content: space-between; border-top: 1px solid #ecf2f7; padding-top: 8px; gap: 6px; }
+  .gate-card { background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 34px; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; flex: 1 1 320px; min-width: 0; }
+  .gate input { flex: 1 1 180px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); background: #213750; color: #fff; font-family: inherit; font-size: 14px; }
+  .gate button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: var(--teal); color: #fff; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .gate-msg { width: 100%; display: none; font-size: 12px; color: #7dd3fc; font-weight: 600; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .controls, .cards { grid-template-columns: 1fr; }
+    .gate { flex-direction: column; width: 100%; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for LIVING IN ST AUGUSTINE — not affiliated with or endorsed by LIVING IN ST AUGUSTINE.</div>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="Living in St. Augustine logo (concept reference)">
+      <div><strong>Living in St. Augustine</strong><small>Relocation Matcher Concept</small></div>
+    </div>
+    <span class="pill">Neighborhood Matcher · Demo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Match Your <span>St. Augustine</span> Neighborhood by Budget &amp; Vibe</h1>
+    <p>Compare illustrative price points, beach proximity, and lifestyle fit from West Augustine to St. Augustine Beach and Vilano Beach.</p>
+  </section>
+
+  <section class="controls">
+    <div>
+      <div class="ctrl-top"><span>Target Home Budget</span><span id="v-bud">$480,000</span></div>
+      <input type="range" id="bud" min="250000" max="900000" step="15000" value="480000">
+    </div>
+    <div>
+      <div class="ctrl-top"><span>Lifestyle Priority</span></div>
+      <div class="chips" id="vibe-btns">
+        <button type="button" class="chip active" data-v="value">Value &amp; Lots</button>
+        <button type="button" class="chip" data-v="beach">Beach Access</button>
+        <button type="button" class="chip" data-v="newer">New Builds</button>
+      </div>
+    </div>
+    <div>
+      <div class="ctrl-top"><span>HOA Preference</span></div>
+      <div class="chips" id="hoa-btns">
+        <button type="button" class="chip active" data-h="any">Any</button>
+        <button type="button" class="chip" data-h="low">Low / No HOA</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cards" id="cards"></section>
+
+  <section class="gate-card">
+    <div style="min-width:0;">
+      <strong style="font-family:'Poppins',sans-serif;font-size:17px;display:block;">Email my St. Augustine match list (demo only)</strong>
+      <span style="font-size:12px;color:#b7cede;">Saves a sample breakdown for relocation planning.</span>
+    </div>
+    <form id="gate-form" class="gate">
+      <input type="email" id="email" placeholder="you@email.com" required>
+      <button type="submit">Send Matches</button>
+      <div class="gate-msg" id="gate-msg"></div>
+    </form>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for LIVING IN ST AUGUSTINE — not affiliated with or endorsed by LIVING IN ST AUGUSTINE.</footer>
+
+<script>
+const AREAS = [
+  { name: 'West Augustine', med: 290000, vibe: 'value', hoa: 'low', beach: '12–15 min', desc: 'Lowest entry point near historic downtown with older bungalows and infill opportunities.' },
+  { name: 'World Golf Village', med: 465000, vibe: 'newer', hoa: 'med', beach: '22 min', desc: 'Master-planned communities, newer homes, schools, and easy I-95 access north to Jacksonville.' },
+  { name: 'St. Augustine South', med: 410000, vibe: 'value', hoa: 'low', beach: '10 min', desc: 'Established Intracoastal pocket with larger lots and generally no mandatory HOA fees.' },
+  { name: 'St. Augustine Beach', med: 617500, vibe: 'beach', hoa: 'low', beach: '2–5 min', desc: 'Walkable coastal living along Anastasia Island with strong long-term buyer demand.' },
+  { name: 'Vilano Beach', med: 750000, vibe: 'beach', hoa: 'low', beach: '1–4 min', desc: 'Quiet barrier-island strip north of the inlet with ocean-to-river views and boutique feel.' },
+  { name: 'Nocatee Area', med: 640000, vibe: 'newer', hoa: 'med', beach: '15 min', desc: 'Amenity-rich newer construction corridor balancing beach trips and Jacksonville commutes.' }
+];
+let vibe = 'value', hoaPref = 'any';
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+function render() {
+  const bud = +document.getElementById('bud').value;
+  document.getElementById('v-bud').textContent = fmt(bud);
+
+  const scored = AREAS
+    .filter(a => hoaPref === 'any' || a.hoa === 'low')
+    .map(a => {
+      const priceDiff = Math.abs(bud - a.med);
+      const fit = Math.max(25, Math.min(99, Math.round(100 - (priceDiff / 6000) + (a.vibe === vibe ? 18 : 0) + (a.med <= bud ? 8 : -6))));
+      return { ...a, fit };
+    })
+    .sort((a, b) => b.fit - a.fit)
+    .slice(0, 3);
+
+  document.getElementById('cards').innerHTML = scored.map((a, i) => `
+    <div class="nc ${i === 0 ? 'top' : ''}">
+      <span class="badge">${i === 0 ? 'Top Match' : 'Alternative'} · ${a.fit}% Fit</span>
+      <h3>${a.name}</h3>
+      <div class="price">~${fmt(a.med)}</div>
+      <p>${a.desc}</p>
+      <div class="meta"><span>Beach: ${a.beach}</span><span>${a.hoa === 'low' ? 'Low/No HOA' : 'CDD/HOA'}</span></div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('bud').addEventListener('input', render);
+document.querySelectorAll('#vibe-btns .chip').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#vibe-btns .chip').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); vibe = b.dataset.v; render();
+}));
+document.querySelectorAll('#hoa-btns .chip').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#hoa-btns .chip').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); hoaPref = b.dataset.h; render();
+}));
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const m = document.getElementById('gate-msg');
+  m.style.display = 'block';
+  m.textContent = `Demo mode only: no email sent or stored for ${em}.`;
+});
+render();
+</script>
+</body>
+</html>

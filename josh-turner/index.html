@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Takeoff &amp; Estimating Time-Savings Calculator — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f8f7f5; color: #0c1a33; font-family: 'Sora', -apple-system, sans-serif; }
+  :root { --orange: #ff590d; --ink: #0c1a33; --slate: #3a4459; --border: #d5d9e1; --mono: 'IBM Plex Mono', monospace; }
+  .concept-bar { background: var(--ink); color: #f8f7f5; font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid var(--orange); line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: block; border: 2px solid var(--orange); }
+  .brand strong { display: block; font-size: 15px; }
+  .brand small { font-family: var(--mono); font-size: 11px; color: var(--slate); }
+  .pill { font-family: var(--mono); font-size: 11px; font-weight: 700; color: #ad4d12; background: #fff1eb; border: 1px solid #ffbfa1; padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 26px 0 18px; }
+  h1 { margin: 0 0 8px; font-size: clamp(27px, 4vw, 40px); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
+  h1 span { color: var(--orange); }
+  .hero p { margin: 0; max-width: 680px; color: var(--slate); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; padding-bottom: 36px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; min-width: 0; box-shadow: 0 8px 24px rgba(12,26,51,0.05); }
+  .card h2 { margin: 0 0 14px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate); }
+  .ctrl { margin-bottom: 16px; }
+  .ctrl-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; gap: 10px; }
+  .val { font-family: var(--mono); font-weight: 700; color: var(--orange); }
+  input[type="range"] { width: 100%; accent-color: var(--orange); min-height: 30px; cursor: pointer; }
+  .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .t-btn { min-height: 44px; border: 1.5px solid var(--border); background: #f8f7f5; color: var(--ink); border-radius: 9px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .t-btn.active { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+  .dark { background: var(--ink); color: #fff; border: none; }
+  .dark h2 { color: #ff9d70; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 14px; min-width: 0; }
+  .kpi span { display: block; font-size: 11px; color: #b7c2d6; margin-bottom: 4px; }
+  .kpi strong { font-family: var(--mono); font-size: clamp(20px, 2.8vw, 26px); color: #fff; }
+  .kpi.hi strong { color: #ff7433; }
+  .bar-row { margin-bottom: 12px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; color: #d4dbe8; }
+  .track { height: 11px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .gate input { flex: 1 1 170px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff; font-family: inherit; font-size: 14px; }
+  .gate button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: var(--orange); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 8px; font-size: 12px; color: #ff9d70; font-weight: 600; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--slate); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid, .kpi-grid, .tiers { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate { flex-direction: column; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for Josh Turner — not affiliated with or endorsed by Josh Turner.</div>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="Josh Turner / ContractorOS avatar (concept reference)">
+      <div><strong>ContractorOS Concept</strong><small>AI Estimating ROI Planner</small></div>
+    </div>
+    <span class="pill">TAKEOFF ROI · DEMO</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>How Much Bid Time Does an <span>AI Takeoff Workflow</span> Save?</h1>
+    <p>Model monthly bids, hours per manual takeoff, and estimator hourly cost to see annual hours reclaimed and extra bid capacity before building AI agents.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>// Estimating Inputs</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Bids Estimated Per Month</span><span class="val" id="v-bids">14 bids</span></div>
+        <input type="range" id="bids" min="3" max="50" step="1" value="14">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Hours Per Manual Takeoff + Scope</span><span class="val" id="v-hrs">6.5 hrs</span></div>
+        <input type="range" id="hrs" min="1.5" max="20" step="0.5" value="6.5">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Blended Estimator Hourly Cost</span><span class="val" id="v-rate">$85 / hr</span></div>
+        <input type="range" id="rate" min="40" max="185" step="5" value="85">
+      </div>
+      <div class="ctrl" style="margin-bottom:0;">
+        <div class="ctrl-top"><span>AI Workflow Depth</span><span class="val" id="v-mode">42% faster</span></div>
+        <div class="tiers" id="tier-btns">
+          <button type="button" class="t-btn" data-cut="0.28">Prompt Helpers</button>
+          <button type="button" class="t-btn active" data-cut="0.42">Scoped Agents</button>
+          <button type="button" class="t-btn" data-cut="0.55">Full Pipeline</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card dark">
+      <h2>// Annual Impact Estimate</h2>
+      <div class="kpi-grid">
+        <div class="kpi hi"><span>Annual Hours Saved</span><strong id="out-hrs">459 hrs</strong></div>
+        <div class="kpi"><span>Annual Cost Reclaimed</span><strong id="out-dol">$39,015</strong></div>
+        <div class="kpi"><span>Extra Bids / Yr Capacity</span><strong id="out-extra">+71 bids</strong></div>
+        <div class="kpi"><span>Monthly Savings</span><strong id="out-mo">$3,251</strong></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span>Manual Takeoff Hours / Mo</span><span class="mono" id="b-man-lbl">91 hrs</span></div>
+        <div class="track"><div class="fill" style="width:100%;background:#64748b;"></div></div>
+      </div>
+      <div class="bar-row" style="margin-bottom:16px;">
+        <div class="bar-meta"><span>AI-Assisted + QA Review / Mo</span><span class="mono" id="b-ai-lbl" style="color:#ff9d70">53 hrs</span></div>
+        <div class="track"><div class="fill" id="b-ai" style="width:58%;background:#ff590d;"></div></div>
+      </div>
+      <form id="gate-form">
+        <div style="font-size:12px;font-weight:700;">Email this ROI summary (demo only)</div>
+        <div class="gate">
+          <input type="email" id="email" placeholder="estimator@company.com" required>
+          <button type="submit">Send ROI</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for Josh Turner — not affiliated with or endorsed by Josh Turner.</footer>
+
+<script>
+let cut = 0.42;
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+function update() {
+  const bids = +document.getElementById('bids').value;
+  const hrs = +document.getElementById('hrs').value;
+  const rate = +document.getElementById('rate').value;
+
+  document.getElementById('v-bids').textContent = bids + ' bids';
+  document.getElementById('v-hrs').textContent = hrs.toFixed(1) + ' hrs';
+  document.getElementById('v-rate').textContent = fmt(rate) + ' / hr';
+  document.getElementById('v-mode').textContent = Math.round(cut * 100) + '% faster';
+
+  const manMo = bids * hrs;
+  const aiMo = manMo * (1 - cut);
+  const saveYr = (manMo - aiMo) * 12;
+  const saveDol = saveYr * rate;
+  const extraBids = Math.floor(saveYr / Math.max(1, hrs * (1 - cut)));
+
+  document.getElementById('out-hrs').textContent = Math.round(saveYr).toLocaleString() + ' hrs';
+  document.getElementById('out-dol').textContent = fmt(saveDol);
+  document.getElementById('out-extra').textContent = '+' + extraBids + ' bids';
+  document.getElementById('out-mo').textContent = fmt(saveDol / 12);
+  document.getElementById('b-man-lbl').textContent = Math.round(manMo) + ' hrs';
+  document.getElementById('b-ai-lbl').textContent = Math.round(aiMo) + ' hrs';
+  document.getElementById('b-ai').style.width = Math.round((1 - cut) * 100) + '%';
+}
+
+document.querySelectorAll('#tier-btns .t-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#tier-btns .t-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  cut = +b.dataset.cut;
+  update();
+}));
+['bids', 'hrs', 'rate'].forEach(id => document.getElementById(id).addEventListener('input', update));
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const m = document.getElementById('gate-msg');
+  m.style.display = 'block';
+  m.textContent = `Demo mode only: no email sent or stored for ${em}.`;
+});
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Plan-Reading &amp; Takeoff Readiness Scorecard — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f8f7f2; color: #16181d; font-family: 'Open Sans', sans-serif; }
+  :root { --yellow: #f8c808; --ink: #16181d; --muted: #565d68; --border: #e1dfd6; }
+  .concept-bar { background: var(--ink); color: #f8f7f2; font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid var(--yellow); line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { height: 42px; width: 42px; object-fit: contain; display: block; }
+  .brand strong { font-family: 'Oswald', sans-serif; font-size: 18px; letter-spacing: 0.03em; text-transform: uppercase; display: block; }
+  .brand small { font-size: 11px; color: var(--muted); }
+  .pill { font-size: 11px; font-weight: 700; color: var(--ink); background: #fef3c7; border: 1px solid #f8c808; padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 26px 0 18px; }
+  h1 { margin: 0 0 8px; font-family: 'Oswald', sans-serif; font-size: clamp(30px, 4.4vw, 44px); text-transform: uppercase; line-height: 1.06; letter-spacing: 0.01em; }
+  h1 mark { background: var(--yellow); color: var(--ink); padding: 0 6px; }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 20px; padding-bottom: 36px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; min-width: 0; box-shadow: 0 8px 24px rgba(22,24,29,0.05); }
+  .q-block { padding: 14px 0; border-bottom: 1px solid #efede5; }
+  .q-block:last-child { border-bottom: none; padding-bottom: 0; }
+  .q-title { font-weight: 700; font-size: 14px; margin-bottom: 9px; }
+  .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .opt { min-height: 44px; padding: 8px; border-radius: 9px; border: 1.5px solid var(--border); background: #faf9f5; color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .opt.active { background: var(--ink); border-color: var(--ink); color: var(--yellow); }
+  .side { background: var(--ink); color: #fff; border: none; position: sticky; top: 16px; }
+  .score-ring { background: rgba(248,200,8,0.14); border: 1.5px solid rgba(248,200,8,0.5); border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 14px; }
+  .score-ring span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--yellow); font-weight: 700; }
+  .score-ring strong { display: block; font-family: 'Oswald', sans-serif; font-size: 48px; line-height: 1.05; margin: 4px 0; }
+  .score-ring small { font-size: 13px; color: #e5e7eb; }
+  .meter { width: 100%; height: 10px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .meter-fill { height: 100%; background: var(--yellow); transition: width 0.25s; }
+  .focus { font-size: 13px; color: #d6dae0; line-height: 1.5; margin-bottom: 14px; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate input { flex: 1 1 160px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22); background: #262932; color: #fff; font-family: inherit; font-size: 14px; }
+  .gate button { min-height: 44px; padding: 0 16px; border-radius: 8px; border: none; background: var(--yellow); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 8px; font-size: 12px; color: var(--yellow); font-weight: 600; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid, .opts { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .side { position: static; }
+    .gate { flex-direction: column; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for Learn About Construction — not affiliated with or endorsed by Learn About Construction.</div>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="Learn About Construction logo (concept reference)">
+      <div><strong>Learn About Construction</strong><small>Blueprint &amp; Takeoff Concept</small></div>
+    </div>
+    <span class="pill">Readiness Scorecard · Demo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Check Your <mark>Plan-Reading &amp; Takeoff</mark> Readiness</h1>
+    <p>Rate your comfort across five core commercial estimating skills to spot which drawing sets or QA checks to study next.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card" id="quiz"></div>
+    <aside class="card side">
+      <div class="score-ring">
+        <span>Readiness Score</span>
+        <strong id="score">60 / 100</strong>
+        <small id="level">Jobsite-Ready Apprentice</small>
+      </div>
+      <div class="meter"><div class="meter-fill" id="meter-fill" style="width:60%"></div></div>
+      <div class="focus" id="focus-text"></div>
+      <form id="gate-form">
+        <div style="font-size:12px;font-weight:700;margin-bottom:7px;">Email my custom study checklist (demo only)</div>
+        <div class="gate">
+          <input type="email" id="email" placeholder="name@company.com" required>
+          <button type="submit">Send Guide</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for Learn About Construction — not affiliated with or endorsed by Learn About Construction.</footer>
+
+<script>
+const QS = [
+  { t: '1. Navigating Architectural vs. Structural & MEP sheets', tip: 'Review drawing index order and cross-referencing callouts first.' },
+  { t: '2. Reading Finish Schedules & Wall Type tags accurately', tip: 'Practice pulling counts from Finish Schedules before measuring floor area.' },
+  { t: '3. Spotting reflected ceiling & detail section conflicts', tip: 'Walk through RCP and section view conflicts to avoid missed scope.' },
+  { t: '4. Writing tight RFIs for missing specs or addenda', tip: 'Document ambiguous notes into clean, specific RFIs before bid day.' },
+  { t: '5. QA-checking AI takeoff outputs against real drawings', tip: 'Spot-check automated quantities against door/window schedules and scale bars.' }
+];
+const vals = [12, 12, 12, 12, 12];
+const labels = ['Learning (4)', 'Solid (12)', 'Confident (20)'];
+const scores = [4, 12, 20];
+
+function renderQuiz() {
+  document.getElementById('quiz').innerHTML = QS.map((q, qi) => `
+    <div class="q-block">
+      <div class="q-title">${q.t}</div>
+      <div class="opts">
+        ${scores.map((sc, oi) => `<button type="button" class="opt ${vals[qi]===sc?'active':''}" data-q="${qi}" data-s="${sc}">${labels[oi]}</button>`).join('')}
+      </div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.opt').forEach(btn => btn.addEventListener('click', () => {
+    vals[+btn.dataset.q] = +btn.dataset.s;
+    renderQuiz();
+    calc();
+  }));
+}
+
+function calc() {
+  const total = vals.reduce((a, b) => a + b, 0);
+  document.getElementById('score').textContent = `${total} / 100`;
+  document.getElementById('meter-fill').style.width = total + '%';
+  const lvl = total >= 82 ? 'Bid-Day Lead Ready' : total >= 55 ? 'Growing Estimator' : 'Foundation Stage';
+  document.getElementById('level').textContent = lvl;
+  const minIdx = vals.indexOf(Math.min(...vals));
+  document.getElementById('focus-text').textContent = `Biggest quick win: ${QS[minIdx].tip}`;
+}
+
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const m = document.getElementById('gate-msg');
+  m.style.display = 'block';
+  m.textContent = `Demo mode only: no email sent or stored for ${em}.`;
+});
+renderQuiz();
+calc();
+</script>
+</body>
+</html>

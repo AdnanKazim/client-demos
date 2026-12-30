@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Parrish New-Build True Monthly Payment Estimator — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f3f1ec; color: #171916; font-family: 'Inter', sans-serif; }
+  :root { --green: #183c31; --deep: #10251e; --sand: #ead7ad; --brass: #b9975f; --border: #ddd6c7; --muted: #565d58; }
+  .concept-bar { background: var(--deep); color: var(--sand); font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid var(--brass); line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+  header { background: var(--green); padding: 12px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; }
+  .brand img { height: 44px; width: auto; display: block; }
+  .brand strong { font-family: 'Raleway', sans-serif; font-size: 15px; display: block; }
+  .brand small { font-size: 11px; color: var(--sand); }
+  .pill { font-size: 11px; font-weight: 700; color: var(--sand); border: 1px solid rgba(234,215,173,0.55); padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 26px 0 18px; }
+  h1 { margin: 0 0 8px; font-family: 'Raleway', sans-serif; font-size: clamp(27px, 4vw, 40px); font-weight: 800; line-height: 1.12; color: var(--deep); }
+  h1 span { color: var(--brass); }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; padding-bottom: 36px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; min-width: 0; box-shadow: 0 8px 24px rgba(16,37,30,0.06); }
+  .card h2 { margin: 0 0 14px; font-family: 'Raleway', sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .p-btn { min-height: 40px; padding: 0 13px; border-radius: 9px; border: 1.5px solid var(--border); background: #faf8f4; color: var(--deep); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .p-btn.active { background: var(--green); border-color: var(--green); color: var(--sand); }
+  .ctrl { margin-bottom: 15px; }
+  .ctrl-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; gap: 10px; }
+  .ctrl-top span:last-child { color: var(--green); }
+  input[type="range"] { width: 100%; accent-color: var(--green); min-height: 30px; cursor: pointer; }
+  .side { background: var(--green); color: #fff; border: none; }
+  .side h2 { color: var(--sand); }
+  .kpi { background: rgba(234,215,173,0.14); border: 1px solid rgba(234,215,173,0.45); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .kpi span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sand); display: block; margin-bottom: 4px; }
+  .kpi strong { font-size: clamp(28px, 4vw, 36px); font-weight: 800; }
+  .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px; gap: 10px; }
+  .row strong { color: var(--sand); }
+  .note { font-size: 12px; color: #d5dfd9; line-height: 1.45; margin: 12px 0; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate input { flex: 1 1 170px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); background: var(--deep); color: #fff; font-family: inherit; font-size: 14px; }
+  .gate button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: var(--sand); color: var(--deep); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 8px; font-size: 12px; color: var(--sand); font-weight: 600; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate { flex-direction: column; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for Josh Bryan — not affiliated with or endorsed by Josh Bryan.</div>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="Josh Bryan logo (concept reference)">
+      <div><strong>Josh Bryan Concept</strong><small>Tampa Bay &amp; Parrish New Builds</small></div>
+    </div>
+    <span class="pill">True Payment Estimator · Demo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Parrish New-Build <span>True Monthly Payment</span> Estimator</h1>
+    <p>Factor in builder price cuts, CDD fees, HOA dues, taxes, and rate buydowns across popular Parrish and Lakewood Ranch new-construction communities.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Community Presets &amp; Inputs</h2>
+      <div class="presets" id="presets">
+        <button type="button" class="p-btn active" data-p="489990" data-cdd="2600" data-hoa="145" data-rate="5.25">Seaire (Perry Homes)</button>
+        <button type="button" class="p-btn" data-p="299000" data-cdd="1800" data-hoa="95" data-rate="5.5">Deer Park (Starter)</button>
+        <button type="button" class="p-btn" data-p="615000" data-cdd="3100" data-hoa="265" data-rate="5.75">Lakewood Ranch</button>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Home Price (After Price Cut)</span><span id="v-price">$489,990</span></div>
+        <input type="range" id="price" min="250000" max="950000" step="5000" value="489990">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Down Payment %</span><span id="v-down">10%</span></div>
+        <input type="range" id="down" min="3" max="35" step="1" value="10">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Builder Buydown / Interest Rate</span><span id="v-rate">5.25%</span></div>
+        <input type="range" id="rate" min="4.25" max="7.25" step="0.125" value="5.25">
+      </div>
+      <div class="ctrl" style="margin-bottom:0;">
+        <div class="ctrl-top"><span>Annual CDD Fee</span><span id="v-cdd">$2,600 / yr</span></div>
+        <input type="range" id="cdd" min="0" max="4800" step="100" value="2600">
+      </div>
+    </div>
+
+    <aside class="card side">
+      <h2>All-In Monthly Breakdown</h2>
+      <div class="kpi">
+        <span>Estimated Total Monthly Payment</span>
+        <strong id="out-tot">$3,520 / mo</strong>
+      </div>
+      <div class="row"><span>Principal &amp; Interest</span><strong id="r-pi">$2,435</strong></div>
+      <div class="row"><span>Property Tax (est. 1.05%)</span><strong id="r-tax">$429</strong></div>
+      <div class="row"><span>CDD Fee + HOA Dues</span><strong id="r-cdd">$362</strong></div>
+      <div class="row"><span>Est. New-Build Insurance</span><strong id="r-ins">$175</strong></div>
+      <p class="note">Illustrative estimate only (includes sample HOA by preset). Verify current builder incentives, exact CDD debt, and lender quotes.</p>
+      <form id="gate-form">
+        <div style="font-size:12px;font-weight:700;margin-bottom:7px;">Email this payment breakdown (demo only)</div>
+        <div class="gate">
+          <input type="email" id="email" placeholder="buyer@email.com" required>
+          <button type="submit">Send Sheet</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for Josh Bryan — not affiliated with or endorsed by Josh Bryan.</footer>
+
+<script>
+let hoaMo = 145;
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+function update() {
+  const price = +document.getElementById('price').value;
+  const downPct = +document.getElementById('down').value;
+  const rate = +document.getElementById('rate').value;
+  const cddYr = +document.getElementById('cdd').value;
+
+  document.getElementById('v-price').textContent = fmt(price);
+  document.getElementById('v-down').textContent = downPct + '%';
+  document.getElementById('v-rate').textContent = rate.toFixed(2) + '%';
+  document.getElementById('v-cdd').textContent = fmt(cddYr) + ' / yr';
+
+  const loan = price * (1 - downPct / 100);
+  const r = rate / 100 / 12;
+  const pi = loan * (r * Math.pow(1 + r, 360)) / (Math.pow(1 + r, 360) - 1);
+  const tax = (price * 0.0105) / 12;
+  const cddHoa = (cddYr / 12) + hoaMo;
+  const ins = Math.max(125, price * 0.0038 / 12);
+  const pmi = downPct < 20 ? (loan * 0.0045 / 12) : 0;
+  const tot = pi + tax + cddHoa + ins + pmi;
+
+  document.getElementById('out-tot').textContent = fmt(tot) + ' / mo';
+  document.getElementById('r-pi').textContent = fmt(pi);
+  document.getElementById('r-tax').textContent = fmt(tax);
+  document.getElementById('r-cdd').textContent = fmt(cddHoa);
+  document.getElementById('r-ins').textContent = fmt(ins + pmi) + (pmi > 0 ? ' (incl. PMI)' : '');
+}
+
+document.querySelectorAll('#presets .p-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#presets .p-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('price').value = b.dataset.p;
+  document.getElementById('cdd').value = b.dataset.cdd;
+  document.getElementById('rate').value = b.dataset.rate;
+  hoaMo = +b.dataset.hoa;
+  update();
+}));
+['price', 'down', 'rate', 'cdd'].forEach(id => document.getElementById(id).addEventListener('input', update));
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const m = document.getElementById('gate-msg');
+  m.style.display = 'block';
+  m.textContent = `Demo mode only: no email sent or stored for ${em}.`;
+});
+update();
+</script>
+</body>
+</html>

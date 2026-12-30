@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>SoCal New-Build Mello-Roos &amp; Monthly Cost Estimator — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700;800&family=Montserrat:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f2f4fa; color: #0b0070; font-family: 'Open Sans', sans-serif; }
+  :root { --blue: #3858e9; --dark: #0b0070; --tint: #e6eaf4; --border: #cfd7ec; --muted: #4b5578; }
+  .concept-bar { background: var(--dark); color: #eef2ff; font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid var(--blue); line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .head img { height: 38px; width: auto; max-width: 180px; display: block; }
+  .pill { font-size: 11px; font-weight: 700; color: var(--blue); background: var(--tint); border: 1px solid #b8c5ef; padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 26px 0 18px; }
+  h1 { margin: 0 0 8px; font-family: 'Kanit', sans-serif; font-size: clamp(28px, 4.2vw, 42px); font-weight: 800; line-height: 1.08; color: var(--dark); }
+  h1 span { color: var(--blue); }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.5; }
+  .cities { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+  .c-btn { min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1.5px solid var(--border); background: #fff; color: var(--dark); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .c-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; padding-bottom: 36px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; min-width: 0; box-shadow: 0 8px 24px rgba(11,0,112,0.06); }
+  .card h2 { margin: 0 0 14px; font-family: 'Montserrat', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); }
+  .ctrl { margin-bottom: 15px; }
+  .ctrl-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; gap: 10px; }
+  .ctrl-top span:last-child { color: var(--blue); }
+  input[type="range"] { width: 100%; accent-color: var(--blue); min-height: 30px; cursor: pointer; }
+  .side { background: linear-gradient(155deg, var(--dark) 0%, #1c2c9e 100%); color: #fff; border: none; }
+  .side h2 { color: #b8c9ff; }
+  .kpi { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .kpi span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #c7d5ff; display: block; margin-bottom: 4px; }
+  .kpi strong { font-family: 'Kanit', sans-serif; font-size: clamp(30px, 4vw, 38px); }
+  .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 13px; gap: 10px; }
+  .row strong { color: #dbe5ff; }
+  .note { font-size: 12px; color: #cfd8f5; line-height: 1.45; margin: 12px 0; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate input { flex: 1 1 170px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.24); background: rgba(255,255,255,0.1); color: #fff; font-family: inherit; font-size: 14px; }
+  .gate input::placeholder { color: #c7d5ff; }
+  .gate button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: #fff; color: var(--dark); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 8px; font-size: 12px; color: #dbe5ff; font-weight: 700; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate { flex-direction: column; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for SOUTHERN CALIFORNIA LIVING — not affiliated with or endorsed by SOUTHERN CALIFORNIA LIVING.</div>
+<header>
+  <div class="wrap head">
+    <img src="./logo.png" alt="Steven Vidal logo (concept reference)">
+    <span class="pill">Mello-Roos Cost Estimator · Demo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>SoCal New-Build <span>Mello-Roos &amp; Monthly</span> Estimator</h1>
+    <p>Compare base tax, Mello-Roos special assessments, HOA dues, and solar lease payments across Temecula, Menifee, Lake Elsinore, and Eastvale.</p>
+  </section>
+
+  <div class="cities" id="city-btns">
+    <button type="button" class="c-btn active" data-p="640000" data-mr="1.85" data-h="165">Temecula</button>
+    <button type="button" class="c-btn" data-p="585000" data-mr="1.95" data-h="125">Menifee</button>
+    <button type="button" class="c-btn" data-p="495000" data-mr="1.75" data-h="140">Lake Elsinore</button>
+    <button type="button" class="c-btn" data-p="1299000" data-mr="1.65" data-h="210">Eastvale</button>
+  </div>
+
+  <section class="grid">
+    <div class="card">
+      <h2>New-Build Assumptions</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Home Price</span><span id="v-p">$640,000</span></div>
+        <input type="range" id="price" min="400000" max="1500000" step="10000" value="640000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Effective Tax + Mello-Roos Rate</span><span id="v-mr">1.85%</span></div>
+        <input type="range" id="mr" min="1.15" max="2.45" step="0.05" value="1.85">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Down Payment %</span><span id="v-d">10%</span></div>
+        <input type="range" id="down" min="3.5" max="35" step="0.5" value="10">
+      </div>
+      <div class="ctrl" style="margin-bottom:0;">
+        <div class="ctrl-top"><span>Monthly Solar Lease / PPA</span><span id="v-sol">$140 / mo</span></div>
+        <input type="range" id="solar" min="0" max="320" step="10" value="140">
+      </div>
+    </div>
+
+    <aside class="card side">
+      <h2>Estimated All-In Payment</h2>
+      <div class="kpi">
+        <span>Total Monthly Housing Cost</span>
+        <strong id="out-tot">$4,960 / mo</strong>
+      </div>
+      <div class="row"><span>Principal &amp; Interest (6.25%)</span><strong id="r-pi">$3,546</strong></div>
+      <div class="row"><span>Base Tax + Mello-Roos</span><strong id="r-mr">$987</strong></div>
+      <div class="row"><span>HOA + Solar Lease</span><strong id="r-hs">$305</strong></div>
+      <div class="row"><span>Est. Insurance (+PMI if &lt;20%)</span><strong id="r-ip">$330</strong></div>
+      <p class="note">Illustrative figures for comparing communities. Confirm exact CFD/Mello-Roos bond amounts and solar disclosures directly on each tract.</p>
+      <form id="gate-form">
+        <div style="font-size:12px;font-weight:700;margin-bottom:7px;">Email this SoCal cost sheet (demo only)</div>
+        <div class="gate">
+          <input type="email" id="email" placeholder="buyer@email.com" required>
+          <button type="submit">Send Sheet</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for SOUTHERN CALIFORNIA LIVING — not affiliated with or endorsed by SOUTHERN CALIFORNIA LIVING.</footer>
+
+<script>
+let hoaMo = 165;
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+function update() {
+  const price = +document.getElementById('price').value;
+  const mrPct = +document.getElementById('mr').value;
+  const down = +document.getElementById('down').value;
+  const solar = +document.getElementById('solar').value;
+
+  document.getElementById('v-p').textContent = fmt(price);
+  document.getElementById('v-mr').textContent = mrPct.toFixed(2) + '%';
+  document.getElementById('v-d').textContent = down.toFixed(1).replace(/\.0$/, '') + '%';
+  document.getElementById('v-sol').textContent = fmt(solar) + ' / mo';
+
+  const loan = price * (1 - down / 100);
+  const r = 0.0625 / 12;
+  const pi = loan * (r * Math.pow(1 + r, 360)) / (Math.pow(1 + r, 360) - 1);
+  const taxMr = (price * mrPct / 100) / 12;
+  const insPmi = (price * 0.0024 / 12) + (down < 20 ? loan * 0.0042 / 12 : 0);
+  const tot = pi + taxMr + hoaMo + solar + insPmi;
+
+  document.getElementById('out-tot').textContent = fmt(tot) + ' / mo';
+  document.getElementById('r-pi').textContent = fmt(pi);
+  document.getElementById('r-mr').textContent = fmt(taxMr);
+  document.getElementById('r-hs').textContent = fmt(hoaMo + solar);
+  document.getElementById('r-ip').textContent = fmt(insPmi);
+}
+
+document.querySelectorAll('#city-btns .c-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#city-btns .c-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('price').value = b.dataset.p;
+  document.getElementById('mr').value = b.dataset.mr;
+  hoaMo = +b.dataset.h;
+  update();
+}));
+['price', 'mr', 'down', 'solar'].forEach(id => document.getElementById(id).addEventListener('input', update));
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const m = document.getElementById('gate-msg');
+  m.style.display = 'block';
+  m.textContent = `Demo mode only: no email sent or stored for ${em}.`;
+});
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Silicon Valley Condo vs. SFH Decision Calculator — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f5f3ee; color: #1a2a44; font-family: 'Inter', -apple-system, sans-serif; }
+  :root { --navy: #1a2a44; --cream: #f5f3ee; --gold: #c6a15b; --card: #ffffff; --muted: #58657a; --border: #dfd9cc; --warn: #b45309; --ok: #15803d; --risk: #b91c1c; }
+  .concept-bar { background: var(--navy); color: #f2efe9; font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid var(--gold); line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .head img { height: 34px; width: auto; max-width: 190px; display: block; }
+  .pill { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); background: #eee3ce; border: 1px solid #d7c49e; padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 26px 0 18px; }
+  h1 { margin: 0 0 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.06; font-weight: 700; color: var(--navy); }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; padding-bottom: 34px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: 0 10px 28px rgba(26,42,68,0.06); min-width: 0; }
+  .card h2 { margin: 0 0 14px; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--navy); }
+  .ctrl { margin-bottom: 16px; }
+  .ctrl-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--navy); }
+  input[type="range"] { width: 100%; accent-color: var(--gold); min-height: 30px; cursor: pointer; }
+  .toggle-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .t-btn { min-height: 44px; border: 1.5px solid var(--border); background: #faf9f6; color: var(--navy); border-radius: 10px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; padding: 6px 8px; transition: all 0.15s; }
+  .t-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .dark { background: var(--navy); color: #fff; border: none; }
+  .dark h2 { color: #e6d5b4; }
+  .kpi-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 14px; min-width: 0; }
+  .kpi span { display: block; font-size: 11px; color: #c7d0df; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .kpi strong { font-family: 'JetBrains Mono', monospace; font-size: clamp(19px, 2.5vw, 24px); color: #fff; }
+  .kpi.gold strong { color: #ebd094; }
+  .risk-badge { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-radius: 10px; padding: 11px 14px; margin-bottom: 16px; font-size: 13px; font-weight: 600; }
+  .risk-low { background: rgba(21,128,61,0.22); border: 1px solid rgba(74,222,128,0.4); color: #dcfce7; }
+  .risk-mid { background: rgba(217,119,6,0.22); border: 1px solid rgba(251,191,36,0.45); color: #fef3c7; }
+  .risk-high { background: rgba(185,28,28,0.26); border: 1px solid rgba(248,113,113,0.45); color: #fee2e2; }
+  .bar-group { margin-bottom: 16px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 12px; color: #d5dce7; margin-bottom: 5px; gap: 8px; }
+  .bar-track { width: 100%; height: 10px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+  .note { font-size: 12px; color: #c7d0df; line-height: 1.5; margin-bottom: 14px; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate input { flex: 1 1 170px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff; font-family: inherit; font-size: 14px; }
+  .gate input::placeholder { color: #b5c0d1; }
+  .gate button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: var(--gold); color: var(--navy); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 9px; font-size: 12px; color: #ebd094; font-weight: 600; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: 1fr; }
+    .toggle-row { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate { flex-direction: column; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for Bricks n Bytes — not affiliated with or endorsed by Bricks n Bytes.</div>
+<header>
+  <div class="wrap head">
+    <img src="./logo.png" alt="Bricks n Bytes logo (concept reference)">
+    <span class="pill">Silicon Valley Decision Tool · Demo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Condo vs. Single-Family Stress Test</h1>
+    <p>Compare true monthly carrying cost, HOA reserve risk, and 5-year net equity across Silicon Valley condo and SFH options before stepping into a financing decision.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Scenario Inputs</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Condo Purchase Price</span><span class="mono" id="v-condo">$1,150,000</span></div>
+        <input type="range" id="condo" min="650000" max="2200000" step="25000" value="1150000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Comparable SFH Price</span><span class="mono" id="v-sfh">$1,850,000</span></div>
+        <input type="range" id="sfh" min="1100000" max="3500000" step="50000" value="1850000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Monthly HOA Dues</span><span class="mono" id="v-hoa">$725 / mo</span></div>
+        <input type="range" id="hoa" min="250" max="1800" step="25" value="725">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Down Payment &amp; Rate</span><span class="mono" id="v-rate">20% · 6.25%</span></div>
+        <input type="range" id="rate" min="5.0" max="7.75" step="0.125" value="6.25">
+      </div>
+      <div class="ctrl" style="margin-bottom:4px;">
+        <div class="ctrl-top"><span>HOA Reserve Funded Level</span><span class="mono" id="v-res">58% funded</span></div>
+        <div class="toggle-row" id="res-btns">
+          <button type="button" class="t-btn" data-res="82" data-label="82% funded" data-risk="low">Healthy (70%+)</button>
+          <button type="button" class="t-btn active" data-res="58" data-label="58% funded" data-risk="mid">Watch (45–69%)</button>
+          <button type="button" class="t-btn" data-res="34" data-label="34% funded" data-risk="high">Thin (&lt;45%)</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card dark">
+      <h2>Read the Numbers First</h2>
+      <div class="kpi-row">
+        <div class="kpi">
+          <span>Condo All-In / Mo</span>
+          <strong id="out-condo">$7,620</strong>
+        </div>
+        <div class="kpi gold">
+          <span>SFH All-In / Mo</span>
+          <strong id="out-sfh">$11,060</strong>
+        </div>
+      </div>
+
+      <div id="risk-box" class="risk-badge risk-mid">
+        <span>Loan Warrantability Check</span>
+        <span id="risk-label">Moderate — review reserves &amp; insurance</span>
+      </div>
+
+      <div class="bar-group">
+        <div class="bar-label"><span>Condo 5-Yr Net Equity (est. 2.5%/yr)</span><span class="mono" style="color:#fff" id="eq-condo">$0</span></div>
+        <div class="bar-track"><div class="bar-fill" id="bar-condo" style="background:#c6a15b;width:45%;"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-label"><span>SFH 5-Yr Net Equity (est. 4.8%/yr)</span><span class="mono" style="color:#fff" id="eq-sfh">$0</span></div>
+        <div class="bar-track"><div class="bar-fill" id="bar-sfh" style="background:#60a5fa;width:72%;"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-label"><span>Est. Monthly HOA + Special Assessment Risk</span><span class="mono" style="color:#ebd094" id="out-gap">$0/mo</span></div>
+        <div class="bar-track"><div class="bar-fill" id="bar-hoa" style="background:#f59e0b;width:30%;"></div></div>
+      </div>
+
+      <p class="note" id="verdict"></p>
+
+      <form id="gate-form">
+        <div style="font-size:12px;font-weight:700;margin-bottom:7px;">Email this side-by-side decision report (demo only)</div>
+        <div class="gate">
+          <input type="email" id="email" placeholder="you@domain.com" required>
+          <button type="submit">Send Report</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for Bricks n Bytes — not affiliated with or endorsed by Bricks n Bytes.</footer>
+
+<script>
+let reserveState = { pct: 58, label: '58% funded', risk: 'mid' };
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+function pmt(principal, annualRate, years) {
+  const r = annualRate / 100 / 12;
+  const n = years * 12;
+  return principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+}
+
+function update() {
+  const condo = +document.getElementById('condo').value;
+  const sfh = +document.getElementById('sfh').value;
+  const hoa = +document.getElementById('hoa').value;
+  const rate = +document.getElementById('rate').value;
+
+  document.getElementById('v-condo').textContent = fmt(condo);
+  document.getElementById('v-sfh').textContent = fmt(sfh);
+  document.getElementById('v-hoa').textContent = fmt(hoa) + ' / mo';
+  document.getElementById('v-rate').textContent = '20% · ' + rate.toFixed(2) + '%';
+  document.getElementById('v-res').textContent = reserveState.label;
+
+  const assessBuffer = reserveState.risk === 'high' ? 420 : (reserveState.risk === 'mid' ? 165 : 0);
+  const condoMo = pmt(condo * 0.8, rate, 30) + (condo * 0.012 / 12) + hoa + 110 + assessBuffer;
+  const sfhMo = pmt(sfh * 0.8, rate, 30) + (sfh * 0.012 / 12) + 290 + (sfh * 0.004 / 12);
+
+  const condoEq = condo * (Math.pow(1.025, 5) - 1) + condo * 0.075 - assessBuffer * 60;
+  const sfhEq = sfh * (Math.pow(1.048, 5) - 1) + sfh * 0.075;
+
+  document.getElementById('out-condo').textContent = fmt(condoMo);
+  document.getElementById('out-sfh').textContent = fmt(sfhMo);
+  document.getElementById('eq-condo').textContent = fmt(Math.max(0, condoEq));
+  document.getElementById('eq-sfh').textContent = fmt(sfhEq);
+  document.getElementById('out-gap').textContent = fmt(hoa + assessBuffer) + '/mo';
+
+  const maxEq = Math.max(condoEq, sfhEq, 1);
+  document.getElementById('bar-condo').style.width = Math.max(8, Math.min(100, (condoEq / maxEq) * 100)) + '%';
+  document.getElementById('bar-sfh').style.width = Math.max(8, Math.min(100, (sfhEq / maxEq) * 100)) + '%';
+  document.getElementById('bar-hoa').style.width = Math.max(10, Math.min(100, ((hoa + assessBuffer) / 2200) * 100)) + '%';
+
+  const rb = document.getElementById('risk-box');
+  const rl = document.getElementById('risk-label');
+  rb.className = 'risk-badge risk-' + reserveState.risk;
+  if (reserveState.risk === 'low') {
+    rl.textContent = 'Lower Risk — meets typical lender checks';
+  } else if (reserveState.risk === 'mid') {
+    rl.textContent = 'Watch — audit HOA budget & master policy';
+  } else {
+    rl.textContent = 'Elevated — non-warrantable loan risk';
+  }
+
+  const diff = sfhMo - condoMo;
+  const eqGap = sfhEq - condoEq;
+  document.getElementById('verdict').textContent =
+    `The condo saves ${fmt(Math.max(0, diff))}/mo in carrying cost, while the SFH projects roughly ${fmt(Math.max(0, eqGap))} more equity over 5 years under illustrative Peninsula growth assumptions.`;
+}
+
+document.querySelectorAll('#res-btns .t-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#res-btns .t-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    reserveState = { pct: +btn.dataset.res, label: btn.dataset.label, risk: btn.dataset.risk };
+    update();
+  });
+});
+['condo', 'sfh', 'hoa', 'rate'].forEach(id => document.getElementById(id).addEventListener('input', update));
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const msg = document.getElementById('gate-msg');
+  msg.style.display = 'block';
+  msg.textContent = `Demo mode only: no email was sent to or stored for ${em}.`;
+});
+update();
+</script>
+</body>
+</html>

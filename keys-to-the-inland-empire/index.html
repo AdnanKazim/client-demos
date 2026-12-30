@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Inland Empire Builder Incentive vs. Price-Cut Calculator — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #eef7f8; color: #0f2e36; font-family: 'Plus Jakarta Sans', sans-serif; }
+  :root { --teal: #088898; --slate: #0f2e36; --soft: #e0f3f5; --border: #c5e0e3; --muted: #4b6870; }
+  .concept-bar { background: var(--slate); color: #eef7f8; font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid #28a8a8; line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; display: block; border: 2px solid var(--teal); }
+  .brand strong { font-size: 15px; display: block; }
+  .brand small { font-size: 11px; color: var(--muted); }
+  .pill { font-size: 11px; font-weight: 700; color: var(--slate); background: var(--soft); border: 1px solid #9bd1d6; padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 26px 0 18px; }
+  h1 { margin: 0 0 8px; font-size: clamp(27px, 4vw, 40px); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
+  h1 span { color: var(--teal); }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding-bottom: 36px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; min-width: 0; box-shadow: 0 8px 24px rgba(15,46,54,0.06); }
+  .card h2 { margin: 0 0 14px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); font-weight: 800; }
+  .ctrl { margin-bottom: 16px; }
+  .ctrl-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; gap: 10px; }
+  .ctrl-top span:last-child { color: var(--teal); }
+  input[type="range"] { width: 100%; accent-color: var(--teal); min-height: 30px; cursor: pointer; }
+  .side { background: var(--slate); color: #fff; border: none; }
+  .side h2 { color: #7ce0e6; }
+  .ab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .opt { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 14px; min-width: 0; }
+  .opt.win { background: rgba(8,136,152,0.28); border-color: #5ee0e8; }
+  .opt span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #b7dfe3; display: block; margin-bottom: 4px; }
+  .opt strong { font-size: clamp(20px, 2.8vw, 26px); display: block; margin-bottom: 3px; }
+  .opt small { font-size: 11px; color: #d6edf0; }
+  .winner { background: rgba(94,224,232,0.14); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #dff8fa; line-height: 1.45; margin-bottom: 14px; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate input { flex: 1 1 170px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); background: #19454f; color: #fff; font-family: inherit; font-size: 14px; }
+  .gate button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: #28b8c4; color: var(--slate); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 8px; font-size: 12px; color: #7ce0e6; font-weight: 700; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid, .ab { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate { flex-direction: column; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for Keys to the Inland Empire — not affiliated with or endorsed by Keys to the Inland Empire.</div>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="Keys to the Inland Empire logo (concept reference)">
+      <div><strong>Keys to the IE Concept</strong><small>Builder Incentive Analyzer</small></div>
+    </div>
+    <span class="pill">Rate Buydown vs. Price Cut · Demo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1><span>Builder Rate Buydown</span> vs. Price Cut in the IE</h1>
+    <p>Compare whether taking a builder's permanent rate buydown beats negotiating a straight sticker-price cut across Chino Preserve, Ontario Ranch, Fontana, and Rancho Cucamonga.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Offer Terms</h2>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Base Home Price</span><span id="v-p">$925,000</span></div>
+        <input type="range" id="price" min="550000" max="1500000" step="25000" value="925000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Builder Price-Cut Offer</span><span id="v-cut">$45,000</span></div>
+        <input type="range" id="cut" min="10000" max="100000" step="5000" value="45000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Market Rate (with Price Cut)</span><span id="v-r1">6.50%</span></div>
+        <input type="range" id="r1" min="5.5" max="7.75" step="0.125" value="6.5">
+      </div>
+      <div class="ctrl" style="margin-bottom:0;">
+        <div class="ctrl-top"><span>Builder Buydown Rate (Full Price)</span><span id="v-r2">5.25%</span></div>
+        <input type="range" id="r2" min="4.25" max="6.5" step="0.125" value="5.25">
+      </div>
+    </div>
+
+    <aside class="card side">
+      <h2>5-Year Scenario Comparison</h2>
+      <div class="ab">
+        <div class="opt" id="box-cut">
+          <span>Option A · Price Cut</span>
+          <strong id="out-cut">$4,677/mo</strong>
+          <small id="sub-cut">Lower loan balance</small>
+        </div>
+        <div class="opt win" id="box-buy">
+          <span>Option B · Rate Buydown</span>
+          <strong id="out-buy">$4,086/mo</strong>
+          <small id="sub-buy">Lower monthly rate</small>
+        </div>
+      </div>
+      <div class="winner" id="winner"></div>
+      <form id="gate-form">
+        <div style="font-size:12px;font-weight:700;margin-bottom:7px;">Email this builder comparison (demo only)</div>
+        <div class="gate">
+          <input type="email" id="email" placeholder="buyer@email.com" required>
+          <button type="submit">Send Sheet</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for Keys to the Inland Empire — not affiliated with or endorsed by Keys to the Inland Empire.</footer>
+
+<script>
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+function pmt(p, rPct) {
+  const r = rPct / 100 / 12;
+  return p * (r * Math.pow(1 + r, 360)) / (Math.pow(1 + r, 360) - 1);
+}
+
+function update() {
+  const price = +document.getElementById('price').value;
+  const cut = +document.getElementById('cut').value;
+  const r1 = +document.getElementById('r1').value;
+  const r2 = +document.getElementById('r2').value;
+
+  document.getElementById('v-p').textContent = fmt(price);
+  document.getElementById('v-cut').textContent = fmt(cut);
+  document.getElementById('v-r1').textContent = r1.toFixed(2) + '%';
+  document.getElementById('v-r2').textContent = r2.toFixed(2) + '%';
+
+  const loanCut = (price - cut) * 0.8;
+  const loanBuy = price * 0.8;
+  const pmtCut = pmt(loanCut, r1);
+  const pmtBuy = pmt(loanBuy, r2);
+  const fiveYrCash = (pmtCut - pmtBuy) * 60;
+  const breakEvenMo = pmtCut > pmtBuy ? Math.round((cut * 0.8) / (pmtCut - pmtBuy)) : 999;
+
+  document.getElementById('out-cut').textContent = fmt(pmtCut) + '/mo';
+  document.getElementById('out-buy').textContent = fmt(pmtBuy) + '/mo';
+  document.getElementById('sub-cut').textContent = `Loan: ${fmt(loanCut)}`;
+  document.getElementById('sub-buy').textContent = `Loan: ${fmt(loanBuy)}`;
+
+  const buyWins = pmtBuy < pmtCut;
+  document.getElementById('box-buy').className = buyWins ? 'opt win' : 'opt';
+  document.getElementById('box-cut').className = buyWins ? 'opt' : 'opt win';
+
+  document.getElementById('winner').textContent = buyWins
+    ? `Rate buydown saves ${fmt(pmtCut - pmtBuy)}/mo (${fmt(fiveYrCash)} over 5 years). If you refinance sooner than ~${breakEvenMo} months, the smaller loan balance from the price cut wins instead.`
+    : `With these rates, the straight price cut gives you both the lower monthly payment (${fmt(pmtBuy - pmtCut)}/mo less) and lower balance.`;
+}
+
+['price', 'cut', 'r1', 'r2'].forEach(id => document.getElementById(id).addEventListener('input', update));
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const m = document.getElementById('gate-msg');
+  m.style.display = 'block';
+  m.textContent = `Demo mode only: no email sent or stored for ${em}.`;
+});
+update();
+</script>
+</body>
+</html>

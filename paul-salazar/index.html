@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Westside LA Street-Level Seller Net Estimator — Unofficial Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Ovo&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f7f5f0; color: #111318; font-family: 'Almarai', sans-serif; }
+  :root { --obsidian: #111318; --gold: #b89b6a; --ivory: #f7f5f0; --muted: #5a5d66; --border: #e1dbd0; }
+  .concept-bar { background: #1d2028; color: #ebe6dc; font-size: 12px; text-align: center; padding: 7px 14px; border-bottom: 2px solid var(--gold); line-height: 1.4; }
+  .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+  header { background: var(--obsidian); padding: 14px 0; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { height: 42px; width: auto; display: block; }
+  .brand span { color: #e5decb; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .pill { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #f7f5f0; border: 1px solid rgba(184,155,106,0.7); padding: 6px 12px; border-radius: 999px; }
+  .hero { padding: 28px 0 18px; }
+  h1 { margin: 0 0 8px; font-family: 'Ovo', Georgia, serif; font-size: clamp(30px, 4.4vw, 46px); font-weight: 400; line-height: 1.1; color: var(--obsidian); }
+  .hero p { margin: 0; max-width: 680px; color: var(--muted); font-size: clamp(14px, 1.6vw, 15px); line-height: 1.55; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; padding-bottom: 36px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 22px; min-width: 0; box-shadow: 0 10px 26px rgba(17,19,24,0.05); }
+  .card h2 { margin: 0 0 14px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-weight: 700; }
+  .areas { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .a-btn { min-height: 40px; padding: 0 13px; border: 1px solid var(--border); background: var(--ivory); color: var(--obsidian); font-family: inherit; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer; }
+  .a-btn.active { background: var(--obsidian); border-color: var(--obsidian); color: #fff; }
+  .ctrl { margin-bottom: 16px; }
+  .ctrl-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; gap: 10px; }
+  .ctrl-top span:last-child { color: #7e673e; }
+  input[type="range"] { width: 100%; accent-color: var(--gold); min-height: 30px; cursor: pointer; }
+  .side { background: var(--obsidian); color: #fff; border: none; }
+  .side h2 { color: var(--gold); }
+  .net-box { border: 1px solid rgba(184,155,106,0.45); background: rgba(184,155,106,0.1); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  .net-box span { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #e2d1ae; margin-bottom: 4px; }
+  .net-box strong { font-family: 'Ovo', Georgia, serif; font-size: clamp(30px, 4vw, 40px); font-weight: 400; }
+  .row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px; gap: 10px; }
+  .row strong { color: #e2d1ae; }
+  .note { font-size: 12px; color: #c7c9cf; line-height: 1.5; margin: 12px 0; }
+  .gate { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate input { flex: 1 1 170px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.22); background: #1e212a; color: #fff; font-family: inherit; font-size: 14px; }
+  .gate button { min-height: 44px; padding: 0 18px; border-radius: 7px; border: none; background: var(--gold); color: var(--obsidian); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .gate-msg { display: none; margin-top: 8px; font-size: 12px; color: #e2d1ae; }
+  footer { background: #fff; border-top: 1px solid var(--border); text-align: center; padding: 16px 20px 26px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .gate { flex-direction: column; }
+    .gate button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note">Unofficial interactive concept built for Paul Salazar — not affiliated with or endorsed by Paul Salazar.</div>
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="./logo.png" alt="Paul Salazar Group logo (concept reference)">
+      <span>Westside LA Concept</span>
+    </div>
+    <span class="pill">Seller Net Estimator · Demo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Westside LA Seller Net &amp; Timing Estimator</h1>
+    <p>Explore illustrative net proceeds, prep ROI, and carrying costs across Santa Monica, Pacific Palisades, Venice, Brentwood, and Mar Vista.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Neighborhood &amp; Sale Assumptions</h2>
+      <div class="areas" id="area-btns">
+        <button type="button" class="a-btn active" data-price="3650000" data-ula="1">Santa Monica</button>
+        <button type="button" class="a-btn" data-price="4200000" data-ula="1">Pacific Palisades</button>
+        <button type="button" class="a-btn" data-price="2850000" data-ula="1">Venice</button>
+        <button type="button" class="a-btn" data-price="4900000" data-ula="1">Brentwood</button>
+        <button type="button" class="a-btn" data-price="2400000" data-ula="0">Mar Vista</button>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Expected Sale Price</span><span id="v-price">$3,650,000</span></div>
+        <input type="range" id="price" min="1500000" max="10000000" step="100000" value="3650000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Remaining Loan Payoff</span><span id="v-loan">$1,100,000</span></div>
+        <input type="range" id="loan" min="0" max="5000000" step="50000" value="1100000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>Prep, Staging &amp; Light Refresh</span><span id="v-prep">$65,000</span></div>
+        <input type="range" id="prep" min="0" max="250000" step="5000" value="65000">
+      </div>
+      <div class="ctrl" style="margin-bottom:0;">
+        <div class="ctrl-top"><span>Expected Holding Months</span><span id="v-mo">3 mos</span></div>
+        <input type="range" id="mo" min="1" max="9" step="1" value="3">
+      </div>
+    </div>
+
+    <aside class="card side">
+      <h2>Estimated Proceeds Summary</h2>
+      <div class="net-box">
+        <span>Illustrative Net Proceeds</span>
+        <strong id="out-net">$2,240,000</strong>
+      </div>
+      <div class="row"><span>Selling &amp; Escrow Fees (est. 5.5%)</span><strong id="out-fees">-$200,750</strong></div>
+      <div class="row"><span>Prep + Carrying Allowance</span><strong id="out-carry">-$107,000</strong></div>
+      <div class="row"><span>LA City Transfer Tax Check</span><strong id="out-tax">Review local tier</strong></div>
+      <p class="note" id="note"></p>
+      <form id="gate-form">
+        <div style="font-size:12px;font-weight:700;margin-bottom:7px;">Request street-level demo sheet (demo only)</div>
+        <div class="gate">
+          <input type="email" id="email" placeholder="owner@email.com" required>
+          <button type="submit">Preview</button>
+        </div>
+        <div class="gate-msg" id="gate-msg"></div>
+      </form>
+    </aside>
+  </section>
+</main>
+
+<footer>Unofficial interactive concept built for Paul Salazar — not affiliated with or endorsed by Paul Salazar.</footer>
+
+<script>
+let selectedArea = 'Santa Monica';
+const fmt = n => (n < 0 ? '-' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
+
+function update() {
+  const price = +document.getElementById('price').value;
+  const loan = +document.getElementById('loan').value;
+  const prep = +document.getElementById('prep').value;
+  const mo = +document.getElementById('mo').value;
+
+  document.getElementById('v-price').textContent = fmt(price);
+  document.getElementById('v-loan').textContent = fmt(loan);
+  document.getElementById('v-prep').textContent = fmt(prep);
+  document.getElementById('v-mo').textContent = mo + (mo === 1 ? ' mo' : ' mos');
+
+  const fees = price * 0.055;
+  const monthlyCarry = (price * 0.011 / 12) + 2500 + (loan * 0.0045);
+  const carryTotal = prep + (monthlyCarry * mo);
+  const ulaNote = price >= 5150000 ? 'May trigger LA ULA tier' : 'Below $5.15M threshold';
+  const net = price - loan - fees - carryTotal;
+
+  document.getElementById('out-net').textContent = fmt(net);
+  document.getElementById('out-fees').textContent = fmt(-fees);
+  document.getElementById('out-carry').textContent = fmt(-carryTotal);
+  document.getElementById('out-tax').textContent = ulaNote;
+  document.getElementById('note').textContent = `Illustrative estimate for ${selectedArea} (${mo}-month hold). Actual transfer taxes, disclosures, and brokerage fees vary by municipality and parcel.`;
+}
+
+document.querySelectorAll('#area-btns .a-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#area-btns .a-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  selectedArea = b.textContent;
+  document.getElementById('price').value = b.dataset.price;
+  update();
+}));
+['price', 'loan', 'prep', 'mo'].forEach(id => document.getElementById(id).addEventListener('input', update));
+document.getElementById('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value.trim();
+  const m = document.getElementById('gate-msg');
+  m.style.display = 'block';
+  m.textContent = `Demo mode only: no email sent or stored for ${em}.`;
+});
+update();
+</script>
+</body>
+</html>
