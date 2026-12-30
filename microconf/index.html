@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bootstrapped SaaS Stage &amp; Next-Move Planner | MicroConf</title>
+<meta name="robots" content="noindex, nofollow">
+<title>Bootstrapped SaaS Stage &amp; Next-Move Planner — Unofficial Concept</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,6 +13,7 @@
   html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #faf9f5; color: #191a1c; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }
   :root { --gold: #f8b818; --gold-dark: #c98f00; --ink: #191a1c; --muted: #5b5e66; --border: #e5e2d9; --card: #ffffff; }
   .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .concept-bar { background: #191a1c; color: #f5f2e8; font-size: 12px; line-height: 1.45; text-align: center; padding: 8px 16px; border-bottom: 2px solid var(--gold); }
   header { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 0; }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
   .head img { height: 38px; width: auto; max-width: 190px; display: block; }
@@ -50,7 +52,7 @@
   .gate-row input { flex: 1 1 180px; min-width: 0; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.2); background: #26282c; color: #fff; font-family: inherit; font-size: 14px; }
   .gate-row button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: var(--gold); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
   .gate-msg { display: none; margin-top: 9px; font-size: 12px; color: var(--gold); font-weight: 600; }
-  footer { text-align: center; padding: 10px 16px 28px; font-size: 12px; color: var(--muted); }
+  footer { text-align: center; padding: 18px 20px 30px; font-size: 12px; line-height: 1.5; color: #474a52; border-top: 1px solid var(--border); background: #fff; }
   @media (max-width: 768px) {
     .wrap { padding: 0 16px; }
     .stage-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -62,17 +64,18 @@
 </style>
 </head>
 <body>
+<div class="concept-bar" role="note">Unofficial concept piece — built independently as a portfolio demonstration. Not affiliated with, endorsed by, or a client project of MicroConf.</div>
 <header>
   <div class="wrap head">
-    <img src="./logo.png" alt="MicroConf logo">
-    <span class="pill">Interactive Stage Roadmap</span>
+    <img src="./logo.png" alt="MicroConf logo (referenced for concept demonstration)">
+    <span class="pill">Unofficial Concept · Interactive Roadmap</span>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
     <h1>Your Next <mark>90-Day Move</mark> as a Bootstrapped SaaS Founder</h1>
-    <p>Pick your current ARR stage to get a focused playbook, trap to avoid, and the exact MicroConf resource matched to where you are right now.</p>
+    <p>Pick your current ARR stage to explore an example playbook, a common trap to avoid, and a publicly available MicroConf resource relevant to where you are right now.</p>
   </section>
 
   <div class="stage-bar" id="stage-bar"></div>
@@ -87,14 +90,14 @@
 
     <aside class="card side">
       <div class="rec-box">
-        <span>Best MicroConf Next Step</span>
+        <span>Example MicroConf Resource</span>
         <strong id="rec-name">SaaS Launchpad Course</strong>
         <div id="rec-desc"></div>
       </div>
       <h3>Key Benchmarks</h3>
       <div id="metrics"></div>
       <form id="gate-form" style="margin-top:16px;">
-        <div style="font-size:13px;font-weight:700;">Email me this 90-day checklist</div>
+        <div style="font-size:13px;font-weight:700;">Email me this 90-day checklist (demo only)</div>
         <div class="gate-row">
           <input type="email" id="email" placeholder="founder@yourapp.com" required>
           <button type="submit">Send Plan</button>
@@ -105,7 +108,7 @@
   </section>
 </main>
 
-<footer>Interactive prototype built for MicroConf</footer>
+<footer>Unofficial concept piece — built independently as a portfolio demonstration. Not affiliated with, endorsed by, or a client project of MicroConf.</footer>
 
 <script>
 const STAGES = [
@@ -225,7 +228,7 @@ document.getElementById('gate-form').addEventListener('submit', (e) => {
   const email = document.getElementById('email').value.trim();
   const msg = document.getElementById('gate-msg');
   msg.style.display = 'block';
-  msg.textContent = `Demo mode: Roadmap saved for ${email} (no external email sent).`;
+  msg.textContent = `Demo mode only: this unofficial concept does not store or email ${email}.`;
 });
 
 render();
