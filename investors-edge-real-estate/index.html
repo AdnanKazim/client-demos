@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Perth Portfolio 12-Month Stress-Test Scorecard | Investors Edge Real Estate Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f4f6fa; color: #16202a; font-family: 'Assistant', system-ui, sans-serif; line-height: 1.5; }
+img, svg { max-width: 100%; height: auto; display: block; }
+:root { --primary: #204ce5; --accent: #044ad3; --soft: #edf1fe; --border: rgba(15,23,42,0.10); }
+.topbar { background: #112337; color: #ffffff; border-bottom: 1px solid rgba(15,23,42,0.08); }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand-link { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-logo { max-height: 40px; width: auto; object-fit: contain;  }
+.brand-name { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; }
+.pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 12px; border-radius: 999px; background: var(--soft); color: var(--primary); white-space: nowrap; }
+.container { max-width: 1080px; margin: 0 auto; padding: 26px 20px 36px; }
+.hero h1 { font-family: 'Poppins', sans-serif; font-size: clamp(1.55rem, 3.2vw, 2.25rem); margin: 0 0 8px; line-height: 1.15; letter-spacing: -0.02em; }
+.hero p { margin: 0 0 22px; color: #516070; max-width: 720px; font-size: 1rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr); gap: 20px; align-items: start; }
+.card { background: #ffffff; border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 10px 28px rgba(15,23,42,0.05); min-width: 0; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+.progress-track { height: 8px; border-radius: 999px; background: #e6ebf2; overflow: hidden; margin-bottom: 20px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0%; transition: width 0.25s ease; }
+.q-item { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+.q-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.q-cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.q-text { font-weight: 700; font-size: 0.96rem; margin-bottom: 10px; }
+.opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.opt-btn { width: 100%; text-align: left; min-height: 46px; padding: 10px 14px; border-radius: 11px; border: 1.5px solid var(--border); background: #fff; color: #1f2d3d; font-family: inherit; font-size: 0.88rem; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.16s ease; }
+.opt-btn:hover { border-color: var(--primary); background: var(--soft); }
+.opt-btn.selected { border-color: var(--primary); background: var(--soft); font-weight: 600; }
+.radio-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #94a3b8; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.opt-btn.selected .radio-dot { border-color: var(--primary); background: var(--primary); }
+.opt-btn.selected .radio-dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.score-box { text-align: center; padding: 12px 0 8px; }
+.gauge-wrap { width: 190px; margin: 0 auto 10px; }
+.tier { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--soft); color: var(--primary); margin-bottom: 6px; }
+.summary-text { font-size: 0.88rem; color: #475569; margin: 6px 0 16px; }
+.pillar-row { margin-bottom: 10px; }
+.pillar-meta { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; }
+.pillar-track { height: 8px; background: #e8edf3; border-radius: 999px; overflow: hidden; }
+.pillar-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.25s ease; }
+.gate { border-top: 1px dashed var(--border); padding-top: 16px; margin-top: 16px; }
+.gate h3 { margin: 0 0 4px; font-size: 0.96rem; }
+.gate p { margin: 0 0 10px; font-size: 0.82rem; color: #5b6878; }
+.gate input { width: 100%; min-height: 46px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.94rem; margin-bottom: 8px; font-family: inherit; }
+.gate button { width: 100%; min-height: 46px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer; font-family: inherit; }
+.gate-msg { font-size: 0.82rem; margin-top: 8px; }
+.gate-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; padding: 10px 12px; }
+.footer { max-width: 1080px; margin: 0 auto; padding: 0 20px 30px; text-align: center; color: #64748b; font-size: 0.78rem; }
+.sticky-panel { position: sticky; top: 18px; }
+@media (max-width: 768px) {
+  .container { padding: 18px 16px 28px; }
+  .layout { grid-template-columns: 1fr; }
+  .sticky-panel { position: static; }
+  .card { padding: 18px 16px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-link">
+      <img class="brand-logo" src="./logo.png" alt="Investors Edge Real Estate logo">
+      
+    </div>
+    <span class="pill">Interactive Concept · Perth Property Insider</span>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>Perth Portfolio 12-Month Stress-Test Scorecard</h1>
+    <p>Could your portfolio handle 12 months of tighter cash flow, higher rates, or a tenant vacancy? Run this quick 5-question resilience check.</p>
+  </section>
+  <div class="layout">
+    <section class="card">
+      <div class="progress-meta">
+        <span id="answeredLabel">0 of 5 answered</span>
+        <span id="pctLabel">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div id="questions"></div>
+    </section>
+    <aside class="card sticky-panel">
+      <div class="score-box">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 180 110" width="180" height="110" aria-label="Readiness Score Gauge">
+            <path d="M 20 95 A 70 70 0 0 1 160 95" fill="none" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round"/>
+            <path id="gaugeArc" d="M 20 95 A 70 70 0 0 1 160 95" fill="none" stroke="#204ce5" stroke-width="14" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="110"/>
+            <text id="gaugeNum" x="90" y="84" text-anchor="middle" font-size="36" font-weight="800" fill="#16202a">—</text>
+            <text x="90" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">OUT OF 100</text>
+          </svg>
+        </div>
+        <div class="tier" id="tierBadge">Select options to score</div>
+        <p class="summary-text" id="summaryText">Pre-loaded with typical investor defaults below — tap any answer to update your live score.</p>
+      </div>
+      <div id="pillars"></div>
+      <div class="gate">
+        <h3>Email My Portfolio Stress-Test Summary</h3>
+        <p>Receive your 100-point resilience score and tailored buffer checklist for the year ahead.</p>
+        <form id="gateForm" novalidate>
+          <input type="email" id="gateEmail" placeholder="you@domain.com" required>
+          <button type="submit">Send Stress-Test</button>
+          <div class="gate-msg" id="gateMsg"></div>
+        </form>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="footer">
+  Unofficial interactive concept built for Investors Edge Real Estate — not affiliated with or endorsed by Investors Edge Real Estate.
+</footer>
+<script>
+const QUESTIONS = [{"cat": "Cash Buffer", "q": "If household income dropped tomorrow, how many months of offset/cash buffer cover the portfolio?", "opts": [["Under 3 months of holding costs", 5], ["3 to 6 months in offset or redraw", 13], ["6\u201312+ months liquid buffer", 20]]}, {"cat": "Rate Resilience", "q": "How would a +1.0% interest rate rise affect your monthly holding position?", "opts": [["Would strain household essentials", 5], ["Manageable by cutting discretionary spend", 13], ["Comfortably absorbed by rents & buffer", 20]]}, {"cat": "Vacancy Cushion", "q": "How long could you carry your biggest rental through a 6-week vacancy plus repairs?", "opts": [["Would need short-term credit/cards", 6], ["Covered but wipes out quarterly surplus", 13], ["Dedicated maintenance reserve ready", 20]]}, {"cat": "Loan Structure", "q": "When did you last review your lending structure, tax position, and equity split?", "opts": [["Over 2 years ago", 6], ["Within the last 12\u201324 months", 13], ["Reviewed actively every year", 20]]}, {"cat": "Rental Yield Health", "q": "Are your properties priced in line with current Perth suburb rental benchmarks?", "opts": [["Not sure \u2014 haven't checked recently", 6], ["Within ~10% of current comps", 13], ["Actively aligned & tenant retention strong", 20]]}];
+// Default to middle answer so preview screenshot immediately looks rich & live
+const answers = QUESTIONS.map(q => q.opts[1][1]);
+const selectedIdx = QUESTIONS.map(() => 1);
+
+function renderQuestions() {
+  const wrap = document.getElementById('questions');
+  wrap.innerHTML = '';
+  QUESTIONS.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'q-item';
+    div.innerHTML = '<div class="q-cat">' + q.cat + '</div><div class="q-text">' + (qi + 1) + '. ' + q.q + '</div><div class="opts"></div>';
+    const optsWrap = div.querySelector('.opts');
+    q.opts.forEach((opt, oi) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt-btn' + (selectedIdx[qi] === oi ? ' selected' : '');
+      b.innerHTML = '<span class="radio-dot"></span><span>' + opt[0] + '</span>';
+      b.addEventListener('click', () => {
+        selectedIdx[qi] = oi;
+        answers[qi] = opt[1];
+        optsWrap.querySelectorAll('.opt-btn').forEach(el => el.classList.remove('selected'));
+        b.classList.add('selected');
+        update();
+      });
+      optsWrap.appendChild(b);
+    });
+    wrap.appendChild(div);
+  });
+}
+
+function update() {
+  const total = answers.reduce((a, b) => a + b, 0);
+  document.getElementById('answeredLabel').textContent = QUESTIONS.length + ' of ' + QUESTIONS.length + ' scored';
+  document.getElementById('pctLabel').textContent = total + '%';
+  document.getElementById('progressFill').style.width = total + '%';
+  document.getElementById('gaugeNum').textContent = total;
+  const arc = document.getElementById('gaugeArc');
+  arc.setAttribute('stroke-dashoffset', String(220 - (220 * total) / 100));
+  let tier = 'High Risk — Immediate Gaps';
+  let msg = 'Tighten your weakest pillars below before committing capital to your next deal.';
+  let col = '#dc2626';
+  if (total >= 80) { tier = 'Strong & Resilient'; msg = 'Your fundamentals are sharp. Focus on fine-tuning your lowest-scoring pillar for extra upside.'; col = '#059669'; }
+  else if (total >= 55) { tier = 'Solid — Clear Blind Spots'; msg = 'You have a solid foundation, with 1–2 quick upgrades that can protect cash flow and save hours.'; col = '#204ce5'; }
+  arc.setAttribute('stroke', col);
+  document.getElementById('tierBadge').textContent = tier;
+  document.getElementById('summaryText').textContent = msg;
+  document.getElementById('pillars').innerHTML = QUESTIONS.map((q, i) => {
+    const pct = (answers[i] / 20) * 100;
+    const pCol = pct >= 90 ? '#059669' : pct >= 60 ? '#204ce5' : '#044ad3';
+    return '<div class="pillar-row"><div class="pillar-meta"><span>' + q.cat + '</span><strong>' + answers[i] + '/20</strong></div><div class="pillar-track"><div class="pillar-fill" style="width:' + pct + '%;background:' + pCol + '"></div></div></div>';
+  }).join('');
+}
+
+document.getElementById('gateForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('gateEmail').value.trim();
+  const msg = document.getElementById('gateMsg');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+    msg.className = 'gate-msg';
+    msg.style.color = '#b91c1c';
+    msg.textContent = 'Please enter a valid email address.';
+    return;
+  }
+  msg.className = 'gate-msg gate-ok';
+  msg.textContent = 'Demo mode: scorecard PDF for ' + em + ' unlocked. In live mode, results route directly to your inbox or booking page.';
+});
+
+renderQuestions();
+update();
+</script>
+</body>
+</html>
