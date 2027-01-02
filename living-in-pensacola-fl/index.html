@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Pensacola Cost of Living: Mainland vs Beach Estimator | Living in Pensacola FL Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f4f7fa; color: #161c24; font-family: 'Inter', system-ui, sans-serif; line-height: 1.5; }
+img, svg { max-width: 100%; height: auto; display: block; }
+:root { --primary: #082848; --accent: #d9a300; --soft: #edf2f8; --border: rgba(15,23,42,0.10); }
+.topbar { background: #082848; color: #ffffff; border-bottom: 1px solid rgba(15,23,42,0.08); }
+.topbar-inner { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand-link { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-logo { max-height: 40px; width: auto; object-fit: contain; }
+.pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 12px; border-radius: 999px; background: var(--soft); color: var(--primary); white-space: nowrap; }
+.container { max-width: 1100px; margin: 0 auto; padding: 26px 20px 36px; }
+.hero h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.55rem, 3.2vw, 2.3rem); margin: 0 0 8px; line-height: 1.15; letter-spacing: -0.015em; }
+.hero p { margin: 0 0 20px; color: #546170; max-width: 720px; font-size: 1rem; }
+.modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+.mode-btn { width: 100%; min-height: 54px; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; color: #161c24; font-family: inherit; cursor: pointer; transition: all 0.18s; }
+.mode-btn.active { border-color: var(--primary); background: var(--soft); }
+.mode-btn strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
+.mode-btn span { display: block; font-size: 0.76rem; color: #5b6878; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 10px 28px rgba(15,23,42,0.05); min-width: 0; }
+.ctrl { margin-bottom: 18px; }
+.ctrl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.ctrl label { font-size: 0.88rem; font-weight: 600; }
+.ctrl-val { font-size: 0.92rem; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px; background: #e2e8f0; outline: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(15,23,42,0.28); cursor: pointer; }
+input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--primary); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(15,23,42,0.28); cursor: pointer; }
+.hero-res { background: linear-gradient(135deg, var(--primary) 0%, #17202a 100%); color: #fff; border-radius: 14px; padding: 20px; margin-bottom: 14px; }
+.hero-res .k { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.86; font-weight: 600; }
+.hero-res .v { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.9rem, 3.6vw, 2.45rem); font-weight: 700; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.hero-res .s { font-size: 0.86rem; opacity: 0.92; }
+.tbl { width: 100%; border-collapse: collapse; margin: 12px 0 14px; }
+.tbl tr { border-bottom: 1px solid var(--border); }
+.tbl td { padding: 9px 2px; font-size: 0.86rem; }
+.tbl td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar-row { margin-bottom: 10px; }
+.bar-meta { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; gap: 8px; }
+.bar-track { height: 10px; background: #e8ecf2; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+.note { background: var(--soft); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 14px; font-size: 0.85rem; margin: 14px 0 16px; }
+.gate { border-top: 1px dashed var(--border); padding-top: 16px; }
+.gate h3 { margin: 0 0 4px; font-size: 0.96rem; }
+.gate p { margin: 0 0 10px; font-size: 0.82rem; color: #5b6878; }
+.gate-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.gate-row input { flex: 1 1 200px; min-width: 0; min-height: 46px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.94rem; font-family: inherit; }
+.gate-row button { min-height: 46px; padding: 0 20px; border-radius: 10px; border: none; background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer; font-family: inherit; }
+.gate-msg { font-size: 0.82rem; margin-top: 8px; }
+.gate-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; padding: 10px 12px; }
+.footer { max-width: 1100px; margin: 0 auto; padding: 0 20px 30px; text-align: center; color: #64748b; font-size: 0.78rem; }
+@media (max-width: 768px) {
+  .container { padding: 18px 16px 28px; }
+  .modes, .grid { grid-template-columns: 1fr; }
+  .card { padding: 18px 16px; }
+  .gate-row button { width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-link">
+      <img class="brand-logo" src="./logo.png" alt="Living in Pensacola FL logo"><span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;">Living in Pensacola FL</span>
+    </div>
+    <span class="pill">Interactive Concept · Pensacola Cost Estimator</span>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>Pensacola Cost of Living: Mainland vs Beach Estimator</h1>
+    <p>Inspired by 'Real Cost of Living in Pensacola': compare monthly carrying costs across mainland Pensacola, Innerarity Island, and Pensacola Beach.</p>
+  </section>
+  <div class="modes" id="modes"></div>
+  <div class="grid">
+    <section class="card">
+      <div id="controls"></div>
+      <table class="tbl" id="breakdown"></table>
+    </section>
+    <section class="card">
+      <div class="hero-res">
+        <div class="k" id="heroLabel">Estimate</div>
+        <div class="v" id="heroValue">—</div>
+        <div class="s" id="heroSub"></div>
+      </div>
+      <div id="compare"></div>
+      <div class="note" id="note"></div>
+      <div class="gate">
+        <h3>Email My Pensacola Budget Comparison</h3>
+        <p>Receive your neighborhood comparison plus Gulf Coast wind-mitigation tips.</p>
+        <form id="gateForm" novalidate>
+          <div class="gate-row">
+            <input type="email" id="gateEmail" placeholder="you@domain.com" required>
+            <button type="submit">Send Pensacola Guide</button>
+          </div>
+          <div class="gate-msg" id="gateMsg"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  Unofficial interactive concept built for Living in Pensacola FL — not affiliated with or endorsed by Living in Pensacola FL.
+</footer>
+<script>
+const MODES = [{"id": "mainland", "label": "Pensacola Mainland", "desc": "Best value & schools", "priceMult": 1.0, "insYr": 2650, "hoa": 65}, {"id": "innerarity", "label": "Innerarity / Perdido", "desc": "Island vibe, quieter", "priceMult": 1.28, "insYr": 4100, "hoa": 140}, {"id": "beach", "label": "Pensacola Beach", "desc": "Gulf access + leasehold", "priceMult": 1.85, "insYr": 6800, "hoa": 380}];
+const SLIDERS = [{"id": "basePrice", "label": "Base Mainland Home Price ($)", "min": 240000, "max": 750000, "step": 15000, "value": 365000, "fmt": "usd"}, {"id": "down", "label": "Down Payment (%)", "min": 5, "max": 40, "step": 5, "value": 20, "fmt": "pct"}, {"id": "rate", "label": "Mortgage Rate (%)", "min": 4.8, "max": 7.6, "step": 0.1, "value": 6.4, "fmt": "pct1"}, {"id": "util", "label": "Est. Utilities & Internet ($/mo)", "min": 220, "max": 600, "step": 20, "value": 340, "fmt": "usd"}];
+let modeIdx = 0;
+const state = {};
+SLIDERS.forEach(s => { state[s.id] = s.value; });
+
+function fmt(val, f) {
+  if (f === 'usd') return '$' + Number(val).toLocaleString('en-US');
+  if (f === 'eur') return '€' + Number(val).toLocaleString('en-IE');
+  if (f === 'gbp') return '£' + Number(val).toLocaleString('en-GB');
+  if (f === 'pct') return Number(val).toFixed(0) + '%';
+  if (f === 'pct1') return Number(val).toFixed(1) + '%';
+  if (f === 'sqm') return val + ' m²';
+  if (f === 'units') return val + (val == 1 ? ' door' : ' doors');
+  return String(val);
+}
+
+function render() {
+  const mw = document.getElementById('modes');
+  mw.innerHTML = '';
+  MODES.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mode-btn' + (i === 0 ? ' active' : '');
+    b.innerHTML = '<strong>' + m.label + '</strong><span>' + m.desc + '</span>';
+    b.addEventListener('click', () => {
+      modeIdx = i;
+      mw.querySelectorAll('.mode-btn').forEach(el => el.classList.remove('active'));
+      b.classList.add('active');
+      update();
+    });
+    mw.appendChild(b);
+  });
+  const cw = document.getElementById('controls');
+  cw.innerHTML = '';
+  SLIDERS.forEach(s => {
+    const d = document.createElement('div');
+    d.className = 'ctrl';
+    d.innerHTML = '<div class="ctrl-head"><label for="s_'+s.id+'">'+s.label+'</label><span class="ctrl-val" id="v_'+s.id+'">'+fmt(s.value,s.fmt)+'</span></div><input type="range" id="s_'+s.id+'" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+s.value+'">';
+    const inp = d.querySelector('input');
+    inp.addEventListener('input', () => {
+      state[s.id] = parseFloat(inp.value);
+      document.getElementById('v_' + s.id).textContent = fmt(state[s.id], s.fmt);
+      update();
+    });
+    cw.appendChild(d);
+  });
+}
+
+function compute(v, m) { 
+            const price = v.basePrice * m.priceMult;
+            const loan = price * (1 - v.down/100);
+            const r = (v.rate/100)/12;
+            const pi = loan*(r*Math.pow(1+r,360))/(Math.pow(1+r,360)-1);
+            const taxMo = (price*0.0095)/12;
+            const insMo = m.insYr/12;
+            const totalMo = pi + taxMo + insMo + m.hoa + v.util;
+            const money = x => '$' + Math.round(x).toLocaleString('en-US');
+            return {
+                heroLabel: 'Estimated Monthly Total (' + m.label + ')',
+                heroValue: money(totalMo) + '/mo',
+                heroSub: 'Equivalent home budget: ' + money(price) + ' · Insurance est. ' + money(m.insYr) + '/yr',
+                rows: [
+                    ['Equivalent Purchase Price', money(price)],
+                    ['Mortgage (P&I)', money(pi)],
+                    ['Insurance + Property Tax', money(insMo + taxMo)],
+                    ['HOA + Utilities', money(m.hoa + v.util)]
+                ],
+                compare: [
+                    ['Mortgage (P&I)', pi, money(pi), '#082848'],
+                    ['Insurance & Tax', insMo+taxMo, money(insMo+taxMo), '#d9a300'],
+                    ['HOA & Utilities', m.hoa+v.util, money(m.hoa+v.util), '#0ea5e9']
+                ],
+                note: m.id === 'beach'
+                    ? 'Pensacola Beach properties often carry Santa Rosa Island Authority lease fees plus higher wind coverage — weigh that carefully vs Perdido/mainland.'
+                    : 'Mainland and Perdido Bay deliver dramatic insurance savings while keeping you 15–25 minutes from Gulf white-sand beaches.'
+            };
+         }
+
+function update() {
+  const res = compute(state, MODES[modeIdx]);
+  document.getElementById('heroLabel').textContent = res.heroLabel;
+  document.getElementById('heroValue').textContent = res.heroValue;
+  document.getElementById('heroSub').textContent = res.heroSub;
+  document.getElementById('breakdown').innerHTML = res.rows.map(r => '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
+  const maxC = Math.max(...res.compare.map(c => Math.max(c[1], 0)), 1);
+  document.getElementById('compare').innerHTML = res.compare.map(c => {
+    const pct = Math.max(4, Math.min(100, (Math.max(c[1], 0) / maxC) * 100));
+    return '<div class="bar-row"><div class="bar-meta"><span>'+c[0]+'</span><strong>'+c[2]+'</strong></div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%;background:'+c[3]+'"></div></div></div>';
+  }).join('');
+  document.getElementById('note').textContent = res.note;
+}
+
+document.getElementById('gateForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('gateEmail').value.trim();
+  const msg = document.getElementById('gateMsg');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+    msg.className = 'gate-msg'; msg.style.color = '#b91c1c';
+    msg.textContent = 'Please enter a valid email address.'; return;
+  }
+  msg.className = 'gate-msg gate-ok';
+  msg.textContent = 'Demo mode: estimate for ' + em + ' is ready. In live mode, this sends straight to your inbox or Calendly link.';
+});
+
+render();
+update();
+</script>
+</body>
+</html>

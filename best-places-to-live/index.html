@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Northeast Florida Retiree Tax & Cost Savings Calculator | One Florida Group Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; background: #f4f6fb; color: #0f172a; font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img, svg { max-width: 100%; height: auto; display: block; }
+:root {
+  --bg: #f4f6fb; --surface: #ffffff; --ink: #0f172a; --muted: #516076;
+  --primary: #050e3d; --primary-dark: #030927; --accent: #0095ff; --soft: #e8effd;
+  --border: rgba(15, 23, 42, 0.10);
+}
+.topbar { background: #050e3d; color: #ffffff; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand-link { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-logo { max-height: 40px; width: auto; object-fit: contain;  }
+.brand-name { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 0.01em; }
+.pill { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #ffffff; border: 1px solid rgba(255,255,255,0.18); white-space: nowrap; }
+.pill-light { background: var(--soft); color: var(--primary-dark); border: 1px solid rgba(15,23,42,0.08); }
+.container { max-width: 1120px; margin: 0 auto; padding: 26px 20px 36px; }
+.hero { margin-bottom: 22px; }
+.hero h1 { font-family: 'Inter', sans-serif; font-size: clamp(1.55rem, 3.2vw, 2.3rem); line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.015em; }
+.hero p { margin: 0; color: var(--muted); font-size: clamp(0.95rem, 1.4vw, 1.05rem); max-width: 720px; }
+.presets-wrap { margin: 18px 0 22px; }
+.section-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 10px; }
+.presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.preset-btn { text-align: left; width: 100%; min-height: 54px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; transition: all 0.18s ease; font-family: inherit; }
+.preset-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+.preset-btn.active { border-color: var(--primary); background: var(--soft); box-shadow: 0 4px 14px rgba(15,23,42,0.07); }
+.preset-btn strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+.preset-btn span { display: block; font-size: 0.78rem; color: var(--muted); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgba(15,23,42,0.05); min-width: 0; }
+.control { margin-bottom: 18px; }
+.control:last-child { margin-bottom: 0; }
+.control-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+.control label { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+.control-val { font-size: 0.92rem; font-weight: 700; color: var(--primary-dark); font-variant-numeric: tabular-nums; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px; background: #e2e8f0; outline: none; margin: 4px 0; cursor: pointer; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(15,23,42,0.28); cursor: pointer; }
+input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--primary); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(15,23,42,0.28); cursor: pointer; }
+.hero-result { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #ffffff; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+.hero-result .lbl { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.88; font-weight: 600; }
+.hero-result .big { font-family: 'Inter', sans-serif; font-size: clamp(1.9rem, 3.6vw, 2.55rem); font-weight: 700; margin: 4px 0 4px; font-variant-numeric: tabular-nums; }
+.hero-result .sub { font-size: 0.88rem; opacity: 0.92; }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; min-width: 0; }
+.kpi .k-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.kpi .k-val { font-size: 1.05rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; word-break: break-word; }
+.kpi.accent .k-val { color: var(--accent); }
+.bars { margin: 14px 0 16px; }
+.bar-row { margin-bottom: 10px; }
+.bar-meta { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; gap: 8px; flex-wrap: wrap; }
+.bar-meta strong { font-variant-numeric: tabular-nums; }
+.bar-track { width: 100%; height: 10px; background: #e8ecf1; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+.insight { background: var(--soft); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 14px; font-size: 0.86rem; color: var(--ink); margin-bottom: 16px; }
+.gate { border-top: 1px dashed var(--border); padding-top: 16px; }
+.gate h3 { margin: 0 0 4px; font-size: 0.98rem; }
+.gate p { margin: 0 0 10px; font-size: 0.82rem; color: var(--muted); }
+.gate-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.gate-row input[type="email"] { flex: 1 1 200px; min-width: 0; min-height: 46px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.95rem; font-family: inherit; color: var(--ink); background: #fff; }
+.gate-row button { min-height: 46px; padding: 0 20px; border-radius: 10px; border: none; background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.gate-row button:hover { background: var(--primary-dark); }
+.gate-msg { font-size: 0.82rem; margin-top: 8px; min-height: 18px; }
+.gate-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; padding: 10px 12px; font-weight: 500; }
+.footer { max-width: 1120px; margin: 0 auto; padding: 0 20px 30px; text-align: center; color: var(--muted); font-size: 0.78rem; }
+@media (max-width: 768px) {
+  .container { padding: 18px 16px 28px; }
+  .presets { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: 1fr; }
+  .card { padding: 18px 16px; }
+  .gate-row button { width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-link">
+      <img class="brand-logo" src="./logo.png" alt="One Florida Group logo">
+      
+    </div>
+    <span class="pill ">Interactive Concept · NE Florida Tax Savings</span>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Northeast Florida Retiree Tax & Cost Savings Calculator</h1>
+    <p>See how moving from a high-tax state to Jacksonville, St. Augustine, or TrailMark shifts your annual state income tax and housing carry.</p>
+  </section>
+
+  <section class="presets-wrap">
+    <div class="section-label">Where Are You Moving From?</div>
+    <div class="presets" id="presets"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-label="Calculator Inputs">
+      <div class="section-label">Adjust Your Assumptions</div>
+      <div id="controls"></div>
+    </section>
+
+    <section class="card" aria-label="Live Results">
+      <div class="hero-result">
+        <div class="lbl" id="heroLabel">Result</div>
+        <div class="big" id="heroValue">—</div>
+        <div class="sub" id="heroSub"></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="bars" id="bars"></div>
+      <div class="insight" id="insight"></div>
+      <div class="gate">
+        <h3>Email My Florida Relocation Savings Report</h3>
+        <p>Receive your 10-year tax savings projection and St. Johns County community shortlist.</p>
+        <form id="gateForm" novalidate>
+          <div class="gate-row">
+            <input type="email" id="gateEmail" placeholder="you@domain.com" required aria-label="Email address">
+            <button type="submit">Send Savings Report</button>
+          </div>
+          <div class="gate-msg" id="gateMsg"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  Unofficial interactive concept built for One Florida Group — not affiliated with or endorsed by One Florida Group.
+</footer>
+
+<script>
+const PRESETS = [{"id": "ny", "label": "New York / NJ", "sub": "High state & prop tax", "income": 165000, "stateTax": 6.5, "oldPropTax": 11500, "flPrice": 525000, "years": 10}, {"id": "ca", "label": "California", "sub": "Top income tax savings", "income": 210000, "stateTax": 9.3, "oldPropTax": 8200, "flPrice": 625000, "years": 10}, {"id": "il", "label": "Illinois / Midwest", "sub": "Flat tax + prop tax hit", "income": 135000, "stateTax": 4.95, "oldPropTax": 9400, "flPrice": 465000, "years": 10}];
+const SLIDERS = [{"id": "income", "label": "Annual Household / Retirement Income", "min": 60000, "max": 450000, "step": 10000, "fmt": "usd"}, {"id": "stateTax", "label": "Current State Income Tax Rate (%)", "min": 0.0, "max": 12.0, "step": 0.25, "fmt": "pct2"}, {"id": "oldPropTax", "label": "Current Annual Property Tax", "min": 2000, "max": 24000, "step": 500, "fmt": "usd"}, {"id": "flPrice", "label": "Target NE Florida Home Price", "min": 280000, "max": 1200000, "step": 15000, "fmt": "usd"}, {"id": "years", "label": "Years in Florida", "min": 3, "max": 20, "step": 1, "fmt": "yrs"}];
+const state = {};
+SLIDERS.forEach(s => { state[s.id] = (PRESETS[0] && PRESETS[0][s.id] !== undefined) ? PRESETS[0][s.id] : s.value; });
+
+function fmtVal(val, fmt) {
+  if (fmt === 'usd') return '$' + Number(val).toLocaleString('en-US');
+  if (fmt === 'gbp') return '£' + Number(val).toLocaleString('en-GB');
+  if (fmt === 'pct') return Number(val).toFixed(0) + '%';
+  if (fmt === 'pct1') return Number(val).toFixed(1) + '%';
+  if (fmt === 'pct2') return Number(val).toFixed(2) + '%';
+  if (fmt === 'yrs') return val + (val == 1 ? ' yr' : ' yrs');
+  if (fmt === 'units') return val + (val == 1 ? ' unit' : ' units');
+  if (fmt === 'mins') return val + ' min';
+  if (fmt === 'num') return String(val);
+  return String(val);
+}
+
+function renderPresets() {
+  const wrap = document.getElementById('presets');
+  wrap.innerHTML = '';
+  PRESETS.forEach((p, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'preset-btn' + (idx === 0 ? ' active' : '');
+    b.innerHTML = '<strong>' + p.label + '</strong><span>' + p.sub + '</span>';
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.preset-btn').forEach(el => el.classList.remove('active'));
+      b.classList.add('active');
+      SLIDERS.forEach(s => {
+        if (p[s.id] !== undefined) {
+          state[s.id] = p[s.id];
+          const inp = document.getElementById('inp_' + s.id);
+          const out = document.getElementById('val_' + s.id);
+          if (inp) inp.value = p[s.id];
+          if (out) out.textContent = fmtVal(p[s.id], s.fmt);
+        }
+      });
+      update();
+    });
+    wrap.appendChild(b);
+  });
+}
+
+function renderControls() {
+  const wrap = document.getElementById('controls');
+  wrap.innerHTML = '';
+  SLIDERS.forEach(s => {
+    const d = document.createElement('div');
+    d.className = 'control';
+    d.innerHTML = `
+      <div class="control-head">
+        <label for="inp_${s.id}">${s.label}</label>
+        <span class="control-val" id="val_${s.id}">${fmtVal(state[s.id], s.fmt)}</span>
+      </div>
+      <input type="range" id="inp_${s.id}" min="${s.min}" max="${s.max}" step="${s.step}" value="${state[s.id]}">
+    `;
+    const inp = d.querySelector('input');
+    inp.addEventListener('input', () => {
+      state[s.id] = parseFloat(inp.value);
+      document.getElementById('val_' + s.id).textContent = fmtVal(state[s.id], s.fmt);
+      document.querySelectorAll('.preset-btn').forEach(el => el.classList.remove('active'));
+      update();
+    });
+    wrap.appendChild(d);
+  });
+}
+
+function compute(v) {
+  
+            const incSaved = v.income * (v.stateTax / 100);
+            const flPropTax = Math.max(0, v.flPrice - 50000) * 0.011;
+            const propDiff = v.oldPropTax - flPropTax;
+            const totalYr = incSaved + propDiff;
+            const totalHorizon = totalYr * v.years;
+            const money = x => (x < 0 ? '-' : '') + '$' + Math.round(Math.abs(x)).toLocaleString('en-US');
+            return {
+                heroLabel: 'Estimated ' + v.years + '-Year Tax Savings in Florida',
+                heroValue: money(totalHorizon),
+                heroSub: money(totalYr) + '/yr net tax advantage (0% FL state income tax + $50k Homestead exemption)',
+                kpis: [
+                    { label: 'State Income Tax Saved / Yr', value: money(incSaved), tone: 'accent' },
+                    { label: 'Est. FL Property Tax / Yr', value: money(flPropTax), tone: '' },
+                    { label: 'Annual Property Tax Delta', value: (propDiff>=0?'+':'') + money(propDiff), tone: '' },
+                    { label: 'Monthly Savings Equivalent', value: money(totalYr/12), tone: '' }
+                ],
+                bars: [
+                    { label: 'Current State Income Tax', val: incSaved, display: money(incSaved), color: '#050e3d' },
+                    { label: 'Current Property Tax', val: v.oldPropTax, display: money(v.oldPropTax), color: '#64748b' },
+                    { label: 'Est. FL Property Tax (Homestead)', val: flPropTax, display: money(flPropTax), color: '#0095ff' }
+                ],
+                insight: 'Florida’s Save Our Homes cap limits annual assessed value increases to 3% once Homesteaded — locking in predictable property taxes long-term.'
+            };
+        
+}
+
+function update() {
+  const res = compute(state);
+  document.getElementById('heroLabel').textContent = res.heroLabel;
+  document.getElementById('heroValue').textContent = res.heroValue;
+  document.getElementById('heroSub').textContent = res.heroSub;
+  document.getElementById('kpis').innerHTML = res.kpis.map(k =>
+    `<div class="kpi ${k.tone}"><div class="k-lbl">${k.label}</div><div class="k-val">${k.value}</div></div>`
+  ).join('');
+  const maxB = Math.max(...res.bars.map(b => Math.max(b.val, 0)), 1);
+  document.getElementById('bars').innerHTML = res.bars.map(b => {
+    const pct = Math.max(4, Math.min(100, (Math.max(b.val, 0) / maxB) * 100));
+    return `<div class="bar-row"><div class="bar-meta"><span>${b.label}</span><strong>${b.display}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${b.color}"></div></div></div>`;
+  }).join('');
+  document.getElementById('insight').textContent = res.insight;
+}
+
+document.getElementById('gateForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('gateEmail').value.trim();
+  const msg = document.getElementById('gateMsg');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+    msg.className = 'gate-msg';
+    msg.style.color = '#b91c1c';
+    msg.textContent = 'Please enter a valid email address.';
+    return;
+  }
+  msg.className = 'gate-msg gate-ok';
+  msg.textContent = 'Demo mode: your custom breakdown for ' + em + ' is ready. In live mode, this sends directly to your inbox or booking flow.';
+});
+
+renderPresets();
+renderControls();
+update();
+</script>
+</body>
+</html>
